@@ -1,7 +1,12 @@
+import { existsSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
+
+// The auth tests read the database (DATABASE_URL). The shell wins over .env.local.
+if (existsSync(".env.local")) process.loadEnvFile(".env.local");
 
 // `next start` / `next dev` read PORT too, so `PORT=3001 pnpm e2e` works next to a running dev server.
 const port = Number(process.env.PORT ?? 3000);
+const baseURL = `http://localhost:${port}`;
 
 export default defineConfig({
   testDir: "e2e",
@@ -9,7 +14,7 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? "github" : "list",
   use: {
-    baseURL: `http://localhost:${port}`,
+    baseURL,
     trace: "on-first-retry",
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
@@ -17,5 +22,8 @@ export default defineConfig({
     command: process.env.CI ? "pnpm start" : "pnpm dev",
     port,
     reuseExistingServer: !process.env.CI,
+    // Magic links must point at this server. E2E=1 prints emails instead of sending them and
+    // turns off the auth rate limit (the tests open more links per minute than it allows).
+    env: { BETTER_AUTH_URL: baseURL, E2E: "1" },
   },
 });

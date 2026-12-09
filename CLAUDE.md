@@ -34,6 +34,9 @@ box / floor display in a 3D sur-mesure configurator, upload their artwork, and r
   (safe to rerun). Dev runs MariaDB 10.4: no `JSON_ARRAYAGG` or `LATERAL`, so Drizzle relational
   queries with `with:` fail. Use joins. JSON columns use the `json()` helper in `db/schema.ts`.
 - Auth: Better Auth (email + magic link; phone field on profile). Admin role for the shop.
+  Config in `lib/auth.ts`; no self sign-up, accounts come from `pnpm user:create` (until P1.12).
+  The proxy only checks that a session cookie exists: every back-office page and server action
+  must call `requireSession()` (`lib/session.ts`) and check `canUseBackOffice()` (`lib/roles.ts`).
 - i18n: next-intl. Locales: `fr` (default), `ar` (RTL, `dir="rtl"`). Every UI string is in message files.
 - Files: S3-compatible storage (Cloudflare R2) with presigned uploads, straight from the browser.
 - PDF thumbnails in the browser: pdf.js. Image processing on the server: sharp.

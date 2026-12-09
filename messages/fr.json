@@ -16,6 +16,43 @@
     "text": "Cette page n'existe pas ou a été déplacée.",
     "home": "Retour à l'accueil"
   },
+  "Login": {
+    "metaTitle": "Connexion · INK'OLORS",
+    "title": "Connexion",
+    "intro": "Entrez votre adresse email : nous vous envoyons un lien de connexion, sans mot de passe.",
+    "emailLabel": "Adresse email",
+    "submit": "Recevoir le lien",
+    "sending": "Envoi…",
+    "sentTitle": "Vérifiez votre boîte mail",
+    "sentText": "Si un compte existe pour <b>{email}</b>, un lien de connexion vient d'y être envoyé. Il est valable {minutes} minutes.",
+    "otherEmail": "Utiliser une autre adresse",
+    "error": "L'envoi a échoué. Réessayez dans un instant.",
+    "invalidLink": "Ce lien a expiré ou a déjà été utilisé. Demandez-en un nouveau.",
+    "backHome": "Retour au site"
+  },
+  "Admin": {
+    "metaTitle": "Administration · INK'OLORS",
+    "title": "Tableau de bord",
+    "signedInAs": "Connecté en tant que <b>{email}</b>",
+    "role": {
+      "admin": "Administrateur",
+      "staff": "Équipe",
+      "customer": "Client"
+    },
+    "comingSoon": "Le back office arrive avec la phase 1 : demandes de devis, réalisations, produits, paramètres.",
+    "signOut": "Se déconnecter",
+    "forbiddenTitle": "Accès réservé à l'équipe",
+    "forbiddenText": "Ce compte n'a pas accès au back office. Contactez l'administrateur de l'atelier si vous pensez que c'est une erreur."
+  },
+  "Email": {
+    "magicLink": {
+      "subject": "Votre lien de connexion Ink'olors",
+      "greeting": "Bonjour {name},",
+      "body": "Cliquez sur le bouton ci-dessous pour vous connecter. Le lien est valable {minutes} minutes et ne fonctionne qu'une fois.",
+      "button": "Se connecter",
+      "ignore": "Vous n'avez rien demandé ? Ignorez cet email : personne ne peut se connecter sans ce lien."
+    }
+  },
   "Styleguide": {
     "metaTitle": "Styleguide · INK'OLORS",
     "eyebrow": "Développement",
