@@ -40,7 +40,8 @@ Phases 1 and 2 (about 3.5–5 months before going live).
   *Done when:* switching language flips layout correctly on the styleguide page.
 - [x] **P0.4 Database.** MariaDB / MySQL + Drizzle. Tables: `users`, `products` (schema JSON, version), `product_prices`, `config_models`, `config_sizes`, `config_settings`, `portfolio_items`, `quote_requests`, `quote_lines`, `uploads`, `settings`, `audit_log`. Seed imports `seed/products.json`, `seed/portfolio.json`, `seed/configurator.json`.
 - [x] **P0.5 Auth.** Better Auth: magic link; roles `admin`, `staff`, `customer`. `/admin` protected by middleware.
-- [ ] **P0.6 Storage.** R2 bucket, presigned PUT upload route, private reads through signed URLs. Max 200 MB per file.
+- [x] **P0.6 Storage.** Private folder on the server for now (owner's decision; R2 later behind the same
+  `lib/storage/` API), signed PUT upload route, private reads through signed URLs. Max 200 MB per file.
 - [ ] **P0.7 Deploy.** Preview deploy per branch, production on the main branch. Env vars documented in `.env.example`.
 - [ ] **P0.8 Screenshot script.** `pnpm screens <route>` saves Playwright screenshots at 1440 and 390 px, fr and ar, into `.screens/`.
 
@@ -105,7 +106,8 @@ Blocking for launch are marked ⚠️.
 10. Arabic copy review by a native speaker.
 11. Packaging: minimum quantities, and confirm prototypes before production are offered (the copy says so).
 12. Domain name, hosting account, sender email and a Resend account (or SMTP details): login links
-    can't be emailed in production without it. Which database the host runs (MariaDB or MySQL, and
+    can't be emailed in production without it. Customer files are kept on the server's disk, so the
+    host must be a server with a persistent disk (not serverless) and a backup of that folder. Which database the host runs (MariaDB or MySQL, and
     the version): dev and CI use MariaDB 10.4, which is end-of-life; 10.6+ or MySQL 8 would be better.
 13. Sur mesure (Phase 2): the shop's **standard box sizes** and board grades per model, prices per size (brun/blanc), sérigraphie prices, plate fee, floor display size ranges and max load. The values in `seed/configurator.json` are placeholders.
 14. Quote PDF: matricule fiscal, bank details text, validity period, general conditions.

@@ -38,7 +38,10 @@ box / floor display in a 3D sur-mesure configurator, upload their artwork, and r
   The proxy only checks that a session cookie exists: every back-office page and server action
   must call `requireSession()` (`lib/session.ts`) and check `canUseBackOffice()` (`lib/roles.ts`).
 - i18n: next-intl. Locales: `fr` (default), `ar` (RTL, `dir="rtl"`). Every UI string is in message files.
-- Files: S3-compatible storage (Cloudflare R2) with presigned uploads, straight from the browser.
+- Files: for now a private folder on the server (`STORAGE_DIR`, default `./storage`, never under
+  `public/`), behind `lib/storage/` so S3-compatible storage (Cloudflare R2) can replace it later.
+  Upload: `POST /api/uploads` → PUT to the signed URL it returns (max 200 MB). Read: only through
+  `signedFileUrl()`, after checking `canReadUpload()`.
 - PDF thumbnails in the browser: pdf.js. Image processing on the server: sharp.
 - Email: Resend (or SMTP). WhatsApp: `https://wa.me/21622500930` click-to-chat links, no API.
 - 3D (Phase 2): three + @react-three/fiber + @react-three/drei, state in zustand. Box and display
