@@ -1,0 +1,3133 @@
+{
+  "$comment": "Product catalogue for INK'OLORS. Each product's 'fields' drive a generated form (see docs/PRODUCT-FORMS.md). No prices here on purpose: the shop sets them in the admin. Option lists are a starting point; the shop must confirm papers, formats and finishes they actually offer. Arabic labels are added later in the message files.",
+  "version": 1,
+  "categories": [
+    {
+      "slug": "papeterie",
+      "name": {
+        "fr": "Papeterie & cartes"
+      }
+    },
+    {
+      "slug": "marketing",
+      "name": {
+        "fr": "Flyers, affiches & brochures"
+      }
+    },
+    {
+      "slug": "etiquettes",
+      "name": {
+        "fr": "Étiquettes & stickers"
+      }
+    },
+    {
+      "slug": "grand-format",
+      "name": {
+        "fr": "Grand format"
+      }
+    },
+    {
+      "slug": "decoration",
+      "name": {
+        "fr": "Décoration"
+      }
+    },
+    {
+      "slug": "packaging",
+      "name": {
+        "fr": "Packaging"
+      }
+    },
+    {
+      "slug": "projets",
+      "name": {
+        "fr": "Projets sur devis"
+      }
+    },
+    {
+      "slug": "sur-mesure",
+      "name": {
+        "fr": "Sur mesure"
+      }
+    }
+  ],
+  "optionSets": {
+    "sides": [
+      {
+        "value": "recto",
+        "label": {
+          "fr": "Recto"
+        }
+      },
+      {
+        "value": "recto-verso",
+        "label": {
+          "fr": "Recto-verso"
+        }
+      }
+    ],
+    "lamination": [
+      {
+        "value": "none",
+        "label": {
+          "fr": "Sans pelliculage"
+        }
+      },
+      {
+        "value": "mat",
+        "label": {
+          "fr": "Pelliculage mat"
+        }
+      },
+      {
+        "value": "brillant",
+        "label": {
+          "fr": "Pelliculage brillant"
+        }
+      },
+      {
+        "value": "soft-touch",
+        "label": {
+          "fr": "Pelliculage soft-touch"
+        }
+      }
+    ],
+    "paper-card": [
+      {
+        "value": "couche-mat-350",
+        "label": {
+          "fr": "Couché mat 350 g"
+        }
+      },
+      {
+        "value": "couche-brillant-350",
+        "label": {
+          "fr": "Couché brillant 350 g"
+        }
+      },
+      {
+        "value": "creation-300",
+        "label": {
+          "fr": "Papier création texturé 300 g"
+        }
+      },
+      {
+        "value": "kraft-300",
+        "label": {
+          "fr": "Kraft 300 g"
+        }
+      }
+    ],
+    "paper-flyer": [
+      {
+        "value": "couche-135",
+        "label": {
+          "fr": "Couché 135 g"
+        }
+      },
+      {
+        "value": "couche-170",
+        "label": {
+          "fr": "Couché 170 g"
+        }
+      },
+      {
+        "value": "couche-250",
+        "label": {
+          "fr": "Couché 250 g"
+        }
+      },
+      {
+        "value": "couche-350",
+        "label": {
+          "fr": "Couché 350 g"
+        }
+      }
+    ],
+    "paper-poster": [
+      {
+        "value": "couche-brillant-170",
+        "label": {
+          "fr": "Couché brillant 170 g"
+        }
+      },
+      {
+        "value": "satin-200",
+        "label": {
+          "fr": "Satiné 200 g"
+        }
+      },
+      {
+        "value": "photo-260",
+        "label": {
+          "fr": "Papier photo 260 g"
+        }
+      },
+      {
+        "value": "dos-bleu-115",
+        "label": {
+          "fr": "Papier dos bleu 115 g (affichage)"
+        }
+      }
+    ],
+    "paper-office": [
+      {
+        "value": "offset-80",
+        "label": {
+          "fr": "Offset 80 g"
+        }
+      },
+      {
+        "value": "offset-90",
+        "label": {
+          "fr": "Offset 90 g"
+        }
+      },
+      {
+        "value": "offset-100",
+        "label": {
+          "fr": "Offset 100 g"
+        }
+      }
+    ],
+    "qty-cards": [
+      100,
+      250,
+      500,
+      1000,
+      2000,
+      5000
+    ],
+    "qty-flyers": [
+      100,
+      250,
+      500,
+      1000,
+      2500,
+      5000,
+      10000
+    ],
+    "qty-small": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      50,
+      100
+    ],
+    "qty-labels": [
+      50,
+      100,
+      250,
+      500,
+      1000,
+      2500,
+      5000
+    ]
+  },
+  "commonFields": [
+    {
+      "key": "design",
+      "type": "cards",
+      "label": {
+        "fr": "Votre fichier"
+      },
+      "options": [
+        {
+          "value": "upload",
+          "label": {
+            "fr": "J'ai mon fichier prêt à imprimer"
+          }
+        },
+        {
+          "value": "service",
+          "label": {
+            "fr": "Création graphique par notre équipe"
+          },
+          "hint": {
+            "fr": "Un graphiste vous contacte. Tarif sur devis."
+          },
+          "forcesQuote": true
+        }
+      ],
+      "default": "upload",
+      "required": true
+    },
+    {
+      "key": "turnaround",
+      "type": "select",
+      "label": {
+        "fr": "Délai"
+      },
+      "options": [
+        {
+          "value": "standard",
+          "label": {
+            "fr": "Standard"
+          }
+        },
+        {
+          "value": "express",
+          "label": {
+            "fr": "Express"
+          }
+        }
+      ],
+      "default": "standard"
+    },
+    {
+      "key": "notes",
+      "type": "textarea",
+      "label": {
+        "fr": "Précisions pour l'atelier"
+      },
+      "maxLength": 1000
+    }
+  ],
+  "products": [
+    {
+      "slug": "cartes-de-visite",
+      "category": "papeterie",
+      "kind": "2d",
+      "name": {
+        "fr": "Cartes de visite"
+      },
+      "summary": {
+        "fr": "Cartes standard, carrées ou sur mesure, avec pelliculage, coins arrondis ou dorure."
+      },
+      "pricing": {
+        "mode": "grid",
+        "keys": [
+          "format",
+          "paper",
+          "sides",
+          "lamination"
+        ],
+        "addons": [
+          "finishes"
+        ]
+      },
+      "artwork": {
+        "bleedMm": 2,
+        "safeMm": 3,
+        "minDpi": 300,
+        "pagesFrom": "sides"
+      },
+      "preview": {
+        "shape": "sheet",
+        "cornerFrom": "finishes:coins-arrondis"
+      },
+      "fields": [
+        {
+          "key": "format",
+          "type": "size",
+          "label": {
+            "fr": "Format"
+          },
+          "unit": "mm",
+          "presets": [
+            {
+              "value": "standard",
+              "label": {
+                "fr": "Standard 85 × 55 mm"
+              },
+              "w": 85,
+              "h": 55
+            },
+            {
+              "value": "carre",
+              "label": {
+                "fr": "Carré 55 × 55 mm"
+              },
+              "w": 55,
+              "h": 55
+            },
+            {
+              "value": "pliee",
+              "label": {
+                "fr": "Pliée 85 × 110 mm (ouverte)"
+              },
+              "w": 85,
+              "h": 110
+            }
+          ],
+          "allowCustom": true,
+          "custom": {
+            "minW": 40,
+            "maxW": 120,
+            "minH": 40,
+            "maxH": 120
+          },
+          "default": "standard",
+          "required": true
+        },
+        {
+          "key": "orientation",
+          "type": "cards",
+          "label": {
+            "fr": "Orientation"
+          },
+          "options": [
+            {
+              "value": "paysage",
+              "label": {
+                "fr": "Paysage"
+              }
+            },
+            {
+              "value": "portrait",
+              "label": {
+                "fr": "Portrait"
+              }
+            }
+          ],
+          "default": "paysage",
+          "showIf": {
+            "field": "format",
+            "notEquals": "carre"
+          }
+        },
+        {
+          "key": "paper",
+          "type": "select",
+          "label": {
+            "fr": "Papier"
+          },
+          "optionsFrom": "paper-card",
+          "default": "couche-mat-350",
+          "required": true
+        },
+        {
+          "key": "sides",
+          "type": "cards",
+          "label": {
+            "fr": "Impression"
+          },
+          "optionsFrom": "sides",
+          "default": "recto-verso",
+          "required": true
+        },
+        {
+          "key": "lamination",
+          "type": "select",
+          "label": {
+            "fr": "Pelliculage"
+          },
+          "optionsFrom": "lamination",
+          "default": "mat",
+          "showIf": {
+            "field": "paper",
+            "in": [
+              "couche-mat-350",
+              "couche-brillant-350"
+            ]
+          }
+        },
+        {
+          "key": "finishes",
+          "type": "checkboxes",
+          "label": {
+            "fr": "Finitions"
+          },
+          "options": [
+            {
+              "value": "coins-arrondis",
+              "label": {
+                "fr": "Coins arrondis"
+              }
+            },
+            {
+              "value": "dorure",
+              "label": {
+                "fr": "Dorure à chaud"
+              }
+            },
+            {
+              "value": "vernis-selectif",
+              "label": {
+                "fr": "Vernis sélectif 3D"
+              }
+            }
+          ]
+        },
+        {
+          "key": "quantity",
+          "type": "quantity",
+          "label": {
+            "fr": "Quantité"
+          },
+          "tiersFrom": "qty-cards",
+          "default": 500,
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "flyers",
+      "category": "marketing",
+      "kind": "2d",
+      "name": {
+        "fr": "Flyers"
+      },
+      "summary": {
+        "fr": "Flyers A6, A5, A4 ou DL, impression numérique ou offset selon la quantité."
+      },
+      "pricing": {
+        "mode": "grid",
+        "keys": [
+          "format",
+          "paper",
+          "sides",
+          "lamination"
+        ]
+      },
+      "artwork": {
+        "bleedMm": 3,
+        "safeMm": 4,
+        "minDpi": 300,
+        "pagesFrom": "sides"
+      },
+      "preview": {
+        "shape": "sheet"
+      },
+      "fields": [
+        {
+          "key": "format",
+          "type": "size",
+          "label": {
+            "fr": "Format"
+          },
+          "unit": "mm",
+          "presets": [
+            {
+              "value": "A6",
+              "label": {
+                "fr": "A6 · 105 × 148 mm"
+              },
+              "w": 105,
+              "h": 148
+            },
+            {
+              "value": "A5",
+              "label": {
+                "fr": "A5 · 148 × 210 mm"
+              },
+              "w": 148,
+              "h": 210
+            },
+            {
+              "value": "A4",
+              "label": {
+                "fr": "A4 · 210 × 297 mm"
+              },
+              "w": 210,
+              "h": 297
+            },
+            {
+              "value": "DL",
+              "label": {
+                "fr": "DL · 99 × 210 mm"
+              },
+              "w": 99,
+              "h": 210
+            }
+          ],
+          "allowCustom": true,
+          "custom": {
+            "minW": 50,
+            "maxW": 297,
+            "minH": 50,
+            "maxH": 420
+          },
+          "default": "A5",
+          "required": true
+        },
+        {
+          "key": "paper",
+          "type": "select",
+          "label": {
+            "fr": "Papier"
+          },
+          "optionsFrom": "paper-flyer",
+          "default": "couche-135",
+          "required": true
+        },
+        {
+          "key": "sides",
+          "type": "cards",
+          "label": {
+            "fr": "Impression"
+          },
+          "optionsFrom": "sides",
+          "default": "recto",
+          "required": true
+        },
+        {
+          "key": "lamination",
+          "type": "select",
+          "label": {
+            "fr": "Pelliculage"
+          },
+          "optionsFrom": "lamination",
+          "default": "none",
+          "showIf": {
+            "field": "paper",
+            "in": [
+              "couche-250",
+              "couche-350"
+            ]
+          }
+        },
+        {
+          "key": "quantity",
+          "type": "quantity",
+          "label": {
+            "fr": "Quantité"
+          },
+          "tiersFrom": "qty-flyers",
+          "default": 1000,
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "depliants",
+      "category": "marketing",
+      "kind": "2d",
+      "name": {
+        "fr": "Dépliants"
+      },
+      "summary": {
+        "fr": "Dépliants 2 ou 3 volets, pliés à l'atelier."
+      },
+      "pricing": {
+        "mode": "grid",
+        "keys": [
+          "format",
+          "fold",
+          "paper"
+        ]
+      },
+      "artwork": {
+        "bleedMm": 3,
+        "safeMm": 4,
+        "minDpi": 300,
+        "pages": 2
+      },
+      "preview": {
+        "shape": "folded",
+        "panelsFrom": "fold"
+      },
+      "fields": [
+        {
+          "key": "format",
+          "type": "size",
+          "label": {
+            "fr": "Format ouvert"
+          },
+          "unit": "mm",
+          "presets": [
+            {
+              "value": "A4",
+              "label": {
+                "fr": "A4 ouvert · 297 × 210 mm"
+              },
+              "w": 297,
+              "h": 210
+            },
+            {
+              "value": "A3",
+              "label": {
+                "fr": "A3 ouvert · 420 × 297 mm"
+              },
+              "w": 420,
+              "h": 297
+            }
+          ],
+          "allowCustom": false,
+          "default": "A4",
+          "required": true
+        },
+        {
+          "key": "fold",
+          "type": "cards",
+          "label": {
+            "fr": "Pliage"
+          },
+          "options": [
+            {
+              "value": "2-volets",
+              "label": {
+                "fr": "2 volets (1 pli)"
+              },
+              "panels": 2
+            },
+            {
+              "value": "3-volets-roule",
+              "label": {
+                "fr": "3 volets roulés"
+              },
+              "panels": 3
+            },
+            {
+              "value": "3-volets-z",
+              "label": {
+                "fr": "3 volets accordéon (Z)"
+              },
+              "panels": 3
+            },
+            {
+              "value": "croise",
+              "label": {
+                "fr": "Pli croisé"
+              },
+              "panels": 4
+            }
+          ],
+          "default": "3-volets-roule",
+          "required": true
+        },
+        {
+          "key": "paper",
+          "type": "select",
+          "label": {
+            "fr": "Papier"
+          },
+          "optionsFrom": "paper-flyer",
+          "default": "couche-170",
+          "required": true
+        },
+        {
+          "key": "quantity",
+          "type": "quantity",
+          "label": {
+            "fr": "Quantité"
+          },
+          "tiersFrom": "qty-flyers",
+          "default": 500,
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "affiches",
+      "category": "marketing",
+      "kind": "2d",
+      "name": {
+        "fr": "Affiches"
+      },
+      "summary": {
+        "fr": "Du A3 au A0, pour vitrine, événement ou affichage."
+      },
+      "pricing": {
+        "mode": "grid",
+        "keys": [
+          "format",
+          "paper"
+        ]
+      },
+      "artwork": {
+        "bleedMm": 3,
+        "safeMm": 5,
+        "minDpi": 150,
+        "pages": 1
+      },
+      "preview": {
+        "shape": "sheet"
+      },
+      "fields": [
+        {
+          "key": "format",
+          "type": "size",
+          "label": {
+            "fr": "Format"
+          },
+          "unit": "mm",
+          "presets": [
+            {
+              "value": "A3",
+              "label": {
+                "fr": "A3 · 297 × 420 mm"
+              },
+              "w": 297,
+              "h": 420
+            },
+            {
+              "value": "A2",
+              "label": {
+                "fr": "A2 · 420 × 594 mm"
+              },
+              "w": 420,
+              "h": 594
+            },
+            {
+              "value": "A1",
+              "label": {
+                "fr": "A1 · 594 × 841 mm"
+              },
+              "w": 594,
+              "h": 841
+            },
+            {
+              "value": "A0",
+              "label": {
+                "fr": "A0 · 841 × 1189 mm"
+              },
+              "w": 841,
+              "h": 1189
+            },
+            {
+              "value": "50x70",
+              "label": {
+                "fr": "50 × 70 cm"
+              },
+              "w": 500,
+              "h": 700
+            }
+          ],
+          "allowCustom": true,
+          "custom": {
+            "minW": 200,
+            "maxW": 1500,
+            "minH": 200,
+            "maxH": 3000
+          },
+          "default": "A2",
+          "required": true
+        },
+        {
+          "key": "paper",
+          "type": "select",
+          "label": {
+            "fr": "Papier"
+          },
+          "optionsFrom": "paper-poster",
+          "default": "couche-brillant-170",
+          "required": true
+        },
+        {
+          "key": "quantity",
+          "type": "quantity",
+          "label": {
+            "fr": "Quantité"
+          },
+          "tiersFrom": "qty-small",
+          "default": 10,
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "brochures-catalogues",
+      "category": "marketing",
+      "kind": "2d",
+      "name": {
+        "fr": "Brochures & catalogues"
+      },
+      "summary": {
+        "fr": "Agrafées, dos carré collé, spirale ou couverture rigide."
+      },
+      "pricing": {
+        "mode": "grid",
+        "keys": [
+          "format",
+          "binding",
+          "pages",
+          "paperInside",
+          "paperCover",
+          "lamination"
+        ]
+      },
+      "artwork": {
+        "bleedMm": 3,
+        "safeMm": 5,
+        "minDpi": 300,
+        "pagesFrom": "pages",
+        "singleMultipagePdf": true
+      },
+      "preview": {
+        "shape": "book",
+        "bindingFrom": "binding"
+      },
+      "fields": [
+        {
+          "key": "format",
+          "type": "size",
+          "label": {
+            "fr": "Format fermé"
+          },
+          "unit": "mm",
+          "presets": [
+            {
+              "value": "A5",
+              "label": {
+                "fr": "A5 · 148 × 210 mm"
+              },
+              "w": 148,
+              "h": 210
+            },
+            {
+              "value": "A4",
+              "label": {
+                "fr": "A4 · 210 × 297 mm"
+              },
+              "w": 210,
+              "h": 297
+            },
+            {
+              "value": "A4-paysage",
+              "label": {
+                "fr": "A4 paysage · 297 × 210 mm"
+              },
+              "w": 297,
+              "h": 210
+            },
+            {
+              "value": "carre-210",
+              "label": {
+                "fr": "Carré · 210 × 210 mm"
+              },
+              "w": 210,
+              "h": 210
+            }
+          ],
+          "allowCustom": false,
+          "default": "A4",
+          "required": true
+        },
+        {
+          "key": "binding",
+          "type": "cards",
+          "label": {
+            "fr": "Reliure"
+          },
+          "options": [
+            {
+              "value": "piqure",
+              "label": {
+                "fr": "Piqûre à cheval (agrafes)"
+              },
+              "hint": {
+                "fr": "8 à 64 pages"
+              }
+            },
+            {
+              "value": "dos-carre-colle",
+              "label": {
+                "fr": "Dos carré collé"
+              },
+              "hint": {
+                "fr": "À partir de 40 pages"
+              }
+            },
+            {
+              "value": "spirale",
+              "label": {
+                "fr": "Spirale / Wire-O"
+              }
+            },
+            {
+              "value": "couverture-rigide",
+              "label": {
+                "fr": "Couverture rigide"
+              },
+              "forcesQuote": true
+            }
+          ],
+          "default": "piqure",
+          "required": true
+        },
+        {
+          "key": "pages",
+          "type": "number",
+          "label": {
+            "fr": "Nombre de pages (couverture comprise)"
+          },
+          "min": 8,
+          "max": 400,
+          "step": 4,
+          "default": 16,
+          "required": true
+        },
+        {
+          "key": "paperInside",
+          "type": "select",
+          "label": {
+            "fr": "Papier intérieur"
+          },
+          "optionsFrom": "paper-flyer",
+          "default": "couche-135",
+          "required": true
+        },
+        {
+          "key": "paperCover",
+          "type": "select",
+          "label": {
+            "fr": "Papier couverture"
+          },
+          "optionsFrom": "paper-flyer",
+          "default": "couche-350",
+          "showIf": {
+            "field": "binding",
+            "notEquals": "couverture-rigide"
+          }
+        },
+        {
+          "key": "lamination",
+          "type": "select",
+          "label": {
+            "fr": "Pelliculage couverture"
+          },
+          "optionsFrom": "lamination",
+          "default": "mat"
+        },
+        {
+          "key": "quantity",
+          "type": "quantity",
+          "label": {
+            "fr": "Quantité"
+          },
+          "tiersFrom": "qty-flyers",
+          "default": 100,
+          "required": true
+        }
+      ],
+      "rules": [
+        {
+          "if": {
+            "field": "binding",
+            "equals": "piqure"
+          },
+          "then": {
+            "field": "pages",
+            "multipleOf": 4,
+            "max": 64
+          },
+          "message": {
+            "fr": "En piqûre à cheval, le nombre de pages doit être un multiple de 4 (64 pages max)."
+          }
+        },
+        {
+          "if": {
+            "field": "binding",
+            "equals": "dos-carre-colle"
+          },
+          "then": {
+            "field": "pages",
+            "min": 40,
+            "multipleOf": 2
+          },
+          "message": {
+            "fr": "Le dos carré collé demande au moins 40 pages."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "menus-restaurant",
+      "category": "papeterie",
+      "kind": "2d",
+      "name": {
+        "fr": "Menus de restaurant"
+      },
+      "summary": {
+        "fr": "Menus simples, pliés, livrets ou couvertures simili-cuir avec visserie."
+      },
+      "pricing": {
+        "mode": "grid",
+        "keys": [
+          "type",
+          "format",
+          "paper",
+          "lamination"
+        ]
+      },
+      "artwork": {
+        "bleedMm": 3,
+        "safeMm": 5,
+        "minDpi": 300,
+        "pagesFrom": "type"
+      },
+      "preview": {
+        "shape": "sheet"
+      },
+      "fields": [
+        {
+          "key": "type",
+          "type": "cards",
+          "label": {
+            "fr": "Type de menu"
+          },
+          "options": [
+            {
+              "value": "feuille",
+              "label": {
+                "fr": "Feuille simple"
+              },
+              "pages": 2
+            },
+            {
+              "value": "plie",
+              "label": {
+                "fr": "Plié (4 pages)"
+              },
+              "pages": 4
+            },
+            {
+              "value": "livret",
+              "label": {
+                "fr": "Livret agrafé"
+              }
+            },
+            {
+              "value": "couverture-simili-cuir",
+              "label": {
+                "fr": "Couverture simili-cuir + feuillets"
+              },
+              "forcesQuote": true
+            }
+          ],
+          "default": "plie",
+          "required": true
+        },
+        {
+          "key": "format",
+          "type": "size",
+          "label": {
+            "fr": "Format"
+          },
+          "unit": "mm",
+          "presets": [
+            {
+              "value": "A4",
+              "label": {
+                "fr": "A4"
+              },
+              "w": 210,
+              "h": 297
+            },
+            {
+              "value": "A5",
+              "label": {
+                "fr": "A5"
+              },
+              "w": 148,
+              "h": 210
+            },
+            {
+              "value": "long",
+              "label": {
+                "fr": "Long · 150 × 350 mm"
+              },
+              "w": 150,
+              "h": 350
+            }
+          ],
+          "allowCustom": true,
+          "custom": {
+            "minW": 100,
+            "maxW": 330,
+            "minH": 150,
+            "maxH": 480
+          },
+          "default": "A4",
+          "required": true
+        },
+        {
+          "key": "pages",
+          "type": "number",
+          "label": {
+            "fr": "Nombre de pages"
+          },
+          "min": 8,
+          "max": 48,
+          "step": 4,
+          "default": 8,
+          "showIf": {
+            "field": "type",
+            "equals": "livret"
+          }
+        },
+        {
+          "key": "paper",
+          "type": "select",
+          "label": {
+            "fr": "Papier"
+          },
+          "optionsFrom": "paper-flyer",
+          "default": "couche-350"
+        },
+        {
+          "key": "lamination",
+          "type": "select",
+          "label": {
+            "fr": "Protection"
+          },
+          "optionsFrom": "lamination",
+          "default": "mat",
+          "hint": {
+            "fr": "Le pelliculage protège des taches."
+          }
+        },
+        {
+          "key": "quantity",
+          "type": "quantity",
+          "label": {
+            "fr": "Quantité"
+          },
+          "tiersFrom": "qty-small",
+          "default": 20,
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "papier-en-tete",
+      "category": "papeterie",
+      "kind": "2d",
+      "name": {
+        "fr": "Papier à en-tête"
+      },
+      "pricing": {
+        "mode": "grid",
+        "keys": [
+          "paper",
+          "sides"
+        ]
+      },
+      "artwork": {
+        "bleedMm": 3,
+        "safeMm": 5,
+        "minDpi": 300,
+        "pagesFrom": "sides"
+      },
+      "preview": {
+        "shape": "sheet"
+      },
+      "fields": [
+        {
+          "key": "format",
+          "type": "size",
+          "label": {
+            "fr": "Format"
+          },
+          "unit": "mm",
+          "presets": [
+            {
+              "value": "A4",
+              "label": {
+                "fr": "A4 · 210 × 297 mm"
+              },
+              "w": 210,
+              "h": 297
+            }
+          ],
+          "allowCustom": false,
+          "default": "A4",
+          "required": true
+        },
+        {
+          "key": "paper",
+          "type": "select",
+          "label": {
+            "fr": "Papier"
+          },
+          "optionsFrom": "paper-office",
+          "default": "offset-90",
+          "required": true
+        },
+        {
+          "key": "sides",
+          "type": "cards",
+          "label": {
+            "fr": "Impression"
+          },
+          "optionsFrom": "sides",
+          "default": "recto",
+          "required": true
+        },
+        {
+          "key": "quantity",
+          "type": "quantity",
+          "label": {
+            "fr": "Quantité"
+          },
+          "tiersFrom": "qty-flyers",
+          "default": 500,
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "enveloppes",
+      "category": "papeterie",
+      "kind": "2d",
+      "name": {
+        "fr": "Enveloppes personnalisées"
+      },
+      "pricing": {
+        "mode": "grid",
+        "keys": [
+          "format",
+          "window",
+          "colors"
+        ]
+      },
+      "artwork": {
+        "bleedMm": 0,
+        "safeMm": 10,
+        "minDpi": 300,
+        "pages": 1
+      },
+      "preview": {
+        "shape": "envelope"
+      },
+      "fields": [
+        {
+          "key": "format",
+          "type": "size",
+          "label": {
+            "fr": "Format"
+          },
+          "unit": "mm",
+          "presets": [
+            {
+              "value": "DL",
+              "label": {
+                "fr": "DL · 110 × 220 mm"
+              },
+              "w": 220,
+              "h": 110
+            },
+            {
+              "value": "C5",
+              "label": {
+                "fr": "C5 · 162 × 229 mm"
+              },
+              "w": 229,
+              "h": 162
+            },
+            {
+              "value": "C4",
+              "label": {
+                "fr": "C4 · 229 × 324 mm"
+              },
+              "w": 324,
+              "h": 229
+            }
+          ],
+          "allowCustom": false,
+          "default": "DL",
+          "required": true
+        },
+        {
+          "key": "window",
+          "type": "cards",
+          "label": {
+            "fr": "Fenêtre"
+          },
+          "options": [
+            {
+              "value": "sans",
+              "label": {
+                "fr": "Sans fenêtre"
+              }
+            },
+            {
+              "value": "avec",
+              "label": {
+                "fr": "Avec fenêtre"
+              }
+            }
+          ],
+          "default": "sans"
+        },
+        {
+          "key": "colors",
+          "type": "cards",
+          "label": {
+            "fr": "Couleurs"
+          },
+          "options": [
+            {
+              "value": "1-couleur",
+              "label": {
+                "fr": "1 couleur"
+              }
+            },
+            {
+              "value": "quadri",
+              "label": {
+                "fr": "Quadrichromie"
+              }
+            }
+          ],
+          "default": "quadri"
+        },
+        {
+          "key": "quantity",
+          "type": "quantity",
+          "label": {
+            "fr": "Quantité"
+          },
+          "tiersFrom": "qty-flyers",
+          "default": 500,
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "chemises-a-rabats",
+      "category": "papeterie",
+      "kind": "2d",
+      "name": {
+        "fr": "Chemises à rabats"
+      },
+      "pricing": {
+        "mode": "grid",
+        "keys": [
+          "paper",
+          "sides",
+          "lamination",
+          "cardSlot"
+        ]
+      },
+      "artwork": {
+        "bleedMm": 3,
+        "safeMm": 5,
+        "minDpi": 300,
+        "pagesFrom": "sides",
+        "templateRequired": true
+      },
+      "preview": {
+        "shape": "sheet"
+      },
+      "fields": [
+        {
+          "key": "format",
+          "type": "size",
+          "label": {
+            "fr": "Format"
+          },
+          "unit": "mm",
+          "presets": [
+            {
+              "value": "A4-rabats",
+              "label": {
+                "fr": "Pour documents A4 (220 × 310 mm fermée)"
+              },
+              "w": 220,
+              "h": 310
+            }
+          ],
+          "allowCustom": false,
+          "default": "A4-rabats",
+          "required": true
+        },
+        {
+          "key": "paper",
+          "type": "select",
+          "label": {
+            "fr": "Papier"
+          },
+          "optionsFrom": "paper-card",
+          "default": "couche-mat-350",
+          "required": true
+        },
+        {
+          "key": "sides",
+          "type": "cards",
+          "label": {
+            "fr": "Impression"
+          },
+          "optionsFrom": "sides",
+          "default": "recto"
+        },
+        {
+          "key": "lamination",
+          "type": "select",
+          "label": {
+            "fr": "Pelliculage"
+          },
+          "optionsFrom": "lamination",
+          "default": "mat"
+        },
+        {
+          "key": "cardSlot",
+          "type": "toggle",
+          "label": {
+            "fr": "Encoches pour carte de visite"
+          },
+          "default": true
+        },
+        {
+          "key": "quantity",
+          "type": "quantity",
+          "label": {
+            "fr": "Quantité"
+          },
+          "tiersFrom": "qty-cards",
+          "default": 250,
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "stickers-etiquettes",
+      "category": "etiquettes",
+      "kind": "2d",
+      "name": {
+        "fr": "Stickers & étiquettes"
+      },
+      "summary": {
+        "fr": "Ronds, carrés ou à la forme, en planches ou en rouleau, avec dorure possible."
+      },
+      "pricing": {
+        "mode": "grid",
+        "keys": [
+          "shape",
+          "sizeBand",
+          "material",
+          "finish",
+          "packaging"
+        ],
+        "derived": {
+          "sizeBand": "from dimensions: <=50mm, <=100mm, <=200mm, >200mm"
+        }
+      },
+      "artwork": {
+        "bleedMm": 2,
+        "safeMm": 2,
+        "minDpi": 300,
+        "pages": 1,
+        "cutLineRequiredIf": {
+          "field": "shape",
+          "equals": "forme"
+        }
+      },
+      "preview": {
+        "shapeFrom": "shape"
+      },
+      "fields": [
+        {
+          "key": "shape",
+          "type": "cards",
+          "label": {
+            "fr": "Forme"
+          },
+          "options": [
+            {
+              "value": "rond",
+              "label": {
+                "fr": "Rond"
+              }
+            },
+            {
+              "value": "carre",
+              "label": {
+                "fr": "Carré"
+              }
+            },
+            {
+              "value": "rectangle",
+              "label": {
+                "fr": "Rectangle"
+              }
+            },
+            {
+              "value": "ovale",
+              "label": {
+                "fr": "Ovale"
+              }
+            },
+            {
+              "value": "forme",
+              "label": {
+                "fr": "Découpe à la forme"
+              },
+              "hint": {
+                "fr": "Ajoutez un tracé de découpe à votre fichier."
+              }
+            }
+          ],
+          "default": "rond",
+          "required": true
+        },
+        {
+          "key": "diameter",
+          "type": "number",
+          "label": {
+            "fr": "Diamètre (mm)"
+          },
+          "min": 20,
+          "max": 300,
+          "default": 50,
+          "showIf": {
+            "field": "shape",
+            "equals": "rond"
+          }
+        },
+        {
+          "key": "dimensions",
+          "type": "dimensions",
+          "label": {
+            "fr": "Dimensions (mm)"
+          },
+          "axes": [
+            "w",
+            "h"
+          ],
+          "unit": "mm",
+          "min": 20,
+          "max": 1000,
+          "default": {
+            "w": 60,
+            "h": 40
+          },
+          "showIf": {
+            "field": "shape",
+            "notEquals": "rond"
+          }
+        },
+        {
+          "key": "material",
+          "type": "select",
+          "label": {
+            "fr": "Support"
+          },
+          "options": [
+            {
+              "value": "vinyle-blanc",
+              "label": {
+                "fr": "Vinyle blanc"
+              }
+            },
+            {
+              "value": "transparent",
+              "label": {
+                "fr": "Vinyle transparent"
+              }
+            },
+            {
+              "value": "papier-couche",
+              "label": {
+                "fr": "Papier couché"
+              }
+            },
+            {
+              "value": "kraft",
+              "label": {
+                "fr": "Papier kraft"
+              }
+            },
+            {
+              "value": "metallise",
+              "label": {
+                "fr": "Métallisé argent"
+              }
+            }
+          ],
+          "default": "vinyle-blanc",
+          "required": true
+        },
+        {
+          "key": "finish",
+          "type": "select",
+          "label": {
+            "fr": "Finition"
+          },
+          "options": [
+            {
+              "value": "mat",
+              "label": {
+                "fr": "Mat"
+              }
+            },
+            {
+              "value": "brillant",
+              "label": {
+                "fr": "Brillant"
+              }
+            },
+            {
+              "value": "dorure",
+              "label": {
+                "fr": "Dorure à chaud"
+              }
+            }
+          ],
+          "default": "brillant"
+        },
+        {
+          "key": "packaging",
+          "type": "cards",
+          "label": {
+            "fr": "Conditionnement"
+          },
+          "options": [
+            {
+              "value": "planches",
+              "label": {
+                "fr": "En planches"
+              }
+            },
+            {
+              "value": "rouleau",
+              "label": {
+                "fr": "En rouleau (pose machine)"
+              }
+            }
+          ],
+          "default": "planches"
+        },
+        {
+          "key": "quantity",
+          "type": "quantity",
+          "label": {
+            "fr": "Quantité"
+          },
+          "tiersFrom": "qty-labels",
+          "default": 500,
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "roll-up",
+      "category": "grand-format",
+      "kind": "2d",
+      "name": {
+        "fr": "Roll-up"
+      },
+      "pricing": {
+        "mode": "grid",
+        "keys": [
+          "format",
+          "quality"
+        ]
+      },
+      "artwork": {
+        "bleedMm": 5,
+        "safeMm": 30,
+        "minDpi": 120,
+        "pages": 1,
+        "bottomZoneMm": 100
+      },
+      "preview": {
+        "shape": "rollup"
+      },
+      "fields": [
+        {
+          "key": "format",
+          "type": "size",
+          "label": {
+            "fr": "Format"
+          },
+          "unit": "cm",
+          "presets": [
+            {
+              "value": "85x200",
+              "label": {
+                "fr": "85 × 200 cm"
+              },
+              "w": 850,
+              "h": 2000
+            },
+            {
+              "value": "100x200",
+              "label": {
+                "fr": "100 × 200 cm"
+              },
+              "w": 1000,
+              "h": 2000
+            },
+            {
+              "value": "120x200",
+              "label": {
+                "fr": "120 × 200 cm"
+              },
+              "w": 1200,
+              "h": 2000
+            }
+          ],
+          "allowCustom": false,
+          "default": "85x200",
+          "required": true
+        },
+        {
+          "key": "quality",
+          "type": "cards",
+          "label": {
+            "fr": "Structure"
+          },
+          "options": [
+            {
+              "value": "standard",
+              "label": {
+                "fr": "Standard"
+              }
+            },
+            {
+              "value": "premium",
+              "label": {
+                "fr": "Premium (embase large)"
+              }
+            }
+          ],
+          "default": "standard"
+        },
+        {
+          "key": "quantity",
+          "type": "quantity",
+          "label": {
+            "fr": "Quantité"
+          },
+          "tiersFrom": "qty-small",
+          "default": 1,
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "baches-banderoles",
+      "category": "grand-format",
+      "kind": "2d",
+      "name": {
+        "fr": "Bâches & banderoles"
+      },
+      "pricing": {
+        "mode": "area",
+        "materialKey": "material",
+        "minAreaM2": 1,
+        "addons": [
+          "finishing"
+        ]
+      },
+      "artwork": {
+        "bleedMm": 20,
+        "safeMm": 50,
+        "minDpi": 72,
+        "pages": 1,
+        "scaleAllowed": "1:10"
+      },
+      "preview": {
+        "shape": "banner",
+        "eyeletsFrom": "finishing:oeillets"
+      },
+      "fields": [
+        {
+          "key": "dimensions",
+          "type": "dimensions",
+          "label": {
+            "fr": "Dimensions (cm)"
+          },
+          "axes": [
+            "w",
+            "h"
+          ],
+          "unit": "cm",
+          "min": 30,
+          "max": 1000,
+          "default": {
+            "w": 300,
+            "h": 100
+          },
+          "required": true
+        },
+        {
+          "key": "material",
+          "type": "select",
+          "label": {
+            "fr": "Matière"
+          },
+          "options": [
+            {
+              "value": "bache-510",
+              "label": {
+                "fr": "Bâche PVC 510 g"
+              }
+            },
+            {
+              "value": "micro-perforee",
+              "label": {
+                "fr": "Bâche micro-perforée (vent)"
+              }
+            },
+            {
+              "value": "mesh",
+              "label": {
+                "fr": "Mesh"
+              }
+            }
+          ],
+          "default": "bache-510",
+          "required": true
+        },
+        {
+          "key": "finishing",
+          "type": "checkboxes",
+          "label": {
+            "fr": "Finitions"
+          },
+          "options": [
+            {
+              "value": "ourlets",
+              "label": {
+                "fr": "Ourlets"
+              }
+            },
+            {
+              "value": "oeillets",
+              "label": {
+                "fr": "Œillets tous les 50 cm"
+              }
+            },
+            {
+              "value": "fourreaux",
+              "label": {
+                "fr": "Fourreaux (passage de tube)"
+              }
+            }
+          ],
+          "default": [
+            "ourlets",
+            "oeillets"
+          ]
+        },
+        {
+          "key": "quantity",
+          "type": "quantity",
+          "label": {
+            "fr": "Quantité"
+          },
+          "mode": "free",
+          "min": 1,
+          "max": 100,
+          "default": 1,
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "adhesifs-vitrophanie",
+      "category": "grand-format",
+      "kind": "2d",
+      "name": {
+        "fr": "Adhésifs & vitrophanie"
+      },
+      "pricing": {
+        "mode": "area",
+        "materialKey": "material",
+        "minAreaM2": 0.5,
+        "addons": [
+          "lamination",
+          "cut"
+        ]
+      },
+      "artwork": {
+        "bleedMm": 10,
+        "safeMm": 20,
+        "minDpi": 100,
+        "pages": 1
+      },
+      "preview": {
+        "shape": "sheet"
+      },
+      "fields": [
+        {
+          "key": "dimensions",
+          "type": "dimensions",
+          "label": {
+            "fr": "Dimensions (cm)"
+          },
+          "axes": [
+            "w",
+            "h"
+          ],
+          "unit": "cm",
+          "min": 10,
+          "max": 500,
+          "default": {
+            "w": 100,
+            "h": 50
+          },
+          "required": true
+        },
+        {
+          "key": "material",
+          "type": "select",
+          "label": {
+            "fr": "Support"
+          },
+          "options": [
+            {
+              "value": "vinyle-blanc",
+              "label": {
+                "fr": "Vinyle blanc"
+              }
+            },
+            {
+              "value": "transparent",
+              "label": {
+                "fr": "Vinyle transparent"
+              }
+            },
+            {
+              "value": "micro-perfore",
+              "label": {
+                "fr": "Micro-perforé (vision à sens unique)"
+              }
+            },
+            {
+              "value": "depoli",
+              "label": {
+                "fr": "Dépoli (effet verre sablé)"
+              }
+            }
+          ],
+          "default": "vinyle-blanc",
+          "required": true
+        },
+        {
+          "key": "lamination",
+          "type": "toggle",
+          "label": {
+            "fr": "Lamination de protection"
+          },
+          "default": true
+        },
+        {
+          "key": "cut",
+          "type": "cards",
+          "label": {
+            "fr": "Découpe"
+          },
+          "options": [
+            {
+              "value": "rectangle",
+              "label": {
+                "fr": "Rectangle"
+              }
+            },
+            {
+              "value": "forme",
+              "label": {
+                "fr": "À la forme"
+              }
+            }
+          ],
+          "default": "rectangle"
+        },
+        {
+          "key": "installation",
+          "type": "toggle",
+          "label": {
+            "fr": "Pose par notre équipe"
+          },
+          "default": false,
+          "forcesQuoteIfTrue": true
+        },
+        {
+          "key": "quantity",
+          "type": "quantity",
+          "label": {
+            "fr": "Quantité"
+          },
+          "mode": "free",
+          "min": 1,
+          "max": 500,
+          "default": 1,
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "panneaux-rigides",
+      "category": "grand-format",
+      "kind": "2d",
+      "name": {
+        "fr": "Panneaux rigides"
+      },
+      "summary": {
+        "fr": "Forex, Dibond ou Plexiglas imprimés en direct."
+      },
+      "pricing": {
+        "mode": "area",
+        "materialKey": "material",
+        "minAreaM2": 0.25,
+        "addons": [
+          "fixing"
+        ]
+      },
+      "artwork": {
+        "bleedMm": 5,
+        "safeMm": 15,
+        "minDpi": 150,
+        "pages": 1
+      },
+      "preview": {
+        "shape": "panel"
+      },
+      "fields": [
+        {
+          "key": "dimensions",
+          "type": "dimensions",
+          "label": {
+            "fr": "Dimensions (cm)"
+          },
+          "axes": [
+            "w",
+            "h"
+          ],
+          "unit": "cm",
+          "min": 10,
+          "max": 300,
+          "default": {
+            "w": 60,
+            "h": 40
+          },
+          "required": true
+        },
+        {
+          "key": "material",
+          "type": "select",
+          "label": {
+            "fr": "Support"
+          },
+          "options": [
+            {
+              "value": "forex-3",
+              "label": {
+                "fr": "PVC Forex 3 mm"
+              }
+            },
+            {
+              "value": "forex-5",
+              "label": {
+                "fr": "PVC Forex 5 mm"
+              }
+            },
+            {
+              "value": "forex-10",
+              "label": {
+                "fr": "PVC Forex 10 mm"
+              }
+            },
+            {
+              "value": "dibond-3",
+              "label": {
+                "fr": "Dibond 3 mm"
+              }
+            },
+            {
+              "value": "plexi-5",
+              "label": {
+                "fr": "Plexiglas 5 mm"
+              }
+            }
+          ],
+          "default": "forex-5",
+          "required": true
+        },
+        {
+          "key": "fixing",
+          "type": "select",
+          "label": {
+            "fr": "Fixation"
+          },
+          "options": [
+            {
+              "value": "aucune",
+              "label": {
+                "fr": "Aucune"
+              }
+            },
+            {
+              "value": "entretoises",
+              "label": {
+                "fr": "Entretoises"
+              }
+            },
+            {
+              "value": "adhesif",
+              "label": {
+                "fr": "Adhésif double face"
+              }
+            },
+            {
+              "value": "perforations",
+              "label": {
+                "fr": "Perçages aux coins"
+              }
+            }
+          ],
+          "default": "aucune"
+        },
+        {
+          "key": "quantity",
+          "type": "quantity",
+          "label": {
+            "fr": "Quantité"
+          },
+          "mode": "free",
+          "min": 1,
+          "max": 200,
+          "default": 1,
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "toiles-canvas",
+      "category": "decoration",
+      "kind": "2d",
+      "name": {
+        "fr": "Toiles canvas"
+      },
+      "pricing": {
+        "mode": "grid",
+        "keys": [
+          "format",
+          "frame",
+          "edge"
+        ]
+      },
+      "artwork": {
+        "bleedMm": 0,
+        "minDpi": 150,
+        "pages": 1,
+        "wrapMmFrom": "frame"
+      },
+      "preview": {
+        "shape": "canvas",
+        "depthFrom": "frame"
+      },
+      "fields": [
+        {
+          "key": "format",
+          "type": "size",
+          "label": {
+            "fr": "Format"
+          },
+          "unit": "cm",
+          "presets": [
+            {
+              "value": "30x40",
+              "label": {
+                "fr": "30 × 40 cm"
+              },
+              "w": 300,
+              "h": 400
+            },
+            {
+              "value": "40x60",
+              "label": {
+                "fr": "40 × 60 cm"
+              },
+              "w": 400,
+              "h": 600
+            },
+            {
+              "value": "60x90",
+              "label": {
+                "fr": "60 × 90 cm"
+              },
+              "w": 600,
+              "h": 900
+            },
+            {
+              "value": "80x120",
+              "label": {
+                "fr": "80 × 120 cm"
+              },
+              "w": 800,
+              "h": 1200
+            }
+          ],
+          "allowCustom": true,
+          "custom": {
+            "minW": 200,
+            "maxW": 1500,
+            "minH": 200,
+            "maxH": 1500
+          },
+          "default": "40x60",
+          "required": true
+        },
+        {
+          "key": "orientation",
+          "type": "cards",
+          "label": {
+            "fr": "Orientation"
+          },
+          "options": [
+            {
+              "value": "portrait",
+              "label": {
+                "fr": "Portrait"
+              }
+            },
+            {
+              "value": "paysage",
+              "label": {
+                "fr": "Paysage"
+              }
+            }
+          ],
+          "default": "portrait"
+        },
+        {
+          "key": "frame",
+          "type": "cards",
+          "label": {
+            "fr": "Châssis"
+          },
+          "options": [
+            {
+              "value": "2cm",
+              "label": {
+                "fr": "2 cm"
+              },
+              "depthMm": 20
+            },
+            {
+              "value": "4cm",
+              "label": {
+                "fr": "4 cm (galerie)"
+              },
+              "depthMm": 40
+            }
+          ],
+          "default": "2cm"
+        },
+        {
+          "key": "edge",
+          "type": "select",
+          "label": {
+            "fr": "Bords"
+          },
+          "options": [
+            {
+              "value": "miroir",
+              "label": {
+                "fr": "Image en miroir"
+              }
+            },
+            {
+              "value": "image",
+              "label": {
+                "fr": "Image enveloppante"
+              }
+            },
+            {
+              "value": "couleur",
+              "label": {
+                "fr": "Couleur unie"
+              }
+            }
+          ],
+          "default": "miroir"
+        },
+        {
+          "key": "quantity",
+          "type": "quantity",
+          "label": {
+            "fr": "Quantité"
+          },
+          "tiersFrom": "qty-small",
+          "default": 1,
+          "required": true
+        }
+      ]
+    },
+    {
+      "slug": "deco-murale",
+      "category": "decoration",
+      "kind": "2d",
+      "name": {
+        "fr": "Décoration murale & papier peint"
+      },
+      "pricing": {
+        "mode": "area",
+        "materialKey": "material",
+        "minAreaM2": 1,
+        "addons": [
+          "installation"
+        ]
+      },
+      "artwork": {
+        "bleedMm": 50,
+        "minDpi": 72,
+        "pages": 1,
+        "scaleAllowed": "1:10"
+      },
+      "preview": {
+        "shape": "wall"
+      },
+      "fields": [
+        {
+          "key": "dimensions",
+          "type": "dimensions",
+          "label": {
+            "fr": "Dimensions du mur (cm)"
+          },
+          "axes": [
+            "w",
+            "h"
+          ],
+          "unit": "cm",
+          "min": 50,
+          "max": 2000,
+          "default": {
+            "w": 300,
+            "h": 250
+          },
+          "required": true
+        },
+        {
+          "key": "material",
+          "type": "select",
+          "label": {
+            "fr": "Matière"
+          },
+          "options": [
+            {
+              "value": "intisse",
+              "label": {
+                "fr": "Papier peint intissé"
+              }
+            },
+            {
+              "value": "vinyle-adhesif",
+              "label": {
+                "fr": "Vinyle adhésif mural"
+              }
+            },
+            {
+              "value": "toile-textile",
+              "label": {
+                "fr": "Toile textile"
+              }
+            }
+          ],
+          "default": "intisse",
+          "required": true
+        },
+        {
+          "key": "installation",
+          "type": "toggle",
+          "label": {
+            "fr": "Pose par notre équipe"
+          },
+          "default": false,
+          "forcesQuoteIfTrue": true
+        },
+        {
+          "key": "wallPhotos",
+          "type": "file",
+          "label": {
+            "fr": "Photos du mur (facultatif)"
+          },
+          "accept": [
+            "jpg",
+            "png",
+            "heic"
+          ],
+          "maxFiles": 5
+        }
+      ]
+    },
+    {
+      "slug": "packaging-sur-mesure",
+      "category": "packaging",
+      "kind": "quote",
+      "name": {
+        "fr": "Packaging sur mesure"
+      },
+      "summary": {
+        "fr": "Étuis, boîtes pliantes, boîtes bouteille, coffrets. Les modèles standard se configurent en 3D (/sur-mesure/boites) ; ce formulaire sert pour tout le reste."
+      },
+      "pricing": {
+        "mode": "quote"
+      },
+      "artwork": {
+        "optional": true,
+        "accept": [
+          "pdf",
+          "ai",
+          "eps"
+        ]
+      },
+      "fields": [
+        {
+          "key": "boxType",
+          "type": "cards",
+          "label": {
+            "fr": "Type d'emballage"
+          },
+          "options": [
+            {
+              "value": "etui",
+              "label": {
+                "fr": "Étui (bouteille, flacon, cosmétique)"
+              }
+            },
+            {
+              "value": "boite-pliante",
+              "label": {
+                "fr": "Boîte pliante à rabats"
+              }
+            },
+            {
+              "value": "boite-poignee",
+              "label": {
+                "fr": "Boîte avec poignée"
+              }
+            },
+            {
+              "value": "coffret",
+              "label": {
+                "fr": "Coffret rigide"
+              }
+            },
+            {
+              "value": "autre",
+              "label": {
+                "fr": "Autre / je ne sais pas"
+              }
+            }
+          ],
+          "required": true
+        },
+        {
+          "key": "dimensions",
+          "type": "dimensions",
+          "label": {
+            "fr": "Dimensions intérieures (mm)"
+          },
+          "axes": [
+            "l",
+            "w",
+            "h"
+          ],
+          "unit": "mm",
+          "min": 20,
+          "max": 1000,
+          "required": true
+        },
+        {
+          "key": "material",
+          "type": "select",
+          "label": {
+            "fr": "Carton"
+          },
+          "options": [
+            {
+              "value": "compact-blanc",
+              "label": {
+                "fr": "Carton compact blanc"
+              }
+            },
+            {
+              "value": "kraft",
+              "label": {
+                "fr": "Carton kraft"
+              }
+            },
+            {
+              "value": "micro-cannelure",
+              "label": {
+                "fr": "Micro-cannelure (plus résistant)"
+              }
+            },
+            {
+              "value": "conseil",
+              "label": {
+                "fr": "Je souhaite un conseil"
+              }
+            }
+          ],
+          "default": "conseil"
+        },
+        {
+          "key": "finishes",
+          "type": "checkboxes",
+          "label": {
+            "fr": "Finitions"
+          },
+          "options": [
+            {
+              "value": "pelliculage",
+              "label": {
+                "fr": "Pelliculage"
+              }
+            },
+            {
+              "value": "dorure",
+              "label": {
+                "fr": "Dorure à chaud"
+              }
+            },
+            {
+              "value": "vernis-selectif",
+              "label": {
+                "fr": "Vernis sélectif"
+              }
+            },
+            {
+              "value": "fenetre",
+              "label": {
+                "fr": "Fenêtre transparente"
+              }
+            }
+          ]
+        },
+        {
+          "key": "quantity",
+          "type": "number",
+          "label": {
+            "fr": "Quantité souhaitée"
+          },
+          "min": 50,
+          "max": 1000000,
+          "default": 500,
+          "required": true
+        },
+        {
+          "key": "sample",
+          "type": "toggle",
+          "label": {
+            "fr": "Je souhaite un prototype avant production"
+          },
+          "default": false
+        },
+        {
+          "key": "references",
+          "type": "file",
+          "label": {
+            "fr": "Photos ou modèle existant (facultatif)"
+          },
+          "accept": [
+            "jpg",
+            "png",
+            "pdf"
+          ],
+          "maxFiles": 5
+        }
+      ],
+      "configurator": "/sur-mesure/boites"
+    },
+    {
+      "slug": "plv-presentoirs",
+      "category": "projets",
+      "kind": "quote",
+      "name": {
+        "fr": "PLV & présentoirs"
+      },
+      "pricing": {
+        "mode": "quote"
+      },
+      "artwork": {
+        "optional": true
+      },
+      "fields": [
+        {
+          "key": "displayType",
+          "type": "cards",
+          "label": {
+            "fr": "Type"
+          },
+          "options": [
+            {
+              "value": "comptoir",
+              "label": {
+                "fr": "Présentoir de comptoir"
+              }
+            },
+            {
+              "value": "sol",
+              "label": {
+                "fr": "Présentoir de sol"
+              }
+            },
+            {
+              "value": "habillage-gondole",
+              "label": {
+                "fr": "Habillage de gondole / linéaire"
+              }
+            },
+            {
+              "value": "stop-rayon",
+              "label": {
+                "fr": "Stop-rayon, wobbler"
+              }
+            }
+          ],
+          "required": true
+        },
+        {
+          "key": "dimensions",
+          "type": "dimensions",
+          "label": {
+            "fr": "Dimensions approximatives (cm)"
+          },
+          "axes": [
+            "w",
+            "h",
+            "d"
+          ],
+          "unit": "cm",
+          "min": 5,
+          "max": 300
+        },
+        {
+          "key": "productInfo",
+          "type": "textarea",
+          "label": {
+            "fr": "Produits à présenter (taille, poids, nombre)"
+          },
+          "required": true
+        },
+        {
+          "key": "quantity",
+          "type": "number",
+          "label": {
+            "fr": "Quantité"
+          },
+          "min": 1,
+          "max": 100000,
+          "default": 10,
+          "required": true
+        },
+        {
+          "key": "references",
+          "type": "file",
+          "label": {
+            "fr": "Visuels ou inspirations"
+          },
+          "accept": [
+            "jpg",
+            "png",
+            "pdf",
+            "ai"
+          ],
+          "maxFiles": 10
+        }
+      ],
+      "configurator": "/sur-mesure/presentoir"
+    },
+    {
+      "slug": "covering-vehicule",
+      "category": "projets",
+      "kind": "quote",
+      "name": {
+        "fr": "Covering & lettrage véhicule"
+      },
+      "pricing": {
+        "mode": "quote"
+      },
+      "artwork": {
+        "optional": true
+      },
+      "fields": [
+        {
+          "key": "vehicle",
+          "type": "select",
+          "label": {
+            "fr": "Véhicule"
+          },
+          "options": [
+            {
+              "value": "voiture",
+              "label": {
+                "fr": "Voiture"
+              }
+            },
+            {
+              "value": "utilitaire",
+              "label": {
+                "fr": "Utilitaire / fourgon"
+              }
+            },
+            {
+              "value": "camion",
+              "label": {
+                "fr": "Camion"
+              }
+            },
+            {
+              "value": "autre",
+              "label": {
+                "fr": "Autre"
+              }
+            }
+          ],
+          "required": true
+        },
+        {
+          "key": "model",
+          "type": "text",
+          "label": {
+            "fr": "Marque et modèle"
+          },
+          "required": true
+        },
+        {
+          "key": "coverage",
+          "type": "cards",
+          "label": {
+            "fr": "Couverture"
+          },
+          "options": [
+            {
+              "value": "lettrage",
+              "label": {
+                "fr": "Lettrage / logo"
+              }
+            },
+            {
+              "value": "partiel",
+              "label": {
+                "fr": "Covering partiel"
+              }
+            },
+            {
+              "value": "total",
+              "label": {
+                "fr": "Covering total"
+              }
+            }
+          ],
+          "required": true
+        },
+        {
+          "key": "vehicleCount",
+          "type": "number",
+          "label": {
+            "fr": "Nombre de véhicules"
+          },
+          "min": 1,
+          "max": 500,
+          "default": 1
+        },
+        {
+          "key": "vehiclePhotos",
+          "type": "file",
+          "label": {
+            "fr": "Photos du véhicule (4 côtés)"
+          },
+          "accept": [
+            "jpg",
+            "png",
+            "heic"
+          ],
+          "maxFiles": 8
+        }
+      ]
+    },
+    {
+      "slug": "signaletique-enseignes",
+      "category": "projets",
+      "kind": "quote",
+      "name": {
+        "fr": "Signalétique & lettres en relief"
+      },
+      "pricing": {
+        "mode": "quote"
+      },
+      "artwork": {
+        "optional": true,
+        "accept": [
+          "pdf",
+          "ai",
+          "eps",
+          "svg"
+        ]
+      },
+      "fields": [
+        {
+          "key": "signType",
+          "type": "cards",
+          "label": {
+            "fr": "Type"
+          },
+          "options": [
+            {
+              "value": "lettres-relief",
+              "label": {
+                "fr": "Lettres / logo en relief"
+              }
+            },
+            {
+              "value": "enseigne",
+              "label": {
+                "fr": "Enseigne de façade"
+              }
+            },
+            {
+              "value": "plaque",
+              "label": {
+                "fr": "Plaque professionnelle"
+              }
+            },
+            {
+              "value": "orientation",
+              "label": {
+                "fr": "Signalétique intérieure"
+              }
+            }
+          ],
+          "required": true
+        },
+        {
+          "key": "material",
+          "type": "select",
+          "label": {
+            "fr": "Matière souhaitée"
+          },
+          "options": [
+            {
+              "value": "pvc",
+              "label": {
+                "fr": "PVC"
+              }
+            },
+            {
+              "value": "plexi",
+              "label": {
+                "fr": "Plexiglas"
+              }
+            },
+            {
+              "value": "alu",
+              "label": {
+                "fr": "Aluminium / Dibond"
+              }
+            },
+            {
+              "value": "inox",
+              "label": {
+                "fr": "Inox"
+              }
+            },
+            {
+              "value": "conseil",
+              "label": {
+                "fr": "Je souhaite un conseil"
+              }
+            }
+          ],
+          "default": "conseil"
+        },
+        {
+          "key": "lighting",
+          "type": "cards",
+          "label": {
+            "fr": "Éclairage"
+          },
+          "options": [
+            {
+              "value": "non",
+              "label": {
+                "fr": "Sans"
+              }
+            },
+            {
+              "value": "led",
+              "label": {
+                "fr": "LED"
+              }
+            }
+          ],
+          "default": "non"
+        },
+        {
+          "key": "location",
+          "type": "cards",
+          "label": {
+            "fr": "Emplacement"
+          },
+          "options": [
+            {
+              "value": "interieur",
+              "label": {
+                "fr": "Intérieur"
+              }
+            },
+            {
+              "value": "exterieur",
+              "label": {
+                "fr": "Extérieur"
+              }
+            }
+          ],
+          "default": "interieur"
+        },
+        {
+          "key": "dimensions",
+          "type": "dimensions",
+          "label": {
+            "fr": "Taille approximative (cm)"
+          },
+          "axes": [
+            "w",
+            "h"
+          ],
+          "unit": "cm",
+          "min": 5,
+          "max": 2000
+        },
+        {
+          "key": "sitePhotos",
+          "type": "file",
+          "label": {
+            "fr": "Photos de l'emplacement"
+          },
+          "accept": [
+            "jpg",
+            "png",
+            "heic"
+          ],
+          "maxFiles": 5
+        }
+      ]
+    },
+    {
+      "slug": "projet-sur-mesure",
+      "category": "sur-mesure",
+      "kind": "quote",
+      "name": {
+        "fr": "Projet sur mesure"
+      },
+      "summary": {
+        "fr": "Un projet qui ne rentre dans aucune case : décrivez-le, nous vous proposons une solution et un devis."
+      },
+      "pricing": {
+        "mode": "quote"
+      },
+      "artwork": {
+        "optional": true,
+        "accept": [
+          "pdf",
+          "ai",
+          "eps",
+          "svg",
+          "jpg",
+          "png"
+        ]
+      },
+      "fields": [
+        {
+          "key": "projectType",
+          "type": "cards",
+          "label": {
+            "fr": "Type de projet"
+          },
+          "options": [
+            {
+              "value": "packaging",
+              "label": {
+                "fr": "Packaging"
+              }
+            },
+            {
+              "value": "plv",
+              "label": {
+                "fr": "PLV / présentoir"
+              }
+            },
+            {
+              "value": "stand",
+              "label": {
+                "fr": "Stand, événement, habillage"
+              }
+            },
+            {
+              "value": "signaletique",
+              "label": {
+                "fr": "Signalétique"
+              }
+            },
+            {
+              "value": "impression",
+              "label": {
+                "fr": "Impression spéciale"
+              }
+            },
+            {
+              "value": "autre",
+              "label": {
+                "fr": "Autre"
+              }
+            }
+          ],
+          "required": true
+        },
+        {
+          "key": "description",
+          "type": "textarea",
+          "label": {
+            "fr": "Décrivez votre besoin"
+          },
+          "hint": {
+            "fr": "Usage, matière souhaitée, contraintes…"
+          },
+          "maxLength": 3000,
+          "required": true
+        },
+        {
+          "key": "dimensions",
+          "type": "dimensions",
+          "label": {
+            "fr": "Dimensions approximatives (cm)"
+          },
+          "axes": [
+            "w",
+            "h",
+            "d"
+          ],
+          "unit": "cm",
+          "min": 1,
+          "max": 2000
+        },
+        {
+          "key": "quantity",
+          "type": "number",
+          "label": {
+            "fr": "Quantité"
+          },
+          "min": 1,
+          "max": 1000000,
+          "default": 1,
+          "required": true
+        },
+        {
+          "key": "deadline",
+          "type": "text",
+          "label": {
+            "fr": "Date souhaitée"
+          },
+          "hint": {
+            "fr": "Par exemple : avant le 15 mars"
+          }
+        },
+        {
+          "key": "references",
+          "type": "file",
+          "label": {
+            "fr": "Croquis, photos, inspirations"
+          },
+          "accept": [
+            "jpg",
+            "png",
+            "pdf",
+            "ai",
+            "heic"
+          ],
+          "maxFiles": 10
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "categories": [
+    { "slug": "packaging", "label": { "fr": "Packaging", "ar": "التغليف" } },
+    { "slug": "grand-format", "label": { "fr": "Grand format & covering", "ar": "الطباعة كبيرة الحجم" } },
+    { "slug": "plv", "label": { "fr": "PLV & présentoirs", "ar": "وسائل العرض" } },
+    { "slug": "signaletique", "label": { "fr": "Signalétique", "ar": "اللافتات" } },
+    { "slug": "etiquettes", "label": { "fr": "Étiquettes & stickers", "ar": "الملصقات" } },
+    { "slug": "impression", "label": { "fr": "Impression & édition", "ar": "الطباعة والنشر" } },
+    { "slug": "atelier", "label": { "fr": "L'atelier", "ar": "الورشة" } }
+  ],
+  "items": [
+    {
+      "file": "/portfolio/packaging-etui-huile-olive.jpg",
+      "category": "packaging",
+      "title": { "fr": "Étuis pour huile d'olive premium" },
+      "caption": { "fr": "Étuis carton imprimés en quadri pour bouteilles d'huile d'olive, avec base noire." },
+      "alt": { "fr": "Étuis jaunes et noirs pour bouteilles d'huile d'olive Terra Delyssa" },
+      "client": "Terra Delyssa",
+      "clientApproved": false,
+      "featured": true,
+      "width": 500, "height": 695
+    },
+    {
+      "file": "/portfolio/covering-vehicule-utilitaire.jpg",
+      "category": "grand-format",
+      "title": { "fr": "Covering d'un véhicule utilitaire" },
+      "caption": { "fr": "Habillage complet d'un fourgon aux couleurs d'une marque d'huile d'olive." },
+      "alt": { "fr": "Fourgon Iveco entièrement habillé en jaune avec visuels d'huile d'olive" },
+      "client": null,
+      "clientApproved": false,
+      "featured": true,
+      "width": 684, "height": 863
+    },
+    {
+      "file": "/portfolio/stickers-ronds-dorure.jpg",
+      "category": "etiquettes",
+      "title": { "fr": "Stickers ronds avec dorure" },
+      "caption": { "fr": "Étiquettes rondes transparentes avec dorure à chaud, découpées à la forme." },
+      "alt": { "fr": "Planche de stickers ronds INK'OLORS avec cercle doré" },
+      "client": "INK'OLORS",
+      "clientApproved": true,
+      "featured": true,
+      "width": 501, "height": 808
+    },
+    {
+      "file": "/portfolio/plv-presentoir-comptoir-carton.jpg",
+      "category": "plv",
+      "title": { "fr": "Présentoir de comptoir en carton" },
+      "caption": { "fr": "PLV de comptoir à trois niveaux avec découpes pour les produits." },
+      "alt": { "fr": "Présentoir carton vert et blanc Jufré à trois marches" },
+      "client": "Jufré",
+      "clientApproved": false,
+      "featured": true,
+      "width": 740, "height": 900
+    },
+    {
+      "file": "/portfolio/catalogue-couverture-rigide.jpg",
+      "category": "impression",
+      "title": { "fr": "Catalogue à couverture rigide" },
+      "caption": { "fr": "Catalogue produits format paysage, couverture cartonnée, impression haute définition." },
+      "alt": { "fr": "Catalogue Meuble Lina Outdoor Collection ouvert sur des pages de mobilier" },
+      "client": "Meuble Lina",
+      "clientApproved": false,
+      "featured": true,
+      "width": 680, "height": 755
+    },
+    {
+      "file": "/portfolio/habillage-kiosque-grand-format.jpg",
+      "category": "grand-format",
+      "title": { "fr": "Habillage d'un kiosque" },
+      "caption": { "fr": "Adhésifs grand format posés sur un kiosque modulaire." },
+      "alt": { "fr": "Kiosque bleu habillé de visuels verts et jaunes Tunisie Telecom 5G" },
+      "client": "Tunisie Telecom",
+      "clientApproved": false,
+      "featured": true,
+      "width": 747, "height": 609
+    },
+    {
+      "file": "/portfolio/menus-restaurant-simili-cuir.jpg",
+      "category": "impression",
+      "title": { "fr": "Menus de restaurant" },
+      "caption": { "fr": "Couvertures de menus en simili-cuir avec marquage blanc et visserie." },
+      "alt": { "fr": "Menus bleus Damascino avec logo blanc et vis métalliques" },
+      "client": "Damascino",
+      "clientApproved": false,
+      "featured": false,
+      "width": 506, "height": 864
+    },
+    {
+      "file": "/portfolio/packaging-boite-bouteille-poignee.jpg",
+      "category": "packaging",
+      "title": { "fr": "Boîte bouteille avec poignée" },
+      "caption": { "fr": "Boîte pliante blanche avec poignée intégrée, logo imprimé." },
+      "alt": { "fr": "Boîte blanche avec poignée découpée et logo Distrioil" },
+      "client": "Distrioil",
+      "clientApproved": false,
+      "featured": false,
+      "width": 478, "height": 819
+    },
+    {
+      "file": "/portfolio/plv-habillage-gondole.jpg",
+      "category": "plv",
+      "title": { "fr": "Habillage de gondole" },
+      "caption": { "fr": "Fronton et joues imprimés pour un linéaire de produits de beauté." },
+      "alt": { "fr": "Étagère de magasin habillée de visuels Sunflower Beauty Lab" },
+      "client": "Sunflower Beauty Lab",
+      "clientApproved": false,
+      "featured": false,
+      "width": 649, "height": 872
+    },
+    {
+      "file": "/portfolio/signaletique-logo-relief-accueil.jpg",
+      "category": "signaletique",
+      "title": { "fr": "Logo en relief pour un accueil" },
+      "caption": { "fr": "Lettres en relief fixées sur un mur d'accueil." },
+      "alt": { "fr": "Mur rouge d'accueil avec logo EMTOP en lettres blanches en relief" },
+      "client": "EMTOP",
+      "clientApproved": false,
+      "featured": false,
+      "width": 508, "height": 295
+    },
+    {
+      "file": "/portfolio/atelier-decoupe-numerique.jpg",
+      "category": "atelier",
+      "title": { "fr": "Découpe numérique à l'atelier" },
+      "caption": { "fr": "Table de découpe numérique en action sur une planche de packaging imprimée." },
+      "alt": { "fr": "Tête de découpe d'une table numérique au-dessus d'une feuille imprimée orange" },
+      "client": null,
+      "clientApproved": true,
+      "featured": false,
+      "width": 515, "height": 868
+    }
+  ]
+}

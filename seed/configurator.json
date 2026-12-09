@@ -1,0 +1,113 @@
+{
+  "$comment": "Sur-mesure configurators (see docs/SUR-MESURE.md). Sizes and ranges are PLACEHOLDERS to replace with the shop's real standard sizes. No prices here: they are entered in the back office. Panel geometry lives in code (lib/box/models/*.ts), not here.",
+  "version": 1,
+
+  "activities": [
+    { "id": "bijoux", "label": { "fr": "Bijoux & accessoires" } },
+    { "id": "cosmetique", "label": { "fr": "Cosmétique & beauté" } },
+    { "id": "parfums-bougies", "label": { "fr": "Parfums & bougies" } },
+    { "id": "alimentaire", "label": { "fr": "Alimentaire" } },
+    { "id": "huile-olive", "label": { "fr": "Huile d'olive" } },
+    { "id": "vetements", "label": { "fr": "Vêtements" } },
+    { "id": "ecommerce", "label": { "fr": "Colis e-commerce" } }
+  ],
+
+  "boxModels": [
+    {
+      "id": "mailer-0427",
+      "name": { "fr": "Boîte d'expédition à rabat" },
+      "standard": "FEFCO 0427",
+      "boardColors": ["brun", "blanc"],
+      "boardGrades": ["simple-cannelure", "micro-cannelure"],
+      "thicknessMm": { "simple-cannelure": 3, "micro-cannelure": 1.5 },
+      "faces": ["top", "front", "back", "left", "right", "bottom", "inside-top"],
+      "limits": { "L": [80, 600], "W": [60, 450], "H": [20, 250] },
+      "qty": { "step": 50, "default": 100, "recommended": 500 },
+      "sizes": [
+        { "L": 150, "W": 100, "H": 50, "activities": ["bijoux", "cosmetique"], "hint": { "fr": "Bijoux, petits cosmétiques" }, "white": true },
+        { "L": 200, "W": 150, "H": 60, "activities": ["cosmetique", "parfums-bougies"], "hint": { "fr": "Coffrets beauté, bougies" }, "white": true },
+        { "L": 250, "W": 200, "H": 80, "activities": ["alimentaire", "ecommerce"], "hint": { "fr": "Coffrets cadeaux, épicerie fine" }, "white": true },
+        { "L": 300, "W": 220, "H": 100, "activities": ["ecommerce", "vetements"], "hint": { "fr": "Colis e-commerce" }, "white": false },
+        { "L": 340, "W": 250, "H": 60, "activities": ["vetements"], "hint": { "fr": "T-shirts, chemises" }, "white": true }
+      ]
+    },
+    {
+      "id": "rsc-0201",
+      "name": { "fr": "Caisse américaine" },
+      "standard": "FEFCO 0201",
+      "boardColors": ["brun"],
+      "boardGrades": ["simple-cannelure", "double-cannelure"],
+      "thicknessMm": { "simple-cannelure": 3, "double-cannelure": 6 },
+      "faces": ["top", "front", "back", "left", "right"],
+      "limits": { "L": [150, 800], "W": [100, 600], "H": [100, 800] },
+      "qty": { "step": 10, "default": 50, "recommended": 200 },
+      "sizes": [
+        { "L": 300, "W": 200, "H": 200, "activities": ["ecommerce"], "hint": { "fr": "Petits colis" }, "white": false },
+        { "L": 400, "W": 300, "H": 300, "activities": ["ecommerce"], "hint": { "fr": "Colis moyens" }, "white": false },
+        { "L": 500, "W": 400, "H": 300, "activities": ["ecommerce", "alimentaire"], "hint": { "fr": "Groupage" }, "white": false },
+        { "L": 600, "W": 400, "H": 400, "activities": ["ecommerce"], "hint": { "fr": "Déménagement, gros volumes" }, "white": false }
+      ]
+    },
+    {
+      "id": "etui-tuck",
+      "name": { "fr": "Étui à rabats (bouteille, flacon)" },
+      "standard": "Tuck-end folding carton",
+      "boardColors": ["blanc"],
+      "boardGrades": ["carton-compact-350", "carton-compact-400"],
+      "thicknessMm": { "carton-compact-350": 0.5, "carton-compact-400": 0.6 },
+      "faces": ["front", "back", "left", "right", "top", "bottom"],
+      "limits": { "L": [30, 200], "W": [30, 200], "H": [60, 400] },
+      "qty": { "step": 100, "default": 500, "recommended": 1000 },
+      "sizes": [
+        { "L": 50, "W": 50, "H": 120, "activities": ["cosmetique", "parfums-bougies"], "hint": { "fr": "Flacons, sérums" }, "white": true },
+        { "L": 60, "W": 60, "H": 200, "activities": ["cosmetique", "huile-olive"], "hint": { "fr": "Bouteilles 25 cl" }, "white": true },
+        { "L": 75, "W": 75, "H": 300, "activities": ["huile-olive"], "hint": { "fr": "Bouteilles 50–75 cl" }, "white": true }
+      ]
+    }
+  ],
+
+  "printTypes": [
+    { "id": "serigraphie-1", "label": { "fr": "Sérigraphie 1 couleur" }, "priced": true, "hint": { "fr": "Idéal pour un logo" } },
+    { "id": "serigraphie-2", "label": { "fr": "Sérigraphie 2 couleurs" }, "priced": true },
+    { "id": "numerique", "label": { "fr": "Numérique quadri" }, "priced": false, "hint": { "fr": "Photos, dégradés, petites séries" } },
+    { "id": "offset", "label": { "fr": "Offset quadri" }, "priced": false, "hint": { "fr": "Grandes séries" } }
+  ],
+
+  "floorDisplay": {
+    "id": "presentoir-sol",
+    "name": { "fr": "Présentoir de sol en carton" },
+    "unit": "cm",
+    "ranges": {
+      "height": { "min": 120, "max": 200, "default": 160 },
+      "width": { "min": 30, "max": 80, "default": 45 },
+      "depth": { "min": 25, "max": 50, "default": 35 },
+      "headerHeight": { "min": 10, "max": 35, "default": 20 },
+      "bottomBand": { "min": 10, "max": 35, "default": 15 },
+      "shelves": { "min": 2, "max": 6, "default": 4 },
+      "lip": { "min": 3, "max": 10, "default": 5 }
+    },
+    "headerShapes": ["arrondi", "droit"],
+    "sideTops": ["droit", "arrondi", "descendant-avant"],
+    "bases": ["aucun", "renforce", "avec-plinthe"],
+    "colors": ["brun", "blanc", "quadri"],
+    "artworkFaces": ["fronton", "cote-gauche", "cote-droit", "bandeau-bas", "rebords"],
+    "loadAdvice": [
+      { "maxKgPerShelf": 5, "board": "simple-cannelure" },
+      { "maxKgPerShelf": 12, "board": "double-cannelure" },
+      { "maxKgPerShelf": 999, "board": "sur-devis" }
+    ]
+  },
+
+  "settings": {
+    "showPrices": true,
+    "currency": "TND",
+    "vatRate": 0.19,
+    "smallRunThreshold": 100,
+    "plateFreeFromQty": 1000,
+    "infoTexts": {
+      "delais": { "fr": "[À confirmer par l'atelier]" },
+      "livraison": { "fr": "[À confirmer par l'atelier]" },
+      "paiement": { "fr": "[À confirmer par l'atelier]" }
+    }
+  }
+}

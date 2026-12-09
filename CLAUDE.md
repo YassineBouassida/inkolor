@@ -1,0 +1,64 @@
+# INK'OLORS — web-to-print site
+
+Website for **INK'OLORS**, a print shop in Sfax, Tunisia (offset, digital, custom packaging,
+large format, signage, displays). Customers configure a 2D print product through a form, or a
+box / floor display in a 3D sur-mesure configurator, upload their artwork, and request a quote
+(later: order online). The shop handles everything in a simple back office at `/admin`.
+
+## Read before working
+
+1. `docs/PLAN.md`: phases, the current task list, acceptance criteria. **Work only on the current phase.**
+2. `docs/BRAND.md`: name, logo, colours, fonts, tone, contact details.
+3. `docs/PRODUCT-FORMS.md`: the dynamic form system. This is the core of the app.
+4. `docs/SUR-MESURE.md`: 3D box and floor-display configurators + custom quote requests. **Business priority.**
+5. `docs/BACK-OFFICE.md`: the simple admin.
+6. `docs/LANDING.md`: pages and French copy. Mockups: `docs/design/*.png`.
+   `templates/*.html` are the same mockups as self-contained pages: open one (or read its markup) for exact
+   copy, font sizes, spacing and radii. The page markup is the JSON string on line 232 of each file.
+7. Data you import as-is: `seed/products.json`, `seed/portfolio.json`, `seed/configurator.json`. Images live in `public/`.
+
+## Out of scope (do not build)
+
+- **No 2D design editor** (no Fabric.js/Konva canvas, no free text/image layout).
+  Customers upload a finished file, or tick "Création graphique par notre équipe".
+  The only placement UI is in the 3D configurators: one uploaded image per face, moved and scaled.
+- No 3D before Phase 2, and only in the sur-mesure configurators (`/sur-mesure/*`), lazy-loaded.
+
+## Stack
+
+- Next.js (latest stable, App Router, Server Actions), TypeScript `strict`.
+- Tailwind CSS + shadcn/ui. Brand tokens from `docs/BRAND.md` go into the Tailwind theme / CSS variables.
+- Forms: react-hook-form + zod. Zod schemas are **generated from** `seed/products.json`. Never hand-write a form per product.
+- Database: PostgreSQL + Drizzle ORM. Migrations are committed.
+- Auth: Better Auth (email + magic link; phone field on profile). Admin role for the shop.
+- i18n: next-intl. Locales: `fr` (default), `ar` (RTL, `dir="rtl"`). Every UI string is in message files.
+- Files: S3-compatible storage (Cloudflare R2) with presigned uploads, straight from the browser.
+- PDF thumbnails in the browser: pdf.js. Image processing on the server: sharp.
+- Email: Resend (or SMTP). WhatsApp: `https://wa.me/21622500930` click-to-chat links, no API.
+- 3D (Phase 2): three + @react-three/fiber + @react-three/drei, state in zustand. Box and display
+  geometry are pure TypeScript in `lib/box/` and `lib/display/` (no React), shared by the 3D view,
+  the SVG/PDF dieline and the server.
+- Tests: Vitest (units: form schema → zod, pricing, box geometry, SVG snapshots), Playwright (main user flows + screenshots).
+
+## Hard rules
+
+- **Never invent prices.** If a product or option has no price in the database, show "Sur devis"
+  and route it to a quote request. Prices are set by the shop in the admin.
+- **Prices are computed on the server only.** The client sends the chosen options; the server
+  validates them with the same zod schema and recomputes the total. Never trust a price from the browser.
+- **Money is an integer number of millimes** (1 DT = 1000 millimes; the dinar has 3 decimals).
+  Display it as `12,500 DT` (fr-TN format). VAT rate is a setting (default 19 %, confirm with the shop).
+  Display prices TTC, show HT in the cart summary.
+- Phone numbers: store E.164 (`+21622500930`), display `22 500 930`.
+- Uploaded customer files are private (signed URLs, admin + owner only).
+- Accessibility: labels on every field, keyboard-usable forms, alt text from `seed/portfolio.json`.
+- Spell the brand **INK'OLORS** in logos/titles and **Ink'olors** in running text. Never "Inkolors" or "Ink colors".
+
+## Way of working
+
+- One task from `docs/PLAN.md` at a time. When done: `pnpm typecheck && pnpm lint && pnpm test`, then tick it in PLAN.md.
+- For any UI change, run the Playwright screenshot script at 1440 px and 390 px wide, in `fr` and `ar`,
+  and look at the images before saying the task is done.
+- Ask before adding a dependency that is not in the stack above.
+- If something in the docs is unclear or a business fact is missing (prices, delays, machines),
+  add it to "Open questions" in `docs/PLAN.md` and use a visible placeholder. Don't guess.

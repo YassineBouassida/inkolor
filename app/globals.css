@@ -1,0 +1,162 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* The site has no dark theme. Keeping a class-based variant stops shadcn's `dark:`
+   classes from following the OS setting. */
+@custom-variant dark (&:is(.dark *));
+
+/* Brand palette: docs/BRAND.md. */
+:root {
+  --brand-purple: #6c1878;
+  --brand-purple-dark: #4a1052;
+  --brand-purple-mid: #8e2f88;
+  --brand-magenta: #a0409a;
+  --brand-pink: #c9709f;
+  --purple-tint: #f4eef5;
+  --on-purple-muted: #f3e8f2;
+  --ink: #1e1a21;
+  --ink-soft: #4b4450;
+  --ink-muted: #5c5560;
+  --paper: #faf7f4;
+  --line: #e7e1e8;
+  --line-strong: #d9d1db;
+  --cmyk-cyan: #00a3e0;
+  --cmyk-magenta: #e5007e;
+  --cmyk-yellow: #ffd100;
+  --cmyk-key: #1e1a21;
+
+  /* Inter + Outfit for Latin, Cairo for Arabic. Set by next/font in app/layout.tsx. */
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-outfit), system-ui, sans-serif;
+}
+
+:lang(ar) {
+  --font-body: var(--font-cairo), system-ui, sans-serif;
+  --font-display: var(--font-cairo), system-ui, sans-serif;
+}
+
+/* shadcn/ui semantic tokens, mapped to the brand. */
+:root {
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: #ffffff;
+  --card-foreground: var(--ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--ink);
+  --primary: var(--brand-purple);
+  --primary-foreground: #ffffff;
+  --secondary: var(--purple-tint);
+  --secondary-foreground: var(--brand-purple);
+  --muted: var(--purple-tint);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--purple-tint);
+  --accent-foreground: var(--brand-purple-dark);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: var(--line);
+  --input: var(--line-strong);
+  --ring: var(--brand-magenta);
+  --chart-1: var(--brand-purple);
+  --chart-2: var(--brand-magenta);
+  --chart-3: var(--brand-pink);
+  --chart-4: var(--cmyk-cyan);
+  --chart-5: var(--cmyk-yellow);
+  /* 10px base: sm 6 · md 8 · lg 10 · xl 14 · 2xl 18, the radii used in the mockups. */
+  --radius: 0.625rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--brand-purple);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--purple-tint);
+  --sidebar-accent-foreground: var(--brand-purple-dark);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--brand-magenta);
+}
+
+@theme inline {
+  --color-brand-purple: var(--brand-purple);
+  --color-brand-purple-dark: var(--brand-purple-dark);
+  --color-brand-purple-mid: var(--brand-purple-mid);
+  --color-brand-magenta: var(--brand-magenta);
+  --color-brand-pink: var(--brand-pink);
+  --color-purple-tint: var(--purple-tint);
+  --color-on-purple-muted: var(--on-purple-muted);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-paper: var(--paper);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-cmyk-cyan: var(--cmyk-cyan);
+  --color-cmyk-magenta: var(--cmyk-magenta);
+  --color-cmyk-yellow: var(--cmyk-yellow);
+  --color-cmyk-key: var(--cmyk-key);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-display);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* From the mockups: resting cards, chips and controls, hovered cards. */
+  --shadow-sm: 0 1px 4px rgb(0 0 0 / 0.08);
+  --shadow-md: 0 1px 4px rgb(0 0 0 / 0.12);
+  --shadow-lg: 0 8px 20px rgb(74 16 82 / 0.16);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-base/[1.6] text-foreground;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+}
