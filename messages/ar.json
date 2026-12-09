@@ -11,6 +11,55 @@
   "Home": {
     "tagline": "مطبعة احترافية في صفاقس"
   },
+  "Layout": {
+    "skipToContent": "الانتقال إلى المحتوى",
+    "homeLink": "INK'OLORS، الصفحة الرئيسية",
+    "phone": "الهاتف",
+    "whatsapp": "واتساب",
+    "nav": {
+      "label": "التنقل الرئيسي",
+      "products": "المنتجات",
+      "surMesure": "حسب الطلب",
+      "portfolio": "أعمالنا",
+      "packaging": "التغليف",
+      "largeFormat": "الطباعة كبيرة الحجم",
+      "workshop": "الورشة",
+      "contact": "اتصل بنا"
+    },
+    "quote": "اطلب عرض سعر",
+    "menu": "القائمة",
+    "closeMenu": "إغلاق القائمة",
+    "allProducts": "كل المنتجات",
+    "promo": {
+      "eyebrow": "حسب الطلب · ثلاثي الأبعاد",
+      "title": "علب ووسائل عرض بمقاساتك",
+      "cta": "اكتشف"
+    },
+    "footer": {
+      "description": "مطبعة احترافية في صفاقس. طباعة أوفست ورقمية، وتغليف حسب الطلب.",
+      "products": "المنتجات",
+      "company": "INK'OLORS",
+      "contact": "اتصل بنا",
+      "categories": {
+        "packaging": "التغليف",
+        "largeFormat": "الطباعة كبيرة الحجم",
+        "labels": "الملصقات والتسميات",
+        "printing": "الطباعة والنشر"
+      },
+      "faq": "الأسئلة الشائعة",
+      "cityLine": "{city} {postalCode}، تونس",
+      "streetPlaceholder": "[العنوان قيد التأكيد]",
+      "hoursPlaceholder": "[أوقات العمل قيد التأكيد]",
+      "legal": "الإشعارات القانونية",
+      "privacy": "الخصوصية"
+    },
+    "mobileBar": {
+      "label": "تواصل سريع",
+      "call": "اتصل",
+      "whatsapp": "واتساب",
+      "quote": "عرض سعر"
+    }
+  },
   "NotFound": {
     "title": "الصفحة غير موجودة",
     "text": "هذه الصفحة غير موجودة أو تم نقلها.",

@@ -38,6 +38,12 @@ box / floor display in a 3D sur-mesure configurator, upload their artwork, and r
   The proxy only checks that a session cookie exists: every back-office page and server action
   must call `requireSession()` (`lib/session.ts`) and check `canUseBackOffice()` (`lib/roles.ts`).
 - i18n: next-intl. Locales: `fr` (default), `ar` (RTL, `dir="rtl"`). Every UI string is in message files.
+  Always import `Link` from `@/i18n/navigation`, never `next/link`: it turns prefetching off, because
+  Next 16 prefetches the rewritten unprefixed French URLs in an endless loop.
+  Text stored as `{ fr, ar }` (seed, database) goes through `localized()` (`lib/localized.ts`).
+- Public pages live in `app/[locale]/(site)/`, whose layout adds the top bar, header, footer and
+  mobile action bar. Their data (`getSiteData()`, `lib/site-data.ts`) is cached: code that changes
+  settings or products must call `revalidateTag("settings")` / `revalidateTag("catalog")`.
 - Files: for now a private folder on the server (`STORAGE_DIR`, default `./storage`, never under
   `public/`), behind `lib/storage/` so S3-compatible storage (Cloudflare R2) can replace it later.
   Upload: `POST /api/uploads` → PUT to the signed URL it returns (max 200 MB). Read: only through

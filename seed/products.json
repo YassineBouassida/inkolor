@@ -1,53 +1,61 @@
 {
-  "$comment": "Product catalogue for INK'OLORS. Each product's 'fields' drive a generated form (see docs/PRODUCT-FORMS.md). No prices here on purpose: the shop sets them in the admin. Option lists are a starting point; the shop must confirm papers, formats and finishes they actually offer. Arabic labels are added later in the message files.",
+  "$comment": "Product catalogue for INK'OLORS. Each product's 'fields' drive a generated form (see docs/PRODUCT-FORMS.md). No prices here on purpose: the shop sets them in the admin. Option lists are a starting point; the shop must confirm papers, formats and finishes they actually offer. Arabic goes in `ar` next to `fr` (category and product names so far; the site falls back to fr). Arabic to be checked by a native speaker.",
   "version": 1,
   "categories": [
     {
       "slug": "papeterie",
       "name": {
-        "fr": "Papeterie & cartes"
+        "fr": "Papeterie & cartes",
+        "ar": "القرطاسية والبطاقات"
       }
     },
     {
       "slug": "marketing",
       "name": {
-        "fr": "Flyers, affiches & brochures"
+        "fr": "Flyers, affiches & brochures",
+        "ar": "المنشورات والمعلقات والكتيبات"
       }
     },
     {
       "slug": "etiquettes",
       "name": {
-        "fr": "Étiquettes & stickers"
+        "fr": "Étiquettes & stickers",
+        "ar": "الملصقات والتسميات"
       }
     },
     {
       "slug": "grand-format",
       "name": {
-        "fr": "Grand format"
+        "fr": "Grand format",
+        "ar": "الطباعة كبيرة الحجم"
       }
     },
     {
       "slug": "decoration",
       "name": {
-        "fr": "Décoration"
+        "fr": "Décoration",
+        "ar": "الديكور"
       }
     },
     {
       "slug": "packaging",
       "name": {
-        "fr": "Packaging"
+        "fr": "Packaging",
+        "ar": "التغليف"
       }
     },
     {
       "slug": "projets",
       "name": {
-        "fr": "Projets sur devis"
+        "fr": "Projets sur devis",
+        "ar": "مشاريع بعرض سعر"
       }
     },
     {
       "slug": "sur-mesure",
       "name": {
-        "fr": "Sur mesure"
+        "fr": "Sur mesure",
+        "ar": "حسب الطلب"
       }
     }
   ],
@@ -291,7 +299,8 @@
       "category": "papeterie",
       "kind": "2d",
       "name": {
-        "fr": "Cartes de visite"
+        "fr": "Cartes de visite",
+        "ar": "بطاقات الزيارة"
       },
       "summary": {
         "fr": "Cartes standard, carrées ou sur mesure, avec pelliculage, coins arrondis ou dorure."
@@ -468,7 +477,8 @@
       "category": "marketing",
       "kind": "2d",
       "name": {
-        "fr": "Flyers"
+        "fr": "Flyers",
+        "ar": "منشورات إعلانية"
       },
       "summary": {
         "fr": "Flyers A6, A5, A4 ou DL, impression numérique ou offset selon la quantité."
@@ -596,7 +606,8 @@
       "category": "marketing",
       "kind": "2d",
       "name": {
-        "fr": "Dépliants"
+        "fr": "Dépliants",
+        "ar": "مطويات"
       },
       "summary": {
         "fr": "Dépliants 2 ou 3 volets, pliés à l'atelier."
@@ -715,7 +726,8 @@
       "category": "marketing",
       "kind": "2d",
       "name": {
-        "fr": "Affiches"
+        "fr": "Affiches",
+        "ar": "معلقات"
       },
       "summary": {
         "fr": "Du A3 au A0, pour vitrine, événement ou affichage."
@@ -823,7 +835,8 @@
       "category": "marketing",
       "kind": "2d",
       "name": {
-        "fr": "Brochures & catalogues"
+        "fr": "Brochures & catalogues",
+        "ar": "كتيبات وكتالوجات"
       },
       "summary": {
         "fr": "Agrafées, dos carré collé, spirale ou couverture rigide."
@@ -1029,7 +1042,8 @@
       "category": "papeterie",
       "kind": "2d",
       "name": {
-        "fr": "Menus de restaurant"
+        "fr": "Menus de restaurant",
+        "ar": "قوائم الطعام للمطاعم"
       },
       "summary": {
         "fr": "Menus simples, pliés, livrets ou couvertures simili-cuir avec visserie."
@@ -1187,7 +1201,8 @@
       "category": "papeterie",
       "kind": "2d",
       "name": {
-        "fr": "Papier à en-tête"
+        "fr": "Papier à en-tête",
+        "ar": "ورق مروّس"
       },
       "pricing": {
         "mode": "grid",
@@ -1264,7 +1279,8 @@
       "category": "papeterie",
       "kind": "2d",
       "name": {
-        "fr": "Enveloppes personnalisées"
+        "fr": "Enveloppes personnalisées",
+        "ar": "أظرف"
       },
       "pricing": {
         "mode": "grid",
@@ -1382,7 +1398,8 @@
       "category": "papeterie",
       "kind": "2d",
       "name": {
-        "fr": "Chemises à rabats"
+        "fr": "Chemises à rabats",
+        "ar": "حافظات أوراق بأجنحة"
       },
       "pricing": {
         "mode": "grid",
@@ -1478,7 +1495,8 @@
       "category": "etiquettes",
       "kind": "2d",
       "name": {
-        "fr": "Stickers & étiquettes"
+        "fr": "Stickers & étiquettes",
+        "ar": "ملصقات وتسميات"
       },
       "summary": {
         "fr": "Ronds, carrés ou à la forme, en planches ou en rouleau, avec dorure possible."
@@ -1698,7 +1716,8 @@
       "category": "grand-format",
       "kind": "2d",
       "name": {
-        "fr": "Roll-up"
+        "fr": "Roll-up",
+        "ar": "رول أب"
       },
       "pricing": {
         "mode": "grid",
@@ -1794,7 +1813,8 @@
       "category": "grand-format",
       "kind": "2d",
       "name": {
-        "fr": "Bâches & banderoles"
+        "fr": "Bâches & banderoles",
+        "ar": "لافتات وبانرات"
       },
       "pricing": {
         "mode": "area",
@@ -1914,7 +1934,8 @@
       "category": "grand-format",
       "kind": "2d",
       "name": {
-        "fr": "Adhésifs & vitrophanie"
+        "fr": "Adhésifs & vitrophanie",
+        "ar": "لاصقات وتزيين الواجهات"
       },
       "pricing": {
         "mode": "area",
@@ -2047,7 +2068,8 @@
       "category": "grand-format",
       "kind": "2d",
       "name": {
-        "fr": "Panneaux rigides"
+        "fr": "Panneaux rigides",
+        "ar": "لوحات صلبة"
       },
       "summary": {
         "fr": "Forex, Dibond ou Plexiglas imprimés en direct."
@@ -2183,7 +2205,8 @@
       "category": "decoration",
       "kind": "2d",
       "name": {
-        "fr": "Toiles canvas"
+        "fr": "Toiles canvas",
+        "ar": "لوحات كانفاس"
       },
       "pricing": {
         "mode": "grid",
@@ -2346,7 +2369,8 @@
       "category": "decoration",
       "kind": "2d",
       "name": {
-        "fr": "Décoration murale & papier peint"
+        "fr": "Décoration murale & papier peint",
+        "ar": "ديكور جداري"
       },
       "pricing": {
         "mode": "area",
@@ -2443,7 +2467,8 @@
       "category": "packaging",
       "kind": "quote",
       "name": {
-        "fr": "Packaging sur mesure"
+        "fr": "Packaging sur mesure",
+        "ar": "تغليف حسب الطلب"
       },
       "summary": {
         "fr": "Étuis, boîtes pliantes, boîtes bouteille, coffrets. Les modèles standard se configurent en 3D (/sur-mesure/boites) ; ce formulaire sert pour tout le reste."
@@ -2623,7 +2648,8 @@
       "category": "projets",
       "kind": "quote",
       "name": {
-        "fr": "PLV & présentoirs"
+        "fr": "PLV & présentoirs",
+        "ar": "وسائل العرض وحوامل المنتجات"
       },
       "pricing": {
         "mode": "quote"
@@ -2722,7 +2748,8 @@
       "category": "projets",
       "kind": "quote",
       "name": {
-        "fr": "Covering & lettrage véhicule"
+        "fr": "Covering & lettrage véhicule",
+        "ar": "تغليف المركبات"
       },
       "pricing": {
         "mode": "quote"
@@ -2831,7 +2858,8 @@
       "category": "projets",
       "kind": "quote",
       "name": {
-        "fr": "Signalétique & lettres en relief"
+        "fr": "Signalétique & lettres en relief",
+        "ar": "اللافتات واللوحات الإرشادية"
       },
       "pricing": {
         "mode": "quote"
@@ -2998,7 +3026,8 @@
       "category": "sur-mesure",
       "kind": "quote",
       "name": {
-        "fr": "Projet sur mesure"
+        "fr": "Projet sur mesure",
+        "ar": "مشروع حسب الطلب"
       },
       "summary": {
         "fr": "Un projet qui ne rentre dans aucune case : décrivez-le, nous vous proposons une solution et un devis."

@@ -1,6 +1,6 @@
 ﻿import { expect, test, type Page } from "@playwright/test";
 import { desc, inArray, like } from "drizzle-orm";
-import { db, pool } from "../db/index.ts";
+import { db } from "../db/index.ts";
 import { users, verifications } from "../db/schema.ts";
 
 // Logs in for real: the magic link token is read from the database instead of an inbox.
@@ -27,7 +27,6 @@ test.beforeAll(async () => {
 test.afterAll(async () => {
   await db.delete(users).where(inArray(users.id, [staff.id, customer.id]));
   await db.delete(verifications).where(like(verifications.value, `%e2e-%-${stamp}@example.com%`));
-  await pool.end();
 });
 
 async function requestLink(page: Page, email: string) {

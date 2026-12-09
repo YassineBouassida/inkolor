@@ -13,10 +13,12 @@ import {
   catalogRows,
   configuratorRows,
   portfolioRows,
+  shopRows,
   readSeed,
   type CatalogSeed,
   type ConfiguratorSeed,
   type PortfolioSeed,
+  type ShopSeed,
   type SeedSettings,
 } from "./seed-data.ts";
 
@@ -30,6 +32,7 @@ type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
 const catalog = catalogRows(readSeed<CatalogSeed>("products.json"));
 const configurator = configuratorRows(readSeed<ConfiguratorSeed>("configurator.json"));
 const portfolio = portfolioRows(readSeed<PortfolioSeed>("portfolio.json"));
+const shop = shopRows(readSeed<ShopSeed>("shop.json"));
 
 async function seedSettings(
   tx: Tx,
@@ -113,6 +116,7 @@ await db.transaction(async (tx) => {
   await seedSettings(tx, settings, catalog.settings);
   await seedSettings(tx, settings, configurator.settings);
   await seedSettings(tx, settings, portfolio.settings);
+  await seedSettings(tx, settings, shop.settings);
   await seedSettings(tx, configSettings, configurator.configSettings);
 });
 

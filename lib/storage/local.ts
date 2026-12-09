@@ -11,7 +11,7 @@ import type { ReadableStream as NodeReadableStream } from "node:stream/web";
 export class FileTooLargeError extends Error {}
 
 export function storageRoot() {
-  return path.resolve(process.env.STORAGE_DIR || "storage");
+  return path.resolve(/*turbopackIgnore: true*/ process.env.STORAGE_DIR || "storage");
 }
 
 export function pathForKey(key: string) {
@@ -24,7 +24,8 @@ export function pathForKey(key: string) {
 /** Saves a stream under `key`, refusing more than `maxBytes`. Returns the size written. */
 export async function writeFile(key: string, body: ReadableStream<Uint8Array>, maxBytes: number) {
   const target = pathForKey(key);
-  await mkdir(path.dirname(target), { recursive: true });
+  // `turbopackIgnore`: these paths are runtime data, not files the build should bundle.
+  await mkdir(/*turbopackIgnore: true*/ path.dirname(target), { recursive: true });
   // Written next to the target first, so a broken upload never leaves a half file under `key`.
   const partial = `${target}.${crypto.randomUUID()}.part`;
   let bytes = 0;
@@ -39,28 +40,29 @@ export async function writeFile(key: string, body: ReadableStream<Uint8Array>, m
     await pipeline(
       Readable.fromWeb(body as NodeReadableStream<Uint8Array>),
       limit,
-      createWriteStream(partial, { flags: "wx" }),
+      createWriteStream(/*turbopackIgnore: true*/ partial, { flags: "wx" }),
     );
-    await rename(partial, target);
+    await rename(/*turbopackIgnore: true*/ partial, target);
     return bytes;
   } catch (error) {
-    await rm(partial, { force: true });
+    await rm(/*turbopackIgnore: true*/ partial, { force: true });
     throw error;
   }
 }
 
 export async function fileSize(key: string) {
   try {
-    return (await stat(pathForKey(key))).size;
+    return (await stat(/*turbopackIgnore: true*/ pathForKey(key))).size;
   } catch {
     return null;
   }
 }
 
 export function readFile(key: string) {
-  return Readable.toWeb(createReadStream(pathForKey(key))) as ReadableStream<Uint8Array>;
+  const stream = createReadStream(/*turbopackIgnore: true*/ pathForKey(key));
+  return Readable.toWeb(stream) as ReadableStream<Uint8Array>;
 }
 
 export async function deleteFile(key: string) {
-  await rm(pathForKey(key), { force: true });
+  await rm(/*turbopackIgnore: true*/ pathForKey(key), { force: true });
 }

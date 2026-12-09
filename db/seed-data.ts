@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { e164, type ShopContact } from "../lib/shop.ts";
 import type {
   configModels,
   configSettings,
@@ -12,7 +13,9 @@ import type {
 
 // Turns seed/*.json into table rows. Pure functions so the seed files can be checked without a database.
 
-export function readSeed<T>(name: "products.json" | "configurator.json" | "portfolio.json"): T {
+export function readSeed<T>(
+  name: "products.json" | "configurator.json" | "portfolio.json" | "shop.json",
+): T {
   return JSON.parse(readFileSync(new URL(`../seed/${name}`, import.meta.url), "utf8")) as T;
 }
 
@@ -57,6 +60,8 @@ export type PortfolioSeed = {
     height: number;
   }[];
 };
+
+export type ShopSeed = { contact: ShopContact };
 
 type SettingRow = typeof settings.$inferInsert;
 type ConfigSettingRow = typeof configSettings.$inferInsert;
@@ -184,4 +189,18 @@ export function portfolioRows(portfolio: PortfolioSeed) {
     defaults: [],
   };
   return { items, settings: settingRows };
+}
+
+export function shopRows(shop: ShopSeed) {
+  const { contact } = shop;
+  for (const phone of [...contact.phones, contact.whatsapp]) {
+    if (!e164.test(phone)) throw new Error(`Shop phone is not E.164: ${phone}`);
+  }
+  if (contact.phones.length === 0) throw new Error("The shop needs at least one phone number");
+  // The shop edits its details in the admin: only filled in when missing.
+  const settingRows: SeedSettings<SettingRow> = {
+    owned: [],
+    defaults: [{ key: "shop.contact", value: contact }],
+  };
+  return { settings: settingRows };
 }

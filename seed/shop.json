@@ -1,0 +1,14 @@
+{
+  "$comment": "Shop details shown on the site (top bar, header, footer, contact). From docs/BRAND.md. null = not known yet (see PLAN.md open question 2): the site shows a visible placeholder. Phones in E.164. The shop edits these later in /admin/parametres; the seed only fills them in when missing.",
+  "contact": {
+    "phones": ["+21622500930", "+21624909906"],
+    "whatsapp": "+21622500930",
+    "city": { "fr": "Sfax", "ar": "صفاقس" },
+    "postalCode": "3081",
+    "country": "TN",
+    "street": null,
+    "hours": null,
+    "email": null,
+    "social": {}
+  }
+}

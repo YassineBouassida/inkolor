@@ -11,6 +11,55 @@
   "Home": {
     "tagline": "Imprimerie professionnelle à Sfax"
   },
+  "Layout": {
+    "skipToContent": "Aller au contenu",
+    "homeLink": "INK'OLORS, accueil",
+    "phone": "Tél.",
+    "whatsapp": "WhatsApp",
+    "nav": {
+      "label": "Navigation principale",
+      "products": "Produits",
+      "surMesure": "Sur mesure",
+      "portfolio": "Réalisations",
+      "packaging": "Packaging",
+      "largeFormat": "Grand format",
+      "workshop": "L'atelier",
+      "contact": "Contact"
+    },
+    "quote": "Demander un devis",
+    "menu": "Menu",
+    "closeMenu": "Fermer le menu",
+    "allProducts": "Tous les produits",
+    "promo": {
+      "eyebrow": "Sur mesure · 3D",
+      "title": "Boîtes et présentoirs à vos dimensions",
+      "cta": "Découvrir"
+    },
+    "footer": {
+      "description": "Imprimerie professionnelle à Sfax. Offset & numérique, packaging personnalisé.",
+      "products": "Produits",
+      "company": "INK'OLORS",
+      "contact": "Contact",
+      "categories": {
+        "packaging": "Packaging",
+        "largeFormat": "Grand format",
+        "labels": "Étiquettes & stickers",
+        "printing": "Impression & édition"
+      },
+      "faq": "Questions fréquentes",
+      "cityLine": "{city} {postalCode}, Tunisie",
+      "streetPlaceholder": "[Rue à confirmer]",
+      "hoursPlaceholder": "[Horaires à confirmer]",
+      "legal": "Mentions légales",
+      "privacy": "Confidentialité"
+    },
+    "mobileBar": {
+      "label": "Contact rapide",
+      "call": "Appeler",
+      "whatsapp": "WhatsApp",
+      "quote": "Devis"
+    }
+  },
   "NotFound": {
     "title": "Page introuvable",
     "text": "Cette page n'existe pas ou a été déplacée.",

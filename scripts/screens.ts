@@ -68,7 +68,9 @@ const overflowing: string[] = [];
 for (const shot of screenshotPlan(positionals, base, values.out)) {
   const page = await context.newPage();
   await page.setViewportSize({ width: shot.width, height: shot.height });
-  const response = await page.goto(shot.url, { waitUntil: "networkidle" });
+  const response = await page.goto(shot.url, { waitUntil: "load" });
+  // Link prefetches can keep the network busy; don't wait on them forever.
+  await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {});
   // Next's dev badge isn't part of the page.
   await page.addStyleTag({ content: "nextjs-portal { display: none !important; }" });
   await page.evaluate(() => document.fonts.ready);

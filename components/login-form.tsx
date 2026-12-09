@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
@@ -19,7 +19,6 @@ export function LoginForm() {
   const searchParams = useSearchParams();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
-  const sentHeading = useRef<HTMLHeadingElement>(null);
 
   // Better Auth sends people back here with ?error=… when a link is expired or already used.
   const linkFailed = searchParams.has("error") && status === "idle";
@@ -38,13 +37,17 @@ export function LoginForm() {
       metadata: { locale },
     });
     setStatus(error ? "error" : "sent");
-    if (!error) requestAnimationFrame(() => sentHeading.current?.focus());
   }
 
   if (status === "sent") {
     return (
       <div className="space-y-4">
-        <h2 ref={sentHeading} tabIndex={-1} className="text-xl font-semibold outline-none">
+        {/* Focused as soon as it appears, so screen readers announce that the link was sent. */}
+        <h2
+          ref={(heading) => heading?.focus()}
+          tabIndex={-1}
+          className="text-xl font-semibold outline-none"
+        >
           {t("sentTitle")}
         </h2>
         <p className="text-ink-soft">

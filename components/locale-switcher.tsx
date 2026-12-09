@@ -17,9 +17,11 @@ export function LocaleSwitcher() {
         <Fragment key={locale}>
           {i > 0 && <span aria-hidden>·</span>}
           {/* Canonical URL (`/…` for French, `/ar/…` for Arabic). next-intl's Link would
-              point at `/fr/…` and rely on a redirect that client navigation skips. */}
+              point at `/fr/…` and rely on a redirect that client navigation skips.
+              No prefetch: see Link in i18n/navigation.tsx. */}
           <Link
             href={getPathname({ href: pathname, locale })}
+            prefetch={false}
             lang={locale}
             aria-current={locale === current ? "true" : undefined}
             className="underline-offset-4 hover:underline aria-[current]:font-semibold aria-[current]:no-underline"

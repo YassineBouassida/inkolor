@@ -1,6 +1,7 @@
 # INK'OLORS: build plan
 
-**Current phase: 0**. Update this line when a phase is done.
+**Current phase: 1**. Update this line when a phase is done. (Phase 0 left open: P0.1's CI run
+on push waits for a GitHub remote; P0.7 Deploy skipped by the owner.)
 
 Goal: a showcase + web-to-print site for INK'OLORS (Sfax). Customers fill a dynamic form for 2D
 products, or design packaging and displays in **3D sur-mesure configurators** (like kobox.tn/sur-mesure),
@@ -47,7 +48,7 @@ Phases 1 and 2 (about 3.5–5 months before going live).
 
 ## Phase 1: Showcase + 2D forms + quotes + back office v1 (first launch)
 
-- [ ] **P1.1 Layout.** Top bar, sticky header with mega menu built from product categories + "Sur mesure" link, footer, mobile sticky bar (Appeler / WhatsApp / Devis). Contact details read from `settings`.
+- [x] **P1.1 Layout.** Top bar, sticky header with mega menu built from product categories + "Sur mesure" link, footer, mobile sticky bar (Appeler / WhatsApp / Devis). Contact details read from `settings`.
 - [ ] **P1.2 Home page.** All sections from `docs/LANDING.md` (including the Sur mesure band right after Services), matching the mockup. Real photos from `public/portfolio/`.
   *Done when:* screenshots at both widths match the mockup structure; Lighthouse mobile performance ≥ 90.
 - [ ] **P1.3 Category landing pages.** `/[category]` template from LANDING.md for packaging, grand-format, etiquettes, impression.

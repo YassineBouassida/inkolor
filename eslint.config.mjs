@@ -26,6 +26,20 @@ const eslintConfig = defineConfig([
       ],
     },
   },
+  {
+    files: ["**/*.{ts,tsx}"],
+    ignores: ["i18n/navigation.tsx", "components/locale-switcher.tsx"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          name: "next/link",
+          message:
+            "Import Link from @/i18n/navigation: it localizes the URL and turns off prefetching (see that file).",
+        },
+      ],
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

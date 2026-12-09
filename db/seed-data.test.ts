@@ -4,9 +4,11 @@ import {
   configuratorRows,
   portfolioRows,
   readSeed,
+  shopRows,
   type CatalogSeed,
   type ConfiguratorSeed,
   type PortfolioSeed,
+  type ShopSeed,
 } from "./seed-data";
 
 const catalog = readSeed<CatalogSeed>("products.json");
@@ -91,5 +93,28 @@ describe("portfolioRows", () => {
     expect(() => portfolioRows({ ...portfolio, items: [{ ...item, category: "nope" }] })).toThrow(
       /unknown category/,
     );
+  });
+});
+
+describe("shopRows", () => {
+  const shop = readSeed<ShopSeed>("shop.json");
+
+  it("fills in the shop's contact details only when missing", () => {
+    const { settings } = shopRows(shop);
+    expect(settings.owned).toEqual([]);
+    expect(settings.defaults).toEqual([{ key: "shop.contact", value: shop.contact }]);
+  });
+
+  it("requires E.164 phone numbers", () => {
+    const local = { contact: { ...shop.contact, phones: ["22 500 930"] } };
+    expect(() => shopRows(local)).toThrow(/E\.164/);
+  });
+});
+
+describe("Arabic names", () => {
+  it("exist for every category and product, falling back to French nowhere", () => {
+    for (const item of [...catalog.categories, ...catalog.products]) {
+      expect(item.name.ar?.trim(), item.name.fr).toBeTruthy();
+    }
   });
 });

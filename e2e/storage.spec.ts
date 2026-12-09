@@ -1,6 +1,7 @@
 import { expect, test, type APIRequestContext } from "@playwright/test";
 import { inArray } from "drizzle-orm";
-import { db, pool } from "../db/index.ts";
+// The pool is shared by every spec in a worker: don't close it here.
+import { db } from "../db/index.ts";
 import { uploads } from "../db/schema.ts";
 import { deleteFile } from "../lib/storage/local.ts";
 import { signedQuery } from "../lib/storage/signing.ts";
@@ -17,7 +18,6 @@ test.afterAll(async () => {
     for (const row of rows) await deleteFile(row.storageKey);
     await db.delete(uploads).where(inArray(uploads.id, created));
   }
-  await pool.end();
 });
 
 async function createUpload(request: APIRequestContext, name: string, size: number) {

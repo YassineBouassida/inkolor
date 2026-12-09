@@ -11,7 +11,7 @@ test("/ar renders in Arabic, right to left", async ({ page }) => {
   await page.goto("/ar");
   await expect(page.locator("html")).toHaveAttribute("lang", "ar");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-  await expect(page.getByText("مطبعة احترافية في صفاقس")).toBeVisible();
+  await expect(page.getByText("مطبعة احترافية في صفاقس", { exact: true })).toBeVisible();
 });
 
 test("the language switch goes from French to Arabic and back", async ({ page }) => {
