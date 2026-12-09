@@ -38,7 +38,7 @@ Phases 1 and 2 (about 3.5–5 months before going live).
 - [x] **P0.2 Brand tokens.** Colours, fonts (Outfit, Inter, Cairo via `next/font`), radius, shadows from `docs/BRAND.md` into Tailwind theme + CSS variables. A `/styleguide` dev page shows them.
 - [x] **P0.3 i18n.** next-intl with `fr` (default, no prefix) and `ar` (`/ar`, `dir="rtl"`). Use logical CSS properties (`ms-`, `me-`, `ps-`…) everywhere.
   *Done when:* switching language flips layout correctly on the styleguide page.
-- [ ] **P0.4 Database.** Postgres + Drizzle. Tables: `users`, `products` (schema jsonb, version), `product_prices`, `config_models`, `config_sizes`, `config_settings`, `portfolio_items`, `quote_requests`, `quote_lines`, `uploads`, `settings`, `audit_log`. Seed imports `seed/products.json`, `seed/portfolio.json`, `seed/configurator.json`.
+- [x] **P0.4 Database.** MariaDB / MySQL + Drizzle. Tables: `users`, `products` (schema JSON, version), `product_prices`, `config_models`, `config_sizes`, `config_settings`, `portfolio_items`, `quote_requests`, `quote_lines`, `uploads`, `settings`, `audit_log`. Seed imports `seed/products.json`, `seed/portfolio.json`, `seed/configurator.json`.
 - [ ] **P0.5 Auth.** Better Auth: magic link; roles `admin`, `staff`, `customer`. `/admin` protected by middleware.
 - [ ] **P0.6 Storage.** R2 bucket, presigned PUT upload route, private reads through signed URLs. Max 200 MB per file.
 - [ ] **P0.7 Deploy.** Preview deploy per branch, production on the main branch. Env vars documented in `.env.example`.
@@ -104,7 +104,8 @@ Blocking for launch are marked ⚠️.
 9. Prices per product (Phase 3), or which products stay "Sur devis".
 10. Arabic copy review by a native speaker.
 11. Packaging: minimum quantities, and confirm prototypes before production are offered (the copy says so).
-12. Domain name, hosting account, sender email.
+12. Domain name, hosting account, sender email. Which database the host runs (MariaDB or MySQL, and
+    the version): dev and CI use MariaDB 10.4, which is end-of-life; 10.6+ or MySQL 8 would be better.
 13. Sur mesure (Phase 2): the shop's **standard box sizes** and board grades per model, prices per size (brun/blanc), sérigraphie prices, plate fee, floor display size ranges and max load. The values in `seed/configurator.json` are placeholders.
 14. Quote PDF: matricule fiscal, bank details text, validity period, general conditions.
 15. Footer colour (for the owner, not the shop): BRAND.md and LANDING.md say dark purple `#4A1052`; the mockups

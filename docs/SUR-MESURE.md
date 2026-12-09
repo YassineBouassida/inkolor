@@ -116,7 +116,7 @@ Price: "Sur devis" (no grid in v1).
 Sources: box configurator, floor display configurator, generic form `projet-sur-mesure`, 2D products with `forcesQuote`.
 
 Stored in `quote_requests`:
-- `reference` (`IO-2026-0001`), `source` (box | display | custom | product), `modelId` + `modelVersion`, `config` (jsonb), indicative price (if any), `snapshotUrl` (PNG), `dielineUrl` (SVG, generated server-side from `config`, never trusted from the browser), artwork files, contact, message, status, internal notes, price lines, quote PDF url.
+- `reference` (`IO-2026-0001`), `source` (box | display | custom | product), `modelId` + `modelVersion`, `config` (JSON), indicative price (if any), `snapshotUrl` (PNG), `dielineUrl` (SVG, generated server-side from `config`, never trusted from the browser), artwork files, contact, message, status, internal notes, price lines, quote PDF url.
 - Status: Nouveau → En étude → Devis envoyé → Accepté → Prototype / BAT → En production → Livré · or Refusé / Sans suite.
 
 On submit:

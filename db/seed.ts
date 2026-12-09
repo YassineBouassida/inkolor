@@ -1,0 +1,128 @@
+import { isDeepStrictEqual } from "node:util";
+import { eq, sql } from "drizzle-orm";
+import { db, pool } from "./index.ts";
+import {
+  configModels,
+  configSettings,
+  configSizes,
+  portfolioItems,
+  products,
+  settings,
+} from "./schema.ts";
+import {
+  catalogRows,
+  configuratorRows,
+  portfolioRows,
+  readSeed,
+  type CatalogSeed,
+  type ConfiguratorSeed,
+  type PortfolioSeed,
+  type SeedSettings,
+} from "./seed-data.ts";
+
+// `pnpm db:seed` imports seed/*.json. Safe to run again: it updates what the seed files describe
+// and leaves alone what the shop manages in the admin (enabled/archived/approved flags, featured,
+// portfolio order, prices, settings), which it only fills in when missing. A product or model
+// whose definition changed gets a new version.
+
+type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
+
+const catalog = catalogRows(readSeed<CatalogSeed>("products.json"));
+const configurator = configuratorRows(readSeed<ConfiguratorSeed>("configurator.json"));
+const portfolio = portfolioRows(readSeed<PortfolioSeed>("portfolio.json"));
+
+async function seedSettings(
+  tx: Tx,
+  table: typeof settings | typeof configSettings,
+  rows: SeedSettings<{ key: string; value: unknown }>,
+) {
+  for (const row of rows.owned) {
+    await tx
+      .insert(table)
+      .values(row)
+      .onDuplicateKeyUpdate({ set: { value: row.value } });
+  }
+  for (const row of rows.defaults) {
+    await tx
+      .insert(table)
+      .values(row)
+      .onDuplicateKeyUpdate({ set: { key: sql`${table.key}` } });
+  }
+}
+
+const counts = { products: 0, productVersions: 0, models: 0, modelVersions: 0 };
+
+await db.transaction(async (tx) => {
+  const currentProducts = new Map(
+    (await tx.select().from(products)).map((product) => [product.slug, product]),
+  );
+  for (const row of catalog.products) {
+    const existing = currentProducts.get(row.slug);
+    if (!existing) {
+      await tx.insert(products).values(row);
+      counts.products++;
+      continue;
+    }
+    const changed = !isDeepStrictEqual(existing.schema, row.schema);
+    if (changed) counts.productVersions++;
+    const { category, kind, sortOrder, schema } = row;
+    await tx
+      .update(products)
+      .set({ category, kind, sortOrder, schema, version: existing.version + (changed ? 1 : 0) })
+      .where(eq(products.slug, row.slug));
+  }
+
+  const currentModels = new Map(
+    (await tx.select().from(configModels)).map((model) => [model.id, model]),
+  );
+  for (const row of configurator.models) {
+    const existing = currentModels.get(row.id);
+    if (!existing) {
+      await tx.insert(configModels).values(row);
+      counts.models++;
+      continue;
+    }
+    const { type, name, sortOrder, options } = row;
+    const changed = !isDeepStrictEqual(
+      { type: existing.type, name: existing.name, options: existing.options },
+      { type, name, options },
+    );
+    if (changed) counts.modelVersions++;
+    await tx
+      .update(configModels)
+      .set({ type, name, sortOrder, options, version: existing.version + (changed ? 1 : 0) })
+      .where(eq(configModels.id, row.id));
+  }
+
+  for (const size of configurator.sizes) {
+    const { activities, hint, whiteAvailable, sortOrder } = size;
+    await tx
+      .insert(configSizes)
+      .values(size)
+      .onDuplicateKeyUpdate({ set: { activities, hint, whiteAvailable, sortOrder } });
+  }
+
+  for (const item of portfolio.items) {
+    const { category, title, caption, alt, client, width, height } = item;
+    await tx
+      .insert(portfolioItems)
+      .values(item)
+      .onDuplicateKeyUpdate({ set: { category, title, caption, alt, client, width, height } });
+  }
+
+  await seedSettings(tx, settings, catalog.settings);
+  await seedSettings(tx, settings, configurator.settings);
+  await seedSettings(tx, settings, portfolio.settings);
+  await seedSettings(tx, configSettings, configurator.configSettings);
+});
+
+console.log(
+  [
+    `products: ${catalog.products.length} (${counts.products} new, ${counts.productVersions} new versions)`,
+    `configurator models: ${configurator.models.length} (${counts.models} new, ${counts.modelVersions} new versions)`,
+    `box sizes: ${configurator.sizes.length}`,
+    `portfolio items: ${portfolio.items.length}`,
+  ].join("\n"),
+);
+
+await pool.end();

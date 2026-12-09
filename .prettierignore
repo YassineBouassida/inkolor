@@ -3,6 +3,7 @@ docs/
 seed/
 templates/
 public/
+db/migrations/
 .screens/
 playwright-report/
 test-results/

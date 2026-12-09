@@ -59,7 +59,7 @@ type ArtworkRules = {
 };
 ```
 
-Store products in Postgres (`products` table with a `schema jsonb` column, versioned).
+Store products in the database (`products` table with a `schema` JSON column, versioned).
 `seed/products.json` is imported by `pnpm db:seed`. Orders keep a **copy of the schema version**
 they were made with, so editing a product later never breaks old orders.
 

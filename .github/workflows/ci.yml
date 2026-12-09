@@ -7,6 +7,22 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    services:
+      # Same engine and version as the dev database (WAMP).
+      mariadb:
+        image: mariadb:10.4
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+          MYSQL_DATABASE: inkolor
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    env:
+      DATABASE_URL: mysql://root@127.0.0.1:3306/inkolor
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -19,6 +35,13 @@ jobs:
       - run: pnpm lint
       - run: pnpm format:check
       - run: pnpm test
+      - name: Migrations match db/schema.ts
+        run: |
+          pnpm db:generate
+          test -z "$(git status --porcelain db/migrations)" || (echo "Run pnpm db:generate and commit the migration." && exit 1)
+      - run: pnpm db:migrate
+      - name: Seed twice (must be safe to rerun)
+        run: pnpm db:seed && pnpm db:seed
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm e2e
