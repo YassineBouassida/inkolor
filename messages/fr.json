@@ -1,0 +1,92 @@
+{
+  "Metadata": {
+    "title": "INK'OLORS",
+    "description": "Imprimerie professionnelle à Sfax : offset, numérique, packaging personnalisé."
+  },
+  "LocaleSwitcher": {
+    "label": "Langue",
+    "fr": "FR",
+    "ar": "العربية"
+  },
+  "Home": {
+    "tagline": "Imprimerie professionnelle à Sfax"
+  },
+  "NotFound": {
+    "title": "Page introuvable",
+    "text": "Cette page n'existe pas ou a été déplacée.",
+    "home": "Retour à l'accueil"
+  },
+  "Styleguide": {
+    "metaTitle": "Styleguide · INK'OLORS",
+    "eyebrow": "Développement",
+    "title": "Styleguide INK'OLORS",
+    "intro": "Les tokens de docs/BRAND.md tels qu'ils s'affichent dans l'application.",
+    "logo": {
+      "title": "Logo",
+      "altLight": "INK'OLORS Digital Printing",
+      "altPurple": "INK'OLORS Digital Printing, version sur fond violet",
+      "note": "JPG provisoires : ne jamais agrandir au-delà de la taille d'origine (360 px et 150 px). Fichier vectoriel à demander à l'imprimerie."
+    },
+    "colors": {
+      "title": "Couleurs de la marque",
+      "cmyk": "Accents CMJN (petites touches uniquement)",
+      "semantic": "Tokens shadcn/ui",
+      "use": {
+        "brandPurple": "Primaire : CTA, liens, sections violettes",
+        "brandPurpleDark": "Survol, fond du footer",
+        "brandPurpleMid": "Surtitres (maquettes)",
+        "brandMagenta": "Accents, swoosh, focus",
+        "brandPink": "Accents doux, tags (jamais en texte sur blanc)",
+        "purpleTint": "Puces, surfaces douces (maquettes)",
+        "onPurpleMuted": "Texte secondaire sur violet (maquettes)",
+        "ink": "Texte principal",
+        "inkSoft": "Paragraphes d'intro (maquettes)",
+        "inkMuted": "Méta, légendes (maquettes)",
+        "paper": "Fond de page",
+        "line": "Bordures",
+        "lineStrong": "Bordures des champs (maquettes)"
+      }
+    },
+    "typography": {
+      "title": "Typographie",
+      "headingFont": "Outfit · titres",
+      "bodyFont": "Inter · texte, 16 px / 1,6",
+      "h1": "Imprimerie à Sfax",
+      "h2": "Packaging personnalisé",
+      "h3": "Offset, numérique, grand format",
+      "body": "Choisissez un format, un papier et une finition, envoyez votre fichier : nous vérifions tout et vous envoyons un BAT avant impression. Retrait à l'atelier à Sfax.",
+      "medium": "Texte 500 : prix, quantités, délais."
+    },
+    "radii": {
+      "title": "Rayons",
+      "pill": "pilule"
+    },
+    "shadows": {
+      "title": "Ombres",
+      "sm": "Cartes au repos",
+      "md": "Puces, contrôles",
+      "lg": "Cartes au survol"
+    },
+    "buttons": {
+      "title": "Boutons",
+      "primary": "Demander un devis",
+      "secondary": "Voir les réalisations",
+      "outline": "Appeler",
+      "ghost": "Annuler",
+      "link": "En savoir plus",
+      "destructive": "Supprimer"
+    },
+    "direction": {
+      "title": "Sens de lecture",
+      "text": "Ces blocs utilisent des propriétés logiques (<code>ms-, me-, ps-, pe-, inset-s-, inset-e-</code>) : en arabe, tout passe de droite à gauche.",
+      "start": "Début",
+      "end": "Fin",
+      "next": "Suivant"
+    },
+    "purple": {
+      "title": "Sections violettes",
+      "heading": "Sur mesure",
+      "text": "Choisissez un modèle, entrez vos dimensions et voyez votre boîte en 3D."
+    }
+  }
+}

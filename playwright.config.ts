@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const port = 3000;
+// `next start` / `next dev` read PORT too, so `PORT=3001 pnpm e2e` works next to a running dev server.
+const port = Number(process.env.PORT ?? 3000);
 
 export default defineConfig({
   testDir: "e2e",

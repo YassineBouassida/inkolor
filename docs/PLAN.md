@@ -36,7 +36,7 @@ Phases 1 and 2 (about 3.5–5 months before going live).
 - [ ] **P0.1 Project setup.** Next.js (App Router, TS strict), Tailwind, shadcn/ui, ESLint, Prettier, Vitest, Playwright, pnpm scripts (`dev`, `typecheck`, `lint`, `test`, `e2e`, `db:migrate`, `db:seed`, `screens`).
   *Done when:* CI runs typecheck + lint + tests on every push.
 - [x] **P0.2 Brand tokens.** Colours, fonts (Outfit, Inter, Cairo via `next/font`), radius, shadows from `docs/BRAND.md` into Tailwind theme + CSS variables. A `/styleguide` dev page shows them.
-- [ ] **P0.3 i18n.** next-intl with `fr` (default, no prefix) and `ar` (`/ar`, `dir="rtl"`). Use logical CSS properties (`ms-`, `me-`, `ps-`…) everywhere.
+- [x] **P0.3 i18n.** next-intl with `fr` (default, no prefix) and `ar` (`/ar`, `dir="rtl"`). Use logical CSS properties (`ms-`, `me-`, `ps-`…) everywhere.
   *Done when:* switching language flips layout correctly on the styleguide page.
 - [ ] **P0.4 Database.** Postgres + Drizzle. Tables: `users`, `products` (schema jsonb, version), `product_prices`, `config_models`, `config_sizes`, `config_settings`, `portfolio_items`, `quote_requests`, `quote_lines`, `uploads`, `settings`, `audit_log`. Seed imports `seed/products.json`, `seed/portfolio.json`, `seed/configurator.json`.
 - [ ] **P0.5 Auth.** Better Auth: magic link; roles `admin`, `staff`, `customer`. `/admin` protected by middleware.
