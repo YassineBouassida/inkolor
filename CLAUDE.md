@@ -67,7 +67,8 @@ box / floor display in a 3D sur-mesure configurator, upload their artwork, and r
 
 - One task from `docs/PLAN.md` at a time. When done: `pnpm typecheck && pnpm lint && pnpm test`, then tick it in PLAN.md.
 - For any UI change, run the Playwright screenshot script at 1440 px and 390 px wide, in `fr` and `ar`,
-  and look at the images before saying the task is done.
+  and look at the images before saying the task is done: `pnpm screens /route …` with `pnpm dev`
+  running (`--as <email>` logs in first, for `/admin` pages). It fails if a page scrolls sideways.
 - Ask before adding a dependency that is not in the stack above.
 - If something in the docs is unclear or a business fact is missing (prices, delays, machines),
   add it to "Open questions" in `docs/PLAN.md` and use a visible placeholder. Don't guess.

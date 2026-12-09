@@ -42,8 +42,8 @@ Phases 1 and 2 (about 3.5–5 months before going live).
 - [x] **P0.5 Auth.** Better Auth: magic link; roles `admin`, `staff`, `customer`. `/admin` protected by middleware.
 - [x] **P0.6 Storage.** Private folder on the server for now (owner's decision; R2 later behind the same
   `lib/storage/` API), signed PUT upload route, private reads through signed URLs. Max 200 MB per file.
-- [ ] **P0.7 Deploy.** Preview deploy per branch, production on the main branch. Env vars documented in `.env.example`.
-- [ ] **P0.8 Screenshot script.** `pnpm screens <route>` saves Playwright screenshots at 1440 and 390 px, fr and ar, into `.screens/`.
+- [ ] ~~**P0.7 Deploy.**~~ *Skipped for now (owner's decision, 2026-12-09): no deploy work until asked.* Preview deploy per branch, production on the main branch. Env vars documented in `.env.example`.
+- [x] **P0.8 Screenshot script.** `pnpm screens <route>` saves Playwright screenshots at 1440 and 390 px, fr and ar, into `.screens/`.
 
 ## Phase 1: Showcase + 2D forms + quotes + back office v1 (first launch)
 

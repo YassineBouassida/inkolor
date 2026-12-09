@@ -18,7 +18,7 @@
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "node --env-file-if-exists=.env.local db/seed.ts",
     "user:create": "node --env-file-if-exists=.env.local db/create-user.ts",
-    "screens": "node -e \"console.error('screens: not set up yet (docs/PLAN.md P0.8)');process.exit(1)\""
+    "screens": "node --env-file-if-exists=.env.local scripts/screens.ts"
   },
   "dependencies": {
     "better-auth": "1.7.29",
