@@ -1,4 +1,7 @@
 import { readFileSync } from "node:fs";
+import * as z from "zod";
+import { catalogSchema, productSchema } from "../lib/forms/definition.ts";
+import { checkProduct } from "../lib/forms/engine.ts";
 import { e164, type ShopContact } from "../lib/shop.ts";
 import type {
   configModels,
@@ -96,6 +99,21 @@ export function catalogRows(catalog: CatalogSeed) {
       schema: product,
     };
   });
+
+  // Same checks as the form engine: a mistake in the JSON stops the seed, not a customer's form.
+  const formCatalog = catalogSchema.safeParse(catalog);
+  if (!formCatalog.success) {
+    throw new Error(`seed/products.json catalogue:\n${z.prettifyError(formCatalog.error)}`);
+  }
+  const problems = catalog.products.flatMap((product) => {
+    const parsed = productSchema.safeParse(product);
+    if (!parsed.success) return [`${product.slug}:\n${z.prettifyError(parsed.error)}`];
+    return checkProduct(parsed.data, formCatalog.data).map(
+      (problem) => `${product.slug}: ${problem}`,
+    );
+  });
+  if (problems.length) throw new Error(`seed/products.json:\n${problems.join("\n")}`);
+
   const settingRows: SeedSettings<SettingRow> = {
     owned: [
       { key: "catalog.version", value: catalog.version },

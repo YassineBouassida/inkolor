@@ -29,6 +29,9 @@ box / floor display in a 3D sur-mesure configurator, upload their artwork, and r
 - Next.js (latest stable, App Router, Server Actions), TypeScript `strict`.
 - Tailwind CSS + shadcn/ui. Brand tokens from `docs/BRAND.md` go into the Tailwind theme / CSS variables.
 - Forms: react-hook-form + zod. Zod schemas are **generated from** `seed/products.json`. Never hand-write a form per product.
+  The engine is `lib/forms/` (`buildZodSchema`, `defaultValues`, `resolveOptions`, `quoteReasons`):
+  the same schema validates in the browser and in the Server Action. Its issue messages are codes
+  (`required`, `invalid`, `min`, `max`, `maxLength`, `maxFiles`, `rule`) for the renderer to translate.
 - Database: MariaDB / MySQL + Drizzle ORM (`mysql2`). Schema in `db/schema.ts`; after changing it run
   `pnpm db:generate` and commit the migration (CI fails otherwise). `pnpm db:migrate`, `pnpm db:seed`
   (safe to rerun). Dev runs MariaDB 10.4: no `JSON_ARRAYAGG` or `LATERAL`, so Drizzle relational

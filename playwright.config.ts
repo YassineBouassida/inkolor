@@ -12,6 +12,9 @@ export default defineConfig({
   testDir: "e2e",
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
+  // One browser at a time: with two, the Next server on the dev machine stalled for ~10 s per
+  // request under the load (pages timed out at random). The whole suite takes ~25 s anyway.
+  workers: 1,
   reporter: process.env.CI ? "github" : "list",
   use: {
     baseURL,

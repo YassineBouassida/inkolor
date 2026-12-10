@@ -31,6 +31,19 @@ describe("catalogRows", () => {
     ]);
   });
 
+  it("rejects a product the form engine couldn't render", () => {
+    const [first] = catalog.products;
+    const broken = { ...first, fields: [{ key: "x", type: "colour-picker", label: { fr: "X" } }] };
+    expect(() => catalogRows({ ...catalog, products: [broken] })).toThrow(/cartes-de-visite/);
+    const unknownSet = {
+      ...first,
+      fields: [{ key: "x", type: "select", label: { fr: "X" }, optionsFrom: "nope" }],
+    };
+    expect(() => catalogRows({ ...catalog, products: [unknownSet] })).toThrow(
+      /unknown option set "nope"/,
+    );
+  });
+
   it("rejects a duplicate slug or an unknown category", () => {
     const [first] = catalog.products;
     expect(() => catalogRows({ ...catalog, products: [first, first] })).toThrow(/Duplicate/);
