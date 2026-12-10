@@ -67,6 +67,9 @@ box / floor display in a 3D sur-mesure configurator, upload their artwork, and r
 - Phone numbers: store E.164 (`+21622500930`), display `22 500 930`.
 - Uploaded customer files are private (signed URLs, admin + owner only).
 - Accessibility: labels on every field, keyboard-usable forms, alt text from `seed/portfolio.json`.
+- Portfolio photos are public only with `clientApproved: true`: read them through `getPortfolio()`
+  (`lib/portfolio.ts`), never straight from the table. `PORTFOLIO_PREVIEW_ALL=1` shows the rest in
+  development only.
 - Spell the brand **INK'OLORS** in logos/titles and **Ink'olors** in running text. Never "Inkolors" or "Ink colors".
 
 ## Way of working

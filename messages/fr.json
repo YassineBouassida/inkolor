@@ -9,7 +9,193 @@
     "ar": "العربية"
   },
   "Home": {
-    "tagline": "Imprimerie professionnelle à Sfax"
+    "meta": {
+      "title": "INK'OLORS · Imprimerie à Sfax | Offset, numérique, packaging",
+      "description": "Imprimerie professionnelle à Sfax : cartes de visite, flyers, stickers, packaging personnalisé, grand format et covering. Devis rapide et BAT avant impression."
+    },
+    "hero": {
+      "eyebrow": "Imprimerie professionnelle à Sfax",
+      "title": "Imprimez vos idées, de la carte de visite au covering.",
+      "text": "Offset et numérique, packaging personnalisé, grand format et PLV. Configurez votre produit en ligne, envoyez votre fichier, validez le BAT : on s'occupe du reste.",
+      "configure": "Configurer un produit",
+      "surMesure": "Créer sur mesure en 3D",
+      "quote": "Demander un devis",
+      "whatsapp": "WhatsApp {phone}",
+      "points": {
+        "proof": "BAT avant chaque impression",
+        "offset": "Offset & numérique",
+        "pickup": "Retrait à l'atelier ou livraison [livraison à confirmer]"
+      }
+    },
+    "services": {
+      "title": "Ce que nous imprimons",
+      "text": "De la petite série numérique au grand tirage offset, avec la finition faite chez nous.",
+      "items": {
+        "offset": {
+          "title": "Impression offset",
+          "text": "Grands tirages, couleurs constantes, prix dégressifs."
+        },
+        "digital": {
+          "title": "Impression numérique",
+          "text": "Petites séries, délais courts, personnalisation."
+        },
+        "packaging": {
+          "title": "Packaging personnalisé",
+          "text": "Étuis, boîtes et coffrets à vos dimensions."
+        },
+        "largeFormat": {
+          "title": "Grand format & covering",
+          "text": "Bâches, adhésifs, habillage de véhicules et de kiosques."
+        },
+        "labels": {
+          "title": "Étiquettes & stickers",
+          "text": "Toutes formes, en planches ou en rouleau, dorure possible."
+        },
+        "plv": {
+          "title": "PLV & signalétique",
+          "text": "Présentoirs, habillage de linéaires, lettres en relief."
+        }
+      }
+    },
+    "surMesure": {
+      "eyebrow": "Sur mesure · configurateurs 3D",
+      "title": "Votre packaging et vos présentoirs, conçus en 3D",
+      "text": "Choisissez un modèle, entrez vos dimensions, ajoutez votre logo : l'aperçu 3D et le plan de découpe se mettent à jour en direct. Vous recevez ensuite le devis de l'atelier.",
+      "boxes": {
+        "title": "Boîtes & caisses",
+        "text": "Boîte d'expédition, caisse, étui"
+      },
+      "display": {
+        "title": "Présentoir de sol",
+        "text": "Hauteur, étages, visuels"
+      },
+      "soon": "Bientôt",
+      "other": "Un autre projet ? Décrivez-le",
+      "previewTitle": "Aperçu du configurateur",
+      "previewLabel": "Illustration : boîte kraft avec votre logo, couvercle entrouvert",
+      "logo": "VOTRE LOGO",
+      "previewCaption": "Boîte d'expédition · 200 × 150 × 60 mm · Brun kraft",
+      "previewChip": "Prix indicatif ou sur devis"
+    },
+    "products": {
+      "title": "Produits populaires",
+      "text": "Choisissez un produit, remplissez le formulaire, envoyez votre fichier.",
+      "all": "Tous les produits",
+      "onQuote": "Sur devis",
+      "configure": "Configurer",
+      "meta": {
+        "cartes-de-visite": "85 × 55 mm · couché 350 g · pelliculage",
+        "flyers": "A6 à A4 · recto ou recto-verso",
+        "stickers-etiquettes": "Ronds, carrés ou à la forme · dorure",
+        "affiches": "A3 à A0 · papier photo ou dos bleu",
+        "roll-up": "85, 100 ou 120 × 200 cm",
+        "brochures-catalogues": "Agrafées, dos carré collé ou rigide",
+        "menus-restaurant": "Plié, livret ou simili-cuir",
+        "baches-banderoles": "Sur mesure · œillets et ourlets"
+      }
+    },
+    "portfolio": {
+      "title": "Nos réalisations",
+      "text": "Quelques projets sortis de notre atelier.",
+      "filterLabel": "Filtrer par catégorie",
+      "all": "Tout",
+      "seeAll": "Voir toutes les réalisations",
+      "open": "Agrandir : {title}",
+      "close": "Fermer"
+    },
+    "steps": {
+      "title": "Comment ça marche",
+      "items": {
+        "configure": {
+          "title": "Configurez",
+          "text": "Choisissez le format, le papier, les finitions et la quantité. Le prix s'affiche tout de suite."
+        },
+        "file": {
+          "title": "Envoyez votre fichier",
+          "text": "PDF, AI ou image haute définition. Pas de fichier ? Notre graphiste s'en charge."
+        },
+        "proof": {
+          "title": "Validez le BAT",
+          "text": "Nous vérifions votre fichier et vous envoyons une épreuve. Rien n'est imprimé sans votre accord."
+        },
+        "receive": {
+          "title": "Recevez votre commande",
+          "text": "Retrait à l'atelier à Sfax ou livraison [zones à confirmer]."
+        }
+      }
+    },
+    "workshop": {
+      "eyebrow": "L'atelier",
+      "title": "Un atelier équipé, de l'impression à la finition",
+      "text": "Impression offset et numérique, découpe numérique, façonnage : vos projets sont produits et finis chez nous, à Sfax.",
+      "skills": {
+        "offset": "Impression offset",
+        "digital": "Impression numérique",
+        "cutting": "Découpe numérique",
+        "finishing": "Façonnage & finitions"
+      },
+      "machines": "[Liste des machines à confirmer]"
+    },
+    "trusted": {
+      "title": "Ils nous font confiance"
+    },
+    "faq": {
+      "title": "Questions fréquentes",
+      "items": {
+        "files": {
+          "q": "Quels fichiers acceptez-vous ?",
+          "a": "PDF de préférence, AI, EPS, ou images JPG/PNG en haute définition. Prévoyez des fonds perdus : chaque produit indique ses règles et propose un gabarit."
+        },
+        "design": {
+          "q": "Je n'ai pas de fichier, pouvez-vous le créer ?",
+          "a": "Oui. Choisissez « Création graphique par notre équipe » : un graphiste vous contacte."
+        },
+        "custom": {
+          "q": "Pouvez-vous fabriquer un emballage à mes dimensions ?",
+          "a": "Oui. Configurez votre boîte en 3D sur la page Sur mesure, ou décrivez votre projet : nous vous envoyons un devis."
+        },
+        "proof": {
+          "q": "Qu'est-ce qu'un BAT ?",
+          "a": "Le bon à tirer est une épreuve de votre fichier que vous validez avant l'impression. Rien n'est imprimé sans votre accord."
+        },
+        "delays": {
+          "q": "Quels sont les délais ?",
+          "a": "[À confirmer par l'atelier]"
+        },
+        "payment": {
+          "q": "Comment payer ?",
+          "a": "[À confirmer : espèces, virement, D17, carte…]"
+        },
+        "delivery": {
+          "q": "Livrez-vous en dehors de Sfax ?",
+          "a": "[À confirmer]"
+        }
+      }
+    },
+    "contact": {
+      "title": "Parlons de votre projet",
+      "text": "Appelez-nous, écrivez-nous sur WhatsApp ou envoyez votre demande avec votre fichier.",
+      "phone": "Téléphone",
+      "whatsapp": "WhatsApp",
+      "address": "Adresse",
+      "hours": "Horaires",
+      "streetPlaceholder": "[rue à confirmer]",
+      "hoursPlaceholder": "[à confirmer]",
+      "whatsappCta": "Écrire sur WhatsApp",
+      "mapPlaceholder": "[Carte : adresse à confirmer]",
+      "form": {
+        "label": "Demande de devis",
+        "name": "Nom",
+        "phone": "Téléphone",
+        "product": "Produit",
+        "productPlaceholder": "Choisissez un produit",
+        "otherProduct": "Autre projet",
+        "message": "Votre besoin",
+        "file": "Fichier (facultatif)",
+        "submit": "Envoyer ma demande",
+        "notYet": "L'envoi en ligne arrive très bientôt. En attendant, appelez-nous ou écrivez-nous sur WhatsApp."
+      }
+    }
   },
   "Layout": {
     "skipToContent": "Aller au contenu",

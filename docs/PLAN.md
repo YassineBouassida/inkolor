@@ -49,7 +49,7 @@ Phases 1 and 2 (about 3.5–5 months before going live).
 ## Phase 1: Showcase + 2D forms + quotes + back office v1 (first launch)
 
 - [x] **P1.1 Layout.** Top bar, sticky header with mega menu built from product categories + "Sur mesure" link, footer, mobile sticky bar (Appeler / WhatsApp / Devis). Contact details read from `settings`.
-- [ ] **P1.2 Home page.** All sections from `docs/LANDING.md` (including the Sur mesure band right after Services), matching the mockup. Real photos from `public/portfolio/`.
+- [x] **P1.2 Home page.** All sections from `docs/LANDING.md` (including the Sur mesure band right after Services), matching the mockup. Real photos from `public/portfolio/`.
   *Done when:* screenshots at both widths match the mockup structure; Lighthouse mobile performance ≥ 90.
 - [ ] **P1.3 Category landing pages.** `/[category]` template from LANDING.md for packaging, grand-format, etiquettes, impression.
 - [ ] **P1.4 Portfolio.** `/realisations` grid + filter chips + lightbox. Only `clientApproved` items are public.
@@ -62,7 +62,9 @@ Phases 1 and 2 (about 3.5–5 months before going live).
 - [ ] **P1.10 Quote requests.** From a product form, the contact form, and the **generic custom-job form** (`projet-sur-mesure`). Reference number, emails to customer and shop, "Continuer sur WhatsApp" with a prefilled message. Rate limit + honeypot. Data model from `docs/SUR-MESURE.md` §5 so configurators plug in later.
 - [ ] **P1.11 Page `/sur-mesure` (first version).** Hero, 4 steps, chooser cards for the two configurators marked "Bientôt" (link to the generic form for now), generic form, inspiration photos (`docs/SUR-MESURE.md` §1).
 - [ ] **P1.12 Back office v1** (`docs/BACK-OFFICE.md`): dashboard, **Demandes de devis** (list, detail, price lines, **PDF quote** + email, status, internal notes), Réalisations, Produits (enable/disable, edit labels), Clients, Paramètres, Utilisateurs, audit log. Usable on a phone.
-- [ ] **P1.13 Launch checks.** SEO (titles, meta, sitemap, robots, JSON-LD), 404/500 pages, legal pages, analytics, all **[À confirmer]** placeholders reviewed with the shop.
+- [ ] **P1.13 Launch checks.** SEO (titles, meta, sitemap, robots, JSON-LD; the home page's Open Graph
+  image from LANDING.md uses the packaging photo, so it waits for that client's approval; `SITE_URL`
+  set to the real domain, or canonical links point at localhost), 404/500 pages, legal pages, analytics, all **[À confirmer]** placeholders reviewed with the shop.
 
 ## Phase 2: Sur mesure, 3D configurators (priority)
 

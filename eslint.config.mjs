@@ -5,7 +5,8 @@ import nextTs from "eslint-config-next/typescript";
 // Physical left/right Tailwind classes break the Arabic (RTL) layout: use ms-/me-/ps-/pe-,
 // inset-s-/inset-e-, border-s/border-e, rounded-s/rounded-e, text-start/text-end instead.
 const physicalClass =
-  /(^|[\s:])-?((scroll-)?[mp][lr]|border-[lr]|rounded-[lr]|rounded-[tb][lr])\b|(^|[\s:])-?(left|right)-|(^|[\s:])(text|float|clear)-(left|right)\b/
+  // Margin/padding classes always have a value (`pr-4`), so "présentoirs" doesn't match.
+  /(^|[\s:])-?(scroll-)?[mp][lr]-|(^|[\s:])-?(border-[lr]|rounded-[lr]|rounded-[tb][lr])\b|(^|[\s:])-?(left|right)-|(^|[\s:])(text|float|clear)-(left|right)\b/
     .source;
 const physicalClassMessage =
   "Use logical Tailwind classes (ms-, me-, ps-, pe-, inset-s-, inset-e-, text-start…) so the layout flips in Arabic.";

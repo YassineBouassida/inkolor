@@ -73,7 +73,20 @@ for (const shot of screenshotPlan(positionals, base, values.out)) {
   await page.waitForLoadState("networkidle", { timeout: 5000 }).catch(() => {});
   // Next's dev badge isn't part of the page.
   await page.addStyleTag({ content: "nextjs-portal { display: none !important; }" });
-  await page.evaluate(() => document.fonts.ready);
+  // Scroll through the page so lazy images load, then wait for them.
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += window.innerHeight) {
+      window.scrollTo(0, y);
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    window.scrollTo(0, 0);
+    await Promise.all(
+      [...document.images].map((image) =>
+        image.complete ? null : new Promise((resolve) => (image.onload = image.onerror = resolve)),
+      ),
+    );
+    await document.fonts.ready;
+  });
   await page.screenshot({ path: shot.file, fullPage: true });
 
   const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);

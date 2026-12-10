@@ -4,14 +4,85 @@ test("home page renders in French by default, left to right", async ({ page }) =
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "fr");
   await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("INK'OLORS");
+  await expect(page).toHaveTitle("INK'OLORS · Imprimerie à Sfax | Offset, numérique, packaging");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Imprimez vos idées, de la carte de visite au covering.",
+  );
 });
 
 test("/ar renders in Arabic, right to left", async ({ page }) => {
   await page.goto("/ar");
   await expect(page.locator("html")).toHaveAttribute("lang", "ar");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-  await expect(page.getByText("مطبعة احترافية في صفاقس", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "اطبع أفكارك، من بطاقة الزيارة إلى تغليف المركبات.",
+  );
+});
+
+test("the home page has every section of docs/LANDING.md", async ({ page }) => {
+  await page.goto("/");
+  for (const title of [
+    "Ce que nous imprimons",
+    "Votre packaging et vos présentoirs, conçus en 3D",
+    "Produits populaires",
+    "Nos réalisations",
+    "Comment ça marche",
+    "Un atelier équipé, de l'impression à la finition",
+    "Questions fréquentes",
+    "Parlons de votre projet",
+  ]) {
+    await expect(page.getByRole("heading", { level: 2, name: title })).toBeVisible();
+  }
+});
+
+test("only work the client approved is shown", async ({ page }) => {
+  await page.goto("/");
+  // Approved in seed/portfolio.json.
+  await expect(page.getByRole("img", { name: /stickers ronds INK'OLORS/ }).first()).toBeVisible();
+  // Not approved yet (PLAN.md open question 3).
+  await expect(page.getByRole("img", { name: /Terra Delyssa/ })).toHaveCount(0);
+  await expect(page.getByRole("img", { name: /Iveco/ })).toHaveCount(0);
+});
+
+test("no price is invented: every popular product says Sur devis", async ({ page }) => {
+  await page.goto("/");
+  const products = page.locator("#produits");
+  await expect(products.getByRole("listitem")).toHaveCount(8);
+  await expect(products.getByText("Sur devis")).toHaveCount(8);
+  await expect(products).not.toContainText("DT");
+});
+
+test("a portfolio photo opens full size and closes", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Agrandir : Stickers ronds avec dorure" }).click();
+  const dialog = page.getByRole("dialog", { name: "Stickers ronds avec dorure" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText("dorure à chaud");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+});
+
+test("FAQ answers open, placeholders stay visible", async ({ page }) => {
+  await page.goto("/");
+  await page.getByText("Quels sont les délais ?").click();
+  await expect(page.getByText("[À confirmer par l'atelier]")).toBeVisible();
+});
+
+test("the contact form is laid out but not sent before quote requests exist", async ({ page }) => {
+  await page.goto("/");
+  const form = page.getByRole("form", { name: "Demande de devis" });
+  await expect(form.getByLabel("Nom")).toBeVisible();
+  await expect(form.getByLabel("Produit")).toContainText("Cartes de visite");
+  await expect(form.getByRole("button", { name: "Envoyer ma demande" })).toBeDisabled();
+});
+
+test("search engines get the LocalBusiness data", async ({ page }) => {
+  await page.goto("/");
+  const json = await page.locator('script[type="application/ld+json"]').textContent();
+  const data = JSON.parse(json ?? "{}");
+  expect(data["@type"]).toBe("LocalBusiness");
+  expect(data.telephone).toEqual(["+21622500930", "+21624909906"]);
+  expect(data.address.addressLocality).toBe("Sfax");
 });
 
 test("the language switch goes from French to Arabic and back", async ({ page }) => {
