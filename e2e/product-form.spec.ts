@@ -13,7 +13,10 @@ async function sent(page: Page) {
 }
 
 async function submit(page: Page) {
-  await page.getByRole("complementary", { name: "Votre demande" }).getByRole("button").click();
+  await page
+    .getByRole("complementary", { name: "Votre demande" })
+    .getByRole("button", { name: "Demander un devis" })
+    .click();
 }
 
 test.use({ viewport: { width: 1440, height: 900 } });
@@ -23,7 +26,7 @@ test("the defaults of a product submit as a quote request", async ({ page }) => 
   const box = page.getByRole("complementary", { name: "Votre demande" });
   await expect(box).toContainText("Standard 85 × 55 mm");
   await expect(box).toContainText("Sur devis");
-  await expect(box.getByRole("button")).toHaveText("Demander un devis");
+  await expect(box.getByRole("button", { name: "Demander un devis" })).toBeVisible();
 
   await submit(page);
   const { values, quote } = await sent(page);
@@ -94,7 +97,8 @@ test("the form works right to left in Arabic", async ({ page }) => {
   await page.goto("/ar/dev/formulaires/cartes-de-visite");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   const box = page.getByRole("complementary", { name: "طلبك" });
-  await expect(box.getByRole("button")).toHaveText("اطلب عرض سعر");
+  await expect(box.getByRole("button", { name: "اطلب عرض سعر" })).toBeVisible();
+  await expect(box.getByRole("button", { name: "الوجه" })).toHaveAttribute("aria-pressed", "true");
 });
 
 test("extra files are uploaded to private storage and sent as ids", async ({ page }) => {
@@ -119,6 +123,54 @@ test("extra files are uploaded to private storage and sent as ids", async ({ pag
   expect(row).toMatchObject({ originalName: name, status: "uploaded", purpose: "photo" });
   await deleteFile(row.storageKey);
   await db.delete(uploads).where(eq(uploads.id, row.id));
+});
+
+test("the format preview follows the choices", async ({ page }) => {
+  await page.goto("/dev/formulaires/cartes-de-visite");
+  const preview = page
+    .getByRole("complementary", { name: "Votre demande" })
+    .getByRole("img", { name: /^Aperçu/ });
+  await expect(preview).toHaveAccessibleName("Aperçu : 85 × 55 mm");
+  await page.getByRole("radio", { name: "Portrait" }).check();
+  await expect(preview).toHaveAccessibleName("Aperçu : 55 × 85 mm");
+  await page.getByRole("radio", { name: "Carré 55 × 55 mm" }).check();
+  await expect(preview).toHaveAccessibleName("Aperçu : 55 × 55 mm");
+
+  await page.goto("/dev/formulaires/baches-banderoles");
+  await expect(
+    page.getByRole("complementary", { name: "Votre demande" }).getByText("Œillets"),
+  ).toBeVisible();
+});
+
+test("a file with the wrong proportions is flagged in orange, not blocked", async ({ page }) => {
+  await page.goto("/dev/formulaires/cartes-de-visite");
+  const box = page.getByRole("complementary", { name: "Votre demande" });
+  const image = (width: number, height: number) =>
+    page.evaluate(
+      ([w, h]) => {
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        return canvas.toDataURL("image/png").split(",")[1];
+      },
+      [width, height],
+    );
+  const tryFile = async (width: number, height: number) =>
+    page.getByTestId("try-artwork").setInputFiles({
+      name: `${width}x${height}.png`,
+      mimeType: "image/png",
+      buffer: Buffer.from(await image(width, height), "base64"),
+    });
+
+  // 89 × 59 mm: the card with its 2 mm bleed.
+  await tryFile(890, 590);
+  await expect(box.locator("image")).toHaveCount(1);
+  await expect(box.getByText(/Les proportions du fichier/)).toHaveCount(0);
+
+  await tryFile(600, 600);
+  await expect(box.getByText(/Les proportions du fichier/)).toBeVisible();
+  await submit(page);
+  await expect(page.getByTestId("sent-values")).toBeVisible();
 });
 
 test("on a phone the request bar stays reachable", async ({ page }) => {

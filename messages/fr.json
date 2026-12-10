@@ -416,6 +416,26 @@
       "sending": "Envoi…"
     }
   },
+  "Preview": {
+    "title": "Aperçu du format",
+    "label": "Aperçu : {size}",
+    "size": "{w} × {h} {unit}",
+    "trim": "Format fini",
+    "bleed": "Fond perdu : {mm} mm",
+    "safe": "Zone de sécurité : {mm} mm",
+    "fold": "Plis ({panels} volets)",
+    "spine": "Dos (reliure)",
+    "eyelets": "Œillets",
+    "wrap": "Bords repliés sur le châssis : {mm} mm",
+    "bottomZone": "Zone cachée par le pied : {mm} mm",
+    "person": "Silhouette de 1,70 m pour l'échelle",
+    "cutLine": "Tracé de découpe vectoriel à fournir",
+    "front": "Recto",
+    "back": "Verso",
+    "side": "Face",
+    "ratioMismatch": "Les proportions du fichier ne correspondent pas à ce format : nous vérifierons et vous enverrons un BAT.",
+    "note": "Aperçu indicatif, à l'échelle du format choisi."
+  },
   "Portfolio": {
     "metaTitle": "Nos réalisations | INK'OLORS",
     "metaDescription": "Packaging, grand format, PLV, étiquettes et impression : des projets sortis de l'atelier Ink'olors à Sfax.",

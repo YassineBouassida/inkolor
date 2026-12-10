@@ -56,7 +56,7 @@ Phases 1 and 2 (about 3.5–5 months before going live).
 - [x] **P1.5 Form engine: types and validation.** Types from `docs/PRODUCT-FORMS.md`, `resolveOptions()`, `buildZodSchema()`, `showIf`, `rules`.
   *Done when:* unit tests cover every product in the seed (valid defaults pass; each rule fails when broken).
 - [x] **P1.6 Form engine: renderer.** `<ProductForm>` with all field types, sticky price/quote box, `forcesQuote` logic. Works in RTL.
-- [ ] **P1.7 Format preview.** SVG preview per `preview.shape` with trim, bleed, safe zones and dimensions; shows the uploaded file's thumbnail.
+- [x] **P1.7 Format preview.** SVG preview per `preview.shape` with trim, bleed, safe zones and dimensions; shows the uploaded file's thumbnail.
 - [ ] **P1.8 Catalogue pages.** `/produits` and `/produits/[slug]` (form + preview + file rules + FAQ). In Phase 1 every product shows "Sur devis".
   Arabic for the forms: field labels, options and hints in `seed/products.json` are French only so far.
 - [ ] **P1.9 Artwork upload.** Presigned upload, pdf.js thumbnail, server checks (type, page size vs trim + bleed, page count, image DPI) shown as badges. Never blocks.

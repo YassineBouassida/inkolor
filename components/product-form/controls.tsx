@@ -54,9 +54,10 @@ export function FieldShell({
   children: React.ReactNode;
 }) {
   const t = useTranslations("ProductForm");
+  // <bdi>: seed texts not yet translated stay readable ("85 × 200 cm") on Arabic pages.
   const title = (
     <>
-      {label}
+      <bdi>{label}</bdi>
       {required && (
         <span className="text-brand-magenta">
           <span aria-hidden> *</span>
@@ -131,7 +132,7 @@ export function SelectControl({
       <SelectContent>
         {options.map((option) => (
           <SelectItem key={option.value} value={option.value} className="py-2 text-base">
-            {text(option.label)}
+            <bdi>{text(option.label)}</bdi>
           </SelectItem>
         ))}
       </SelectContent>
@@ -159,10 +160,10 @@ export function CardsControl({
               onChange={() => onChange(option.value)}
               className="size-4 shrink-0 accent-brand-purple"
             />
-            <span className="font-medium">{text(option.label)}</span>
+            <bdi className="font-medium">{text(option.label)}</bdi>
           </span>
           {option.hint && (
-            <span className="ps-6.5 text-[13px] text-ink-muted">{text(option.hint)}</span>
+            <bdi className="ps-6.5 text-[13px] text-ink-muted">{text(option.hint)}</bdi>
           )}
         </label>
       ))}
@@ -195,10 +196,10 @@ export function CheckboxesControl({
               }
               className="size-4 shrink-0 accent-brand-purple"
             />
-            <span className="font-medium">{text(option.label)}</span>
+            <bdi className="font-medium">{text(option.label)}</bdi>
           </span>
           {option.hint && (
-            <span className="ps-6.5 text-[13px] text-ink-muted">{text(option.hint)}</span>
+            <bdi className="ps-6.5 text-[13px] text-ink-muted">{text(option.hint)}</bdi>
           )}
         </label>
       ))}
@@ -350,7 +351,7 @@ export function SizeControl({
                 onChange={() => choose(preset.value)}
                 className="size-4 shrink-0 accent-brand-purple"
               />
-              <span className="font-medium">{text(preset.label)}</span>
+              <bdi className="font-medium">{text(preset.label)}</bdi>
             </span>
           </label>
         ))}

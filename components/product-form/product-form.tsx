@@ -30,7 +30,9 @@ import {
   type SizeValue,
 } from "@/lib/forms/engine";
 import { localized } from "@/lib/localized";
+import { previewModel } from "@/lib/forms/preview";
 import { formatDinars } from "@/lib/money";
+import { FormatPreview, type PreviewArtwork } from "./format-preview";
 import {
   CardsControl,
   CheckboxesControl,
@@ -55,11 +57,14 @@ export function ProductForm({
   product,
   catalog,
   price = null,
+  artwork,
   onSubmit,
 }: {
   product: Product;
   catalog: Catalog;
   price?: ProductPrice;
+  /** The customer's file, drawn inside the format preview (pages rendered by P1.9's uploader). */
+  artwork?: PreviewArtwork;
   onSubmit: (values: FormValues, context: { quote: boolean }) => Promise<void> | void;
 }) {
   const t = useTranslations("ProductForm");
@@ -80,6 +85,7 @@ export function ProductForm({
   const shown = visibleFieldKeys(fields, values);
   const reasons = quoteReasons(product, catalog, values);
   const quote = price === null || reasons.length > 0;
+  const preview = previewModel(product, values);
   const [failedSubmit, setFailedSubmit] = useState(false);
 
   function errorText(
@@ -156,6 +162,9 @@ export function ProductForm({
       className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start"
     >
       <div className="space-y-7 rounded-2xl border bg-white p-5 sm:p-7">
+        {preview && (
+          <FormatPreview model={preview} artwork={artwork} className="border-b pb-6 lg:hidden" />
+        )}
         {failedSubmit && Object.keys(form.formState.errors).length > 0 && (
           <p
             role="alert"
@@ -289,6 +298,7 @@ export function ProductForm({
 
       <RequestBox
         className="hidden lg:sticky lg:top-28 lg:block"
+        preview={preview && <FormatPreview model={preview} artwork={artwork} />}
         product={product}
         fields={fields}
         values={values}
@@ -321,6 +331,7 @@ export function ProductForm({
 
 function RequestBox({
   className,
+  preview,
   product,
   fields,
   values,
@@ -331,6 +342,7 @@ function RequestBox({
   submitting,
 }: {
   className?: string;
+  preview: React.ReactNode;
   product: Product;
   fields: Field[];
   values: FormValues;
@@ -371,13 +383,16 @@ function RequestBox({
       className={cn("space-y-4 rounded-2xl border bg-white p-5", className)}
       aria-label={t("box.title")}
     >
+      {preview}
       <h2 className="text-lg font-semibold">{t("box.title")}</h2>
       <p className="text-sm text-ink-muted">{text(product.name)}</p>
       <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
         {format && (
           <>
             <dt className="text-ink-muted">{t("box.format")}</dt>
-            <dd className="font-medium">{format}</dd>
+            <dd className="font-medium">
+              <bdi>{format}</bdi>
+            </dd>
           </>
         )}
         {typeof quantity === "number" && (
@@ -398,7 +413,9 @@ function RequestBox({
                 <p className="mt-1 text-sm text-ink-soft">{t("box.quoteBecause")}</p>
                 <ul className="mt-1 list-disc ps-5 text-sm text-ink-soft">
                   {reasonLabels.map((label) => (
-                    <li key={label}>{label}</li>
+                    <li key={label}>
+                      <bdi>{label}</bdi>
+                    </li>
                   ))}
                 </ul>
               </>
