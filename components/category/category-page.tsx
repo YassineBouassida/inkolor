@@ -130,7 +130,11 @@ export async function CategoryPage({ slug, locale }: { slug: CategorySlug; local
         title={t(`pages.${slug}.portfolioTitle`)}
       />
       <StepsAndQuestions questions={questions} />
-      <ContactBand slug={slug} phones={contact.phones} whatsapp={contact.whatsapp} />
+      <ContactBand
+        title={t(`pages.${slug}.bandTitle`)}
+        phones={contact.phones}
+        whatsapp={contact.whatsapp}
+      />
     </>
   );
 }

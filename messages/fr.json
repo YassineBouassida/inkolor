@@ -366,6 +366,17 @@
       }
     }
   },
+  "Portfolio": {
+    "metaTitle": "Nos réalisations | INK'OLORS",
+    "metaDescription": "Packaging, grand format, PLV, étiquettes et impression : des projets sortis de l'atelier Ink'olors à Sfax.",
+    "breadcrumb": "Fil d'Ariane",
+    "home": "Accueil",
+    "eyebrow": "Portfolio",
+    "title": "Nos réalisations",
+    "text": "Quelques projets sortis de notre atelier, montrés avec l'accord de nos clients.",
+    "empty": "Les photos de nos réalisations arrivent bientôt. En attendant, demandez-nous des exemples par téléphone ou sur WhatsApp.",
+    "bandTitle": "Un projet en tête ?"
+  },
   "Login": {
     "metaTitle": "Connexion · INK'OLORS",
     "title": "Connexion",
@@ -474,6 +485,10 @@
       "title": "Sections violettes",
       "heading": "Sur mesure",
       "text": "Choisissez un modèle, entrez vos dimensions et voyez votre boîte en 3D."
+    },
+    "gallery": {
+      "title": "Galerie de réalisations",
+      "note": "Toutes les photos du seed, approuvées ou non : sur le site, seules les photos approuvées par le client apparaissent."
     }
   }
 }

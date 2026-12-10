@@ -284,12 +284,13 @@ export async function FileRulesAnswer({
   );
 }
 
+/** Purple band with the phones, the quote button and WhatsApp, at the end of a page. */
 export async function ContactBand({
-  slug,
+  title,
   phones,
   whatsapp,
 }: {
-  slug: CategorySlug;
+  title: string;
   phones: string[];
   whatsapp: string;
 }) {
@@ -302,9 +303,7 @@ export async function ContactBand({
         className={cn(containerClass, "flex flex-wrap items-center justify-between gap-6 py-12")}
       >
         <div>
-          <h2 className="text-[26px] leading-tight font-bold lg:text-[30px]">
-            {t(`pages.${slug}.bandTitle`)}
-          </h2>
+          <h2 className="text-[26px] leading-tight font-bold lg:text-[30px]">{title}</h2>
           <p className="mt-2 text-[17px] text-on-purple-muted">
             {t.rich("band.text", {
               phone1: formatPhone(first),

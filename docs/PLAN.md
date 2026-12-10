@@ -52,7 +52,7 @@ Phases 1 and 2 (about 3.5–5 months before going live).
 - [x] **P1.2 Home page.** All sections from `docs/LANDING.md` (including the Sur mesure band right after Services), matching the mockup. Real photos from `public/portfolio/`.
   *Done when:* screenshots at both widths match the mockup structure; Lighthouse mobile performance ≥ 90.
 - [x] **P1.3 Category landing pages.** `/[category]` template from LANDING.md for packaging, grand-format, etiquettes, impression.
-- [ ] **P1.4 Portfolio.** `/realisations` grid + filter chips + lightbox. Only `clientApproved` items are public.
+- [x] **P1.4 Portfolio.** `/realisations` grid + filter chips + lightbox. Only `clientApproved` items are public.
 - [ ] **P1.5 Form engine: types and validation.** Types from `docs/PRODUCT-FORMS.md`, `resolveOptions()`, `buildZodSchema()`, `showIf`, `rules`.
   *Done when:* unit tests cover every product in the seed (valid defaults pass; each rule fails when broken).
 - [ ] **P1.6 Form engine: renderer.** `<ProductForm>` with all field types, sticky price/quote box, `forcesQuote` logic. Works in RTL.
@@ -64,7 +64,8 @@ Phases 1 and 2 (about 3.5–5 months before going live).
 - [ ] **P1.12 Back office v1** (`docs/BACK-OFFICE.md`): dashboard, **Demandes de devis** (list, detail, price lines, **PDF quote** + email, status, internal notes), Réalisations, Produits (enable/disable, edit labels), Clients, Paramètres, Utilisateurs, audit log. Usable on a phone.
 - [ ] **P1.13 Launch checks.** SEO (titles, meta, sitemap, robots, JSON-LD; the home page's Open Graph
   image from LANDING.md uses the packaging photo, so it waits for that client's approval; `SITE_URL`
-  set to the real domain, or canonical links point at localhost), 404/500 pages, legal pages, analytics, all **[À confirmer]** placeholders reviewed with the shop.
+  set to the real domain, or canonical links point at localhost), 404/500 pages, unapproved
+  portfolio photos moved out of `public/` (the site never links them, but their URL still works), legal pages, analytics, all **[À confirmer]** placeholders reviewed with the shop.
 
 ## Phase 2: Sur mesure, 3D configurators (priority)
 

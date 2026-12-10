@@ -3,9 +3,12 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowRight } from "lucide-react";
+import { PortfolioGallery } from "@/components/home/portfolio-gallery";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { Button } from "@/components/ui/button";
 import type { Locale } from "@/i18n/routing";
+import { localized } from "@/lib/localized";
+import seedPortfolio from "@/seed/portfolio.json";
 
 // Dev-only page listing the brand tokens from docs/BRAND.md as they render in the app.
 
@@ -276,6 +279,32 @@ export default async function StyleguidePage({ params }: PageProps<"/[locale]/st
           <p className="font-heading text-2xl font-semibold">{t("purple.heading")}</p>
           <p className="mt-2 max-w-prose text-on-purple-muted">{t("purple.text")}</p>
         </div>
+      </Section>
+
+      {/* Every seed photo, approved or not: this page is dev-only (404 in production). */}
+      <Section title={t("gallery.title")}>
+        <p className="text-sm text-ink-muted">{t("gallery.note")}</p>
+        <PortfolioGallery
+          items={seedPortfolio.items.map((item) => ({
+            file: item.file,
+            width: item.width,
+            height: item.height,
+            alt: localized(item.alt, locale),
+            title: localized(item.title, locale),
+            caption: localized(item.caption, locale),
+            category: item.category,
+            categoryLabel: localized(
+              seedPortfolio.categories.find((c) => c.slug === item.category)?.label ?? {
+                fr: item.category,
+              },
+              locale,
+            ),
+          }))}
+          categories={seedPortfolio.categories.map((c) => ({
+            slug: c.slug,
+            label: localized(c.label, locale),
+          }))}
+        />
       </Section>
     </main>
   );
