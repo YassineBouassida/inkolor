@@ -366,6 +366,56 @@
       }
     }
   },
+  "ProductForm": {
+    "label": "Configurer : {product}",
+    "required": "obligatoire",
+    "errors": {
+      "required": "Ce champ est obligatoire.",
+      "invalid": "Ce choix n'est pas valide.",
+      "min": "Minimum : {min} {unit}.",
+      "max": "Maximum : {max} {unit}.",
+      "maxLength": "Texte trop long : {max} caractères maximum.",
+      "maxFiles": "{max} fichiers maximum.",
+      "summary": "Vérifiez les champs signalés en rouge."
+    },
+    "select": "Choisissez…",
+    "decrease": "Moins",
+    "increase": "Plus",
+    "customSize": "Format personnalisé",
+    "customSizeHint": "Entre {minW} × {minH} et {maxW} × {maxH} {unit}",
+    "range": "Entre {min} et {max} {unit}",
+    "axes": {
+      "w": "Largeur",
+      "h": "Hauteur",
+      "l": "Longueur",
+      "d": "Profondeur"
+    },
+    "units": {
+      "mm": "mm",
+      "cm": "cm",
+      "pieces": "ex."
+    },
+    "files": {
+      "add": "Ajouter des fichiers",
+      "uploading": "Envoi de {name}…",
+      "remove": "Retirer {name}",
+      "failed": "L'envoi de {name} a échoué. Réessayez.",
+      "rules": "Formats : {formats} · {max} fichiers maximum · 200 Mo par fichier"
+    },
+    "box": {
+      "title": "Votre demande",
+      "quantity": "Quantité",
+      "format": "Format",
+      "onQuote": "Sur devis",
+      "onQuoteText": "Le prix de ce produit est établi sur devis : l'atelier vous répond avec un prix.",
+      "quoteBecause": "Sur devis à cause de :",
+      "unitPrice": "Prix unitaire",
+      "total": "Total TTC",
+      "requestQuote": "Demander un devis",
+      "addToCart": "Ajouter au panier",
+      "sending": "Envoi…"
+    }
+  },
   "Portfolio": {
     "metaTitle": "Nos réalisations | INK'OLORS",
     "metaDescription": "Packaging, grand format, PLV, étiquettes et impression : des projets sortis de l'atelier Ink'olors à Sfax.",

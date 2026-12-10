@@ -13,6 +13,9 @@ export type SizeValue = { preset: string; wMm: number; hMm: number };
 
 export const customSize = "custom";
 
+/** Text limits when a field doesn't set `maxLength`. */
+export const defaultMaxLength = { text: 300, textarea: 2000 } as const;
+
 /** Fields in form order: the product's own, then the common ones (file, delay, notes). */
 export function formFields(product: Product, catalog: Catalog): Field[] {
   return [...product.fields, ...catalog.commonFields];
@@ -69,6 +72,18 @@ export function visibleValues(fields: Field[], input: FormValues): FormValues {
   return result;
 }
 
+/** Keys of the fields the customer sees for these values (same order rule as visibleValues). */
+export function visibleFieldKeys(fields: Field[], input: FormValues): Set<string> {
+  const keys = new Set<string>();
+  const shown: FormValues = {};
+  for (const field of fields) {
+    if (!isVisible(field, shown)) continue;
+    keys.add(field.key);
+    if (input[field.key] !== undefined) shown[field.key] = input[field.key];
+  }
+  return keys;
+}
+
 /** Starting values of the form, including those of fields hidden at first. */
 export function defaultValues(product: Product, catalog: Catalog): FormValues {
   const values: FormValues = {};
@@ -111,12 +126,12 @@ function fieldValueSchema(field: Field, catalog: Catalog): z.ZodType {
       return z
         .string("invalid")
         .trim()
-        .max(field.maxLength ?? 300, "maxLength");
+        .max(field.maxLength ?? defaultMaxLength.text, "maxLength");
     case "textarea":
       return z
         .string("invalid")
         .trim()
-        .max(field.maxLength ?? 2000, "maxLength");
+        .max(field.maxLength ?? defaultMaxLength.textarea, "maxLength");
     case "size":
       return z
         .object(

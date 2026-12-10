@@ -7,6 +7,7 @@ import { PortfolioGallery } from "@/components/home/portfolio-gallery";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { Button } from "@/components/ui/button";
 import type { Locale } from "@/i18n/routing";
+import { devPagesEnabled } from "@/lib/dev-pages";
 import { localized } from "@/lib/localized";
 import seedPortfolio from "@/seed/portfolio.json";
 
@@ -105,7 +106,7 @@ function Code({ children }: { children: React.ReactNode }) {
 }
 
 export default async function StyleguidePage({ params }: PageProps<"/[locale]/styleguide">) {
-  if (process.env.NODE_ENV === "production") notFound();
+  if (!devPagesEnabled()) notFound();
   const { locale } = await params;
   setRequestLocale(locale as Locale);
   const t = await getTranslations("Styleguide");

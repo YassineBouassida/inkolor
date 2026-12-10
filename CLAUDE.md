@@ -32,6 +32,10 @@ box / floor display in a 3D sur-mesure configurator, upload their artwork, and r
   The engine is `lib/forms/` (`buildZodSchema`, `defaultValues`, `resolveOptions`, `quoteReasons`):
   the same schema validates in the browser and in the Server Action. Its issue messages are codes
   (`required`, `invalid`, `min`, `max`, `maxLength`, `maxFiles`, `rule`) for the renderer to translate.
+  The renderer is `<ProductForm>` (`components/product-form/`); `/dev/formulaires/<slug>` previews
+  any product's form in development.
+- Dev-only pages (styleguide, form previews) check `devPagesEnabled()`: also on in a build made
+  with `E2E=1`, which the e2e tests need. Locally: `E2E=1 pnpm build`, then `pnpm e2e`.
 - Database: MariaDB / MySQL + Drizzle ORM (`mysql2`). Schema in `db/schema.ts`; after changing it run
   `pnpm db:generate` and commit the migration (CI fails otherwise). `pnpm db:migrate`, `pnpm db:seed`
   (safe to rerun). Dev runs MariaDB 10.4: no `JSON_ARRAYAGG` or `LATERAL`, so Drizzle relational

@@ -366,6 +366,56 @@
       }
     }
   },
+  "ProductForm": {
+    "label": "اختيار: {product}",
+    "required": "إجباري",
+    "errors": {
+      "required": "هذا الحقل إجباري.",
+      "invalid": "هذا الاختيار غير صالح.",
+      "min": "الحد الأدنى: {min} {unit}.",
+      "max": "الحد الأقصى: {max} {unit}.",
+      "maxLength": "النص طويل جدًا: {max} حرفًا كحد أقصى.",
+      "maxFiles": "{max} ملفات كحد أقصى.",
+      "summary": "تحقق من الحقول المشار إليها باللون الأحمر."
+    },
+    "select": "اختر…",
+    "decrease": "أقل",
+    "increase": "أكثر",
+    "customSize": "مقاس خاص",
+    "customSizeHint": "بين {minW} × {minH} و{maxW} × {maxH} {unit}",
+    "range": "بين {min} و{max} {unit}",
+    "axes": {
+      "w": "العرض",
+      "h": "الارتفاع",
+      "l": "الطول",
+      "d": "العمق"
+    },
+    "units": {
+      "mm": "مم",
+      "cm": "سم",
+      "pieces": "نسخة"
+    },
+    "files": {
+      "add": "إضافة ملفات",
+      "uploading": "جارٍ إرسال {name}…",
+      "remove": "إزالة {name}",
+      "failed": "تعذّر إرسال {name}. حاول مرة أخرى.",
+      "rules": "الصيغ: {formats} · {max} ملفات كحد أقصى · 200 ميغابايت لكل ملف"
+    },
+    "box": {
+      "title": "طلبك",
+      "quantity": "الكمية",
+      "format": "المقاس",
+      "onQuote": "حسب العرض",
+      "onQuoteText": "سعر هذا المنتج يُحدد حسب عرض سعر: ترد عليك الورشة بالسعر.",
+      "quoteBecause": "حسب العرض بسبب:",
+      "unitPrice": "سعر الوحدة",
+      "total": "المجموع شامل الأداءات",
+      "requestQuote": "اطلب عرض سعر",
+      "addToCart": "أضف إلى السلة",
+      "sending": "جارٍ الإرسال…"
+    }
+  },
   "Portfolio": {
     "metaTitle": "أعمالنا | INK'OLORS",
     "metaDescription": "تغليف، طباعة كبيرة الحجم، وسائل عرض، ملصقات وطباعة: مشاريع خرجت من ورشة Ink'olors في صفاقس.",

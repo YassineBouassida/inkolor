@@ -26,6 +26,8 @@ jobs:
       # Test-only value; real secrets live in the hosting provider's settings.
       BETTER_AUTH_SECRET: ci-only-secret-not-used-anywhere-else-0123456789
       BETTER_AUTH_URL: http://localhost:3000
+      # Test build: keeps the dev-only pages the e2e tests use (lib/dev-pages.ts).
+      E2E: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

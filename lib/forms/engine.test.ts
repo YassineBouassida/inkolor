@@ -10,6 +10,7 @@ import {
   quoteReasons,
   resolveOptions,
   resolveTiers,
+  visibleFieldKeys,
   visibleValues,
   type FormValues,
 } from "./engine";
@@ -178,6 +179,8 @@ describe("showIf", () => {
       { key: "c", type: "text", label: { fr: "C" }, showIf: { field: "b", equals: "x" } },
     ];
     expect(visibleValues(fields, { a: false, b: "x", c: "y" })).toEqual({ a: false });
+    expect([...visibleFieldKeys(fields, { a: false, b: "x" })]).toEqual(["a"]);
+    expect([...visibleFieldKeys(fields, { a: true, b: "x" })]).toEqual(["a", "b", "c"]);
   });
 });
 
