@@ -303,7 +303,8 @@
         "ar": "بطاقات الزيارة"
       },
       "summary": {
-        "fr": "Cartes standard, carrées ou sur mesure, avec pelliculage, coins arrondis ou dorure."
+        "fr": "Cartes standard, carrées ou sur mesure, avec pelliculage, coins arrondis ou dorure.",
+        "ar": "بطاقات عادية أو مربعة أو بمقاس خاص، مع تغليف بالسلوفان أو زوايا مستديرة أو تذهيب."
       },
       "pricing": {
         "mode": "grid",
@@ -481,7 +482,8 @@
         "ar": "منشورات إعلانية"
       },
       "summary": {
-        "fr": "Flyers A6, A5, A4 ou DL, impression numérique ou offset selon la quantité."
+        "fr": "Flyers A6, A5, A4 ou DL, impression numérique ou offset selon la quantité.",
+        "ar": "منشورات A6 أو A5 أو A4 أو DL، طباعة رقمية أو أوفست حسب الكمية."
       },
       "pricing": {
         "mode": "grid",
@@ -610,7 +612,8 @@
         "ar": "مطويات"
       },
       "summary": {
-        "fr": "Dépliants 2 ou 3 volets, pliés à l'atelier."
+        "fr": "Dépliants 2 ou 3 volets, pliés à l'atelier.",
+        "ar": "مطويات بجناحين أو ثلاثة، تُطوى في الورشة."
       },
       "pricing": {
         "mode": "grid",
@@ -730,7 +733,8 @@
         "ar": "معلقات"
       },
       "summary": {
-        "fr": "Du A3 au A0, pour vitrine, événement ou affichage."
+        "fr": "Du A3 au A0, pour vitrine, événement ou affichage.",
+        "ar": "من A3 إلى A0، للواجهات والفعاليات والإعلانات."
       },
       "pricing": {
         "mode": "grid",
@@ -839,7 +843,8 @@
         "ar": "كتيبات وكتالوجات"
       },
       "summary": {
-        "fr": "Agrafées, dos carré collé, spirale ou couverture rigide."
+        "fr": "Agrafées, dos carré collé, spirale ou couverture rigide.",
+        "ar": "مدبّسة، بكعب ملصوق، بلولب أو بغلاف صلب."
       },
       "pricing": {
         "mode": "grid",
@@ -1046,7 +1051,8 @@
         "ar": "قوائم الطعام للمطاعم"
       },
       "summary": {
-        "fr": "Menus simples, pliés, livrets ou couvertures simili-cuir avec visserie."
+        "fr": "Menus simples, pliés, livrets ou couvertures simili-cuir avec visserie.",
+        "ar": "قوائم بسيطة، مطوية، كتيبات أو أغلفة من الجلد الصناعي بمسامير."
       },
       "pricing": {
         "mode": "grid",
@@ -1499,7 +1505,8 @@
         "ar": "ملصقات وتسميات"
       },
       "summary": {
-        "fr": "Ronds, carrés ou à la forme, en planches ou en rouleau, avec dorure possible."
+        "fr": "Ronds, carrés ou à la forme, en planches ou en rouleau, avec dorure possible.",
+        "ar": "دائرية، مربعة أو بالشكل المطلوب، في ألواح أو لفائف، مع إمكانية التذهيب."
       },
       "pricing": {
         "mode": "grid",
@@ -2072,7 +2079,8 @@
         "ar": "لوحات صلبة"
       },
       "summary": {
-        "fr": "Forex, Dibond ou Plexiglas imprimés en direct."
+        "fr": "Forex, Dibond ou Plexiglas imprimés en direct.",
+        "ar": "لوحات فوركس أو ديبوند أو بلكسيغلاس مطبوعة مباشرة."
       },
       "pricing": {
         "mode": "area",
@@ -2471,7 +2479,8 @@
         "ar": "تغليف حسب الطلب"
       },
       "summary": {
-        "fr": "Étuis, boîtes pliantes, boîtes bouteille, coffrets. Les modèles standard se configurent en 3D (/sur-mesure/boites) ; ce formulaire sert pour tout le reste."
+        "fr": "Étuis, boîtes pliantes, boîtes bouteille, coffrets. Les modèles standard se configurent en 3D (/sur-mesure/boites) ; ce formulaire sert pour tout le reste.",
+        "ar": "أغلفة، علب قابلة للطي، علب قوارير، علب هدايا. النماذج القياسية تُصمم بالأبعاد الثلاثية (/sur-mesure/boites)؛ هذه الاستمارة لكل ما تبقى."
       },
       "pricing": {
         "mode": "quote"
@@ -2495,31 +2504,36 @@
             {
               "value": "etui",
               "label": {
-                "fr": "Étui (bouteille, flacon, cosmétique)"
+                "fr": "Étui (bouteille, flacon, cosmétique)",
+                "ar": "غلاف (قارورة، عبوة، مستحضر تجميل)"
               }
             },
             {
               "value": "boite-pliante",
               "label": {
-                "fr": "Boîte pliante à rabats"
+                "fr": "Boîte pliante à rabats",
+                "ar": "علبة قابلة للطي بأجنحة"
               }
             },
             {
               "value": "boite-poignee",
               "label": {
-                "fr": "Boîte avec poignée"
+                "fr": "Boîte avec poignée",
+                "ar": "علبة بمقبض"
               }
             },
             {
               "value": "coffret",
               "label": {
-                "fr": "Coffret rigide"
+                "fr": "Coffret rigide",
+                "ar": "علبة هدايا صلبة"
               }
             },
             {
               "value": "autre",
               "label": {
-                "fr": "Autre / je ne sais pas"
+                "fr": "Autre / je ne sais pas",
+                "ar": "أخرى / لا أعرف"
               }
             }
           ],
@@ -3030,7 +3044,8 @@
         "ar": "مشروع حسب الطلب"
       },
       "summary": {
-        "fr": "Un projet qui ne rentre dans aucune case : décrivez-le, nous vous proposons une solution et un devis."
+        "fr": "Un projet qui ne rentre dans aucune case : décrivez-le, nous vous proposons une solution et un devis.",
+        "ar": "مشروع لا يندرج في أي خانة: صِفه لنا، نقترح عليك حلًا وعرض سعر."
       },
       "pricing": {
         "mode": "quote"

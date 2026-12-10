@@ -251,6 +251,121 @@
     "text": "Cette page n'existe pas ou a été déplacée.",
     "home": "Retour à l'accueil"
   },
+  "Category": {
+    "breadcrumb": "Fil d'Ariane",
+    "home": "Accueil",
+    "whatsapp": "WhatsApp {phone}",
+    "quote": "Demander un devis",
+    "productsLink": "Voir le produit",
+    "onQuote": "Sur devis",
+    "stepsTitle": "Comment ça se passe",
+    "faqTitle": "Questions",
+    "faq": {
+      "files": {
+        "q": "Quel fichier dois-je envoyer ?",
+        "formats": "Formats acceptés : {formats}.",
+        "optional": "Le fichier est facultatif : vous pouvez l'envoyer plus tard, ou nous le créons pour vous.",
+        "rule": "{product} : fonds perdus {bleed} mm, marge de sécurité {safe} mm, {dpi} dpi minimum.",
+        "ruleNoSafe": "{product} : fonds perdus {bleed} mm, {dpi} dpi minimum.",
+        "cutLine": "Pour une forme découpée, ajoutez un tracé de découpe vectoriel.",
+        "template": "{product} : utilisez notre gabarit.",
+        "scale": "{product} : fichier à l'échelle {scale} accepté."
+      },
+      "delays": {
+        "q": "Quels délais ?",
+        "a": "[À confirmer par l'atelier]"
+      },
+      "minimum": {
+        "q": "Quelle quantité minimum ?",
+        "a": "[À confirmer par l'atelier]"
+      },
+      "model": {
+        "q": "Pouvez-vous créer le modèle de la boîte ?",
+        "a": "Oui : nous dessinons le patron de découpe à vos dimensions et réalisons un prototype avant la production."
+      },
+      "installation": {
+        "q": "Pouvez-vous poser les adhésifs et les panneaux ?",
+        "a": "Oui, la pose est possible : elle est chiffrée sur devis."
+      },
+      "shape": {
+        "q": "Pouvez-vous découper à la forme de mon logo ?",
+        "a": "Oui : choisissez « à la forme » et ajoutez un tracé de découpe vectoriel à votre fichier."
+      },
+      "design": {
+        "q": "Je n'ai pas de fichier, pouvez-vous le créer ?",
+        "a": "Oui. Choisissez « Création graphique par notre équipe » : un graphiste vous contacte."
+      }
+    },
+    "band": {
+      "text": "Appelez le <tel1>{phone1}</tel1> ou le <tel2>{phone2}</tel2>."
+    },
+    "pages": {
+      "packaging": {
+        "name": "Packaging",
+        "eyebrow": "Packaging personnalisé",
+        "title": "Packaging personnalisé à Sfax",
+        "line": "Étuis, boîtes et coffrets imprimés et découpés à vos dimensions, avec prototype avant production.",
+        "primary": "Décrire mon packaging",
+        "chips": {
+          "a": "Découpe numérique à l'atelier",
+          "b": "Dorure, vernis, pelliculage",
+          "c": "BAT avant production"
+        },
+        "productsTitle": "Quel emballage vous faut-il ?",
+        "productsText": "Choisissez un modèle, ou décrivez votre produit : nous vous conseillons.",
+        "portfolioTitle": "Nos réalisations packaging",
+        "bandTitle": "Un projet de packaging ?"
+      },
+      "grand-format": {
+        "name": "Grand format",
+        "eyebrow": "Grand format & covering",
+        "title": "Grand format, covering et habillage",
+        "line": "Bâches, adhésifs, roll-up, véhicules et kiosques : des visuels qui se voient de loin.",
+        "primary": "Choisir un produit",
+        "chips": {
+          "a": "Bâches, adhésifs, roll-up",
+          "b": "Œillets, ourlets, fourreaux",
+          "c": "BAT avant production"
+        },
+        "productsTitle": "Nos produits grand format",
+        "productsText": "Choisissez un produit, indiquez vos dimensions, envoyez votre fichier.",
+        "portfolioTitle": "Nos réalisations grand format",
+        "bandTitle": "Un projet grand format ?"
+      },
+      "etiquettes": {
+        "name": "Étiquettes & stickers",
+        "eyebrow": "Étiquettes & stickers",
+        "title": "Étiquettes et stickers sur mesure",
+        "line": "Ronds, carrés ou à la forme, en planches ou en rouleau, avec dorure si vous le souhaitez.",
+        "primary": "Configurer mes stickers",
+        "chips": {
+          "a": "Ronds, carrés ou à la forme",
+          "b": "En planches ou en rouleau",
+          "c": "BAT avant production"
+        },
+        "productsTitle": "Nos étiquettes et stickers",
+        "productsText": "Choisissez la forme, la matière et la finition, puis envoyez votre fichier.",
+        "portfolioTitle": "Nos réalisations étiquettes",
+        "bandTitle": "Un projet d'étiquettes ?"
+      },
+      "impression": {
+        "name": "Impression & édition",
+        "eyebrow": "Impression & édition",
+        "title": "Impression offset et numérique",
+        "line": "Cartes de visite, flyers, brochures et catalogues, du petit tirage à la grande série.",
+        "primary": "Choisir un produit",
+        "chips": {
+          "a": "Offset & numérique",
+          "b": "Pelliculage, dorure, vernis",
+          "c": "BAT avant production"
+        },
+        "productsTitle": "Nos produits imprimés",
+        "productsText": "Choisissez un produit, remplissez le formulaire, envoyez votre fichier.",
+        "portfolioTitle": "Nos réalisations impression",
+        "bandTitle": "Un projet d'impression ?"
+      }
+    }
+  },
   "Login": {
     "metaTitle": "Connexion · INK'OLORS",
     "title": "Connexion",

@@ -5,13 +5,19 @@ import { Link } from "@/i18n/navigation";
 import { PortfolioGallery, type GalleryItem } from "./portfolio-gallery";
 import { containerClass, h2Class, introClass, sectionClass } from "./section";
 
-/** "Nos réalisations": the featured public work. Hidden when there is none yet. */
+/**
+ * "Nos réalisations": public work (featured on the home page, one category elsewhere).
+ * Hidden when there is none yet.
+ */
 export async function PortfolioSection({
   items,
   categories,
+  title,
 }: {
   items: GalleryItem[];
   categories: { slug: string; label: string }[];
+  /** Replaces the home page's title and intro. */
+  title?: string;
 }) {
   if (items.length === 0) return null;
   const t = await getTranslations("Home.portfolio");
@@ -22,8 +28,8 @@ export async function PortfolioSection({
   return (
     <section id="realisations" className="scroll-mt-28 border-t bg-white">
       <div className={cn(containerClass, sectionClass)}>
-        <h2 className={h2Class}>{t("title")}</h2>
-        <p className={cn(introClass, "mb-6")}>{t("text")}</p>
+        <h2 className={cn(h2Class, title && "mb-8")}>{title ?? t("title")}</h2>
+        {!title && <p className={cn(introClass, "mb-6")}>{t("text")}</p>}
         <PortfolioGallery items={items} categories={used} />
         <p className="mt-7">
           <Link
