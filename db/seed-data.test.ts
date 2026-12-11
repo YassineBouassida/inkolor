@@ -124,10 +124,27 @@ describe("shopRows", () => {
   });
 });
 
-describe("Arabic names", () => {
-  it("exist for every category and product, falling back to French nowhere", () => {
+describe("Arabic", () => {
+  it("exists for every category and product name", () => {
     for (const item of [...catalog.categories, ...catalog.products]) {
       expect(item.name.ar?.trim(), item.name.fr).toBeTruthy();
     }
+  });
+
+  it("exists for every form text: labels, options, hints, presets, rule messages", () => {
+    const missing: string[] = [];
+    const walk = (node: unknown): void => {
+      if (Array.isArray(node)) return node.forEach(walk);
+      if (!node || typeof node !== "object") return;
+      const record = node as Record<string, unknown>;
+      const keys = Object.keys(record);
+      if (typeof record.fr === "string" && keys.every((key) => ["fr", "ar", "en"].includes(key))) {
+        if (typeof record.ar !== "string" || !record.ar.trim()) missing.push(record.fr);
+        return;
+      }
+      Object.values(record).forEach(walk);
+    };
+    walk([catalog.optionSets, catalog.commonFields, catalog.products]);
+    expect(missing).toEqual([]);
   });
 });

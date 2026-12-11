@@ -13,10 +13,38 @@ import {
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { CategorySlug, FileRule } from "@/lib/category-pages";
-import { formatPhone, telHref, whatsappHref } from "@/lib/shop";
+import { formatPhone, phoneInText, telHref, whatsappHref } from "@/lib/shop";
 import { quoteHref } from "@/components/site/nav-links";
 
 // Sections of a category landing page (docs/LANDING.md). Text comes from Category.pages.<slug>.
+// The product pages reuse them.
+
+/** "Accueil / … / current page", above a page's H1. */
+export async function Breadcrumb({
+  trail,
+  current,
+}: {
+  trail: { href: string; label: string }[];
+  current: string;
+}) {
+  const t = await getTranslations("Category");
+
+  return (
+    <nav aria-label={t("breadcrumb")} className="mb-8 text-[13px] text-ink-muted">
+      <ol className="flex flex-wrap gap-1.5">
+        {[{ href: "/", label: t("home") }, ...trail].map((link) => (
+          <li key={link.href}>
+            <Link href={link.href} className="underline underline-offset-2 hover:text-brand-purple">
+              {link.label}
+            </Link>
+            <span aria-hidden> / </span>
+          </li>
+        ))}
+        <li aria-current="page">{current}</li>
+      </ol>
+    </nav>
+  );
+}
 
 export async function CategoryHero({
   slug,
@@ -37,17 +65,7 @@ export async function CategoryHero({
   return (
     <section className="border-b">
       <div className={cn(containerClass, "pt-5 pb-14 lg:pb-16")}>
-        <nav aria-label={t("breadcrumb")} className="mb-8 text-[13px] text-ink-muted">
-          <ol className="flex flex-wrap gap-1.5">
-            <li>
-              <Link href="/" className="underline underline-offset-2 hover:text-brand-purple">
-                {t("home")}
-              </Link>
-              <span aria-hidden> / </span>
-            </li>
-            <li aria-current="page">{page("name")}</li>
-          </ol>
-        </nav>
+        <Breadcrumb trail={[]} current={page("name")} />
         <div className="flex flex-wrap items-center gap-12">
           <div className="min-w-0 flex-[1_1_460px]">
             <Eyebrow>{page("eyebrow")}</Eyebrow>
@@ -67,7 +85,7 @@ export async function CategoryHero({
                 className="h-[52px] border-2 border-brand-purple bg-white px-[22px] text-base font-semibold text-brand-purple hover:bg-purple-tint hover:text-brand-purple"
               >
                 <a href={whatsappHref(whatsapp)}>
-                  {t("whatsapp", { phone: formatPhone(whatsapp) })}
+                  {t("whatsapp", { phone: phoneInText(whatsapp) })}
                 </a>
               </Button>
             </div>
@@ -135,35 +153,44 @@ export async function CategoryProducts({
     <section id="produits" className={cn(containerClass, sectionClass)}>
       <h2 className={h2Class}>{t(`pages.${slug}.productsTitle`)}</h2>
       <p className={cn(introClass, "mb-9")}>{t(`pages.${slug}.productsText`)}</p>
-      <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        {cards.map((card) => {
-          const Icon = card.icon ? (optionIcons[card.icon] ?? Archive) : null;
-          return (
-            <li key={card.key}>
-              <Link
-                href={card.href}
-                className="flex h-full flex-col rounded-xl border bg-white p-4 text-ink transition-shadow hover:shadow-lg sm:p-6"
-              >
-                {Icon && (
-                  <Icon className="mb-4 size-9 text-brand-purple" strokeWidth={1.5} aria-hidden />
-                )}
-                <h3 className="text-base font-semibold sm:text-[17px]">{card.title}</h3>
-                {card.text && (
-                  <p className="mt-1.5 text-sm leading-normal text-ink-soft">{card.text}</p>
-                )}
-                <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4">
-                  <Chip>{t("onQuote")}</Chip>
-                  <span className="inline-flex items-center gap-1 text-sm font-semibold text-brand-purple">
-                    {t("productsLink")}
-                    <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
-                  </span>
-                </div>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+      <ProductCardList cards={cards} />
     </section>
+  );
+}
+
+/** Product cards ("Sur devis", "Voir le produit"), used by category pages and /produits. */
+export async function ProductCardList({ cards }: { cards: CategoryCard[] }) {
+  const t = await getTranslations("Category");
+
+  return (
+    <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      {cards.map((card) => {
+        const Icon = card.icon ? (optionIcons[card.icon] ?? Archive) : null;
+        return (
+          <li key={card.key}>
+            <Link
+              href={card.href}
+              className="flex h-full flex-col rounded-xl border bg-white p-4 text-ink transition-shadow hover:shadow-lg sm:p-6"
+            >
+              {Icon && (
+                <Icon className="mb-4 size-9 text-brand-purple" strokeWidth={1.5} aria-hidden />
+              )}
+              <h3 className="text-base font-semibold sm:text-[17px]">{card.title}</h3>
+              {card.text && (
+                <p className="mt-1.5 text-sm leading-normal text-ink-soft">{card.text}</p>
+              )}
+              <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4">
+                <Chip>{t("onQuote")}</Chip>
+                <span className="inline-flex items-center gap-1 text-sm font-semibold text-brand-purple">
+                  {t("productsLink")}
+                  <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
+                </span>
+              </div>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -337,7 +364,7 @@ export async function ContactBand({
             <Link href={quoteHref}>{t("quote")}</Link>
           </Button>
           <a href={whatsappHref(whatsapp)} className="font-semibold underline underline-offset-4">
-            {t("whatsapp", { phone: formatPhone(whatsapp) })}
+            {t("whatsapp", { phone: phoneInText(whatsapp) })}
           </a>
         </div>
       </div>

@@ -21,6 +21,14 @@ export function formatPhone(phone: string) {
   return match ? `${match[1]} ${match[2]} ${match[3]}` : phone;
 }
 
+/**
+ * formatPhone wrapped in Unicode isolates (LRI … PDI), for a number inside an Arabic sentence:
+ * without them the right-to-left text shows the groups backwards ("930 500 22").
+ */
+export function phoneInText(phone: string) {
+  return `⁦${formatPhone(phone)}⁩`;
+}
+
 export function telHref(phone: string) {
   return `tel:${phone}`;
 }

@@ -51,6 +51,10 @@ box / floor display in a 3D sur-mesure configurator, upload their artwork, and r
 - Public pages live in `app/[locale]/(site)/`, whose layout adds the top bar, header, footer and
   mobile action bar. Their data (`getSiteData()`, `lib/site-data.ts`) is cached: code that changes
   settings or products must call `revalidateTag("settings")` / `revalidateTag("catalog")`.
+  A dynamic route answers an unknown slug with status 200 (streaming has started before
+  `notFound()`): prefer static route folders, or check the slug in `proxy.ts` and rewrite to the
+  404 page, as done for `/produits/<slug>` (`lib/product-slugs.ts`, one-minute in-memory list).
+  In a phone number inside a sentence, use `phoneInText()` (`lib/shop.ts`), or Arabic shows it backwards.
 - Files: for now a private folder on the server (`STORAGE_DIR`, default `./storage`, never under
   `public/`), behind `lib/storage/` so S3-compatible storage (Cloudflare R2) can replace it later.
   Upload: `POST /api/uploads` → PUT to the signed URL it returns (max 200 MB). Read: only through
