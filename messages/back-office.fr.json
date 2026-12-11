@@ -181,5 +181,92 @@
       "whatsappText": "Bonjour {name}, voici votre devis {reference} de l'atelier INK'OLORS : {total} TTC. Pour le voir et l'accepter : {link}",
       "hint": "Le lien envoyé permet au client de voir le devis et de l'accepter en ligne pendant 90 jours."
     }
+  },
+  "settings": {
+    "title": "Paramètres",
+    "contact": {
+      "title": "Coordonnées de l'atelier",
+      "hint": "Affichées sur tout le site (en-tête, pied de page, contact) et dans les e-mails.",
+      "phones": "Téléphones",
+      "phonesHint": "Un numéro par ligne, dans l'ordre d'affichage.",
+      "whatsapp": "Numéro WhatsApp",
+      "street": "Rue",
+      "cityFr": "Ville (français)",
+      "cityAr": "Ville (arabe)",
+      "postalCode": "Code postal",
+      "hoursFr": "Horaires (français)",
+      "hoursAr": "Horaires (arabe)",
+      "email": "E-mail de l'atelier",
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "tiktok": "TikTok",
+      "linkedin": "LinkedIn",
+      "socialHint": "Adresse complète de la page (https://…). Laissez vide pour ne pas l'afficher."
+    },
+    "vat": {
+      "title": "TVA",
+      "rate": "Taux de TVA (%)",
+      "hint": "Utilisé pour les totaux des devis."
+    },
+    "notifications": {
+      "title": "Notifications",
+      "recipients": "Destinataires des nouvelles demandes",
+      "hint": "Une adresse e-mail par ligne. Vide : tous les administrateurs actifs."
+    },
+    "quote": {
+      "title": "Devis PDF",
+      "validityDays": "Validité (jours)",
+      "delays": "Délais",
+      "payment": "Paiement",
+      "conditions": "Conditions générales",
+      "footer": "Mentions légales (bas de page)",
+      "footerHint": "Matricule fiscal, RIB, registre de commerce…",
+      "placeholder": "Vide : « [À confirmer par l'atelier] » apparaît sur le devis."
+    },
+    "errors": {
+      "phone": "Numéro invalide : {value}",
+      "phonesRequired": "Indiquez au moins un téléphone.",
+      "email": "Adresse e-mail invalide : {value}",
+      "url": "Adresse de page invalide : {value}",
+      "vat": "Taux invalide (entre 0 et 100, deux décimales au plus).",
+      "validity": "Validité invalide (entre 1 et 365 jours).",
+      "required": "Champ obligatoire : {field}"
+    }
+  },
+  "users": {
+    "title": "Utilisateurs",
+    "invite": {
+      "title": "Inviter un membre de l'équipe",
+      "name": "Nom",
+      "email": "E-mail",
+      "role": "Rôle",
+      "submit": "Envoyer l'invitation",
+      "sent": "Invitation envoyée à {email}.",
+      "hint": "La personne reçoit un lien de connexion par e-mail. Si le compte existe, son rôle est mis à jour et il est réactivé."
+    },
+    "columns": {
+      "name": "Nom",
+      "email": "E-mail",
+      "role": "Rôle",
+      "status": "Statut",
+      "lastLogin": "Dernière connexion",
+      "actions": "Actions"
+    },
+    "active": "Actif",
+    "inactive": "Désactivé",
+    "never": "Jamais",
+    "you": "vous",
+    "makeAdmin": "Passer administrateur",
+    "makeStaff": "Passer en équipe",
+    "deactivate": "Désactiver",
+    "reactivate": "Réactiver",
+    "roleHint": "Administrateur : tout. Équipe : demandes, clients, réalisations (pas de paramètres, produits ni utilisateurs).",
+    "errors": {
+      "self": "Vous ne pouvez pas modifier votre propre rôle ni votre propre accès.",
+      "email": "Adresse e-mail invalide.",
+      "name": "Indiquez un nom.",
+      "customer": "Ce compte est un compte client : il ne peut pas être invité dans l'équipe.",
+      "failed": "L'opération a échoué. Réessayez."
+    }
   }
 }
