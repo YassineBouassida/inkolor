@@ -3,7 +3,8 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 // Signed, expiring URLs for private files: like an S3/R2 presigned URL, but checked by our own
 // routes. Only the server can sign (the key derives from BETTER_AUTH_SECRET).
 
-export type SignedAction = "upload" | "read";
+/** "quote": the customer's link to see and accept a quote (lib/quotes/accept.ts). */
+export type SignedAction = "upload" | "read" | "quote";
 
 function signingKey() {
   const secret = process.env.BETTER_AUTH_SECRET;

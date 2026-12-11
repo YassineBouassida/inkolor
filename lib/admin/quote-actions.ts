@@ -1,12 +1,18 @@
 "use server";
 
-import { and, eq, inArray } from "drizzle-orm";
+import { and, count, eq, inArray } from "drizzle-orm";
 import * as z from "zod";
 import { db } from "@/db";
 import { quoteLines, quoteRequests, quoteStatuses, users } from "@/db/schema";
+import { sendEmail } from "@/lib/email";
 import { parseDinars, quoteTotals } from "@/lib/money";
+import { quoteSentEmail } from "@/lib/quotes/emails";
+import { quoteLink } from "@/lib/quotes/link";
+import { getSiteData } from "@/lib/site-data";
+import { readFileBytes } from "@/lib/storage";
 import { logAction } from "./audit";
 import { backOfficeAction } from "./guard";
+import { generateQuotePdf, latestQuotePdf } from "./quote-pdf";
 import { vatBasisPoints } from "./settings";
 
 // What the team does on a quote request (docs/BACK-OFFICE.md, detail): follow-up, price lines,
@@ -129,6 +135,89 @@ export async function setQuoteArchived(id: number, archived: boolean): Promise<A
     action: archived ? "archived" : "unarchived",
     entityType: "quote",
     entityId: id,
+  });
+  return { ok: true };
+}
+
+export type QuoteSendResult =
+  { ok: true } | { ok: false; error: "notFound" | "noLines" | "noEmail" | "noPdf" | "server" };
+
+/** "Générer le devis PDF": a new PDF from the current lines, attached to the request. */
+export async function createQuotePdf(id: number): Promise<QuoteSendResult> {
+  const user = await backOfficeAction();
+  if (!Number.isInteger(id)) return { ok: false, error: "notFound" };
+  const [{ total }] = await db
+    .select({ total: count() })
+    .from(quoteLines)
+    .where(eq(quoteLines.quoteRequestId, id));
+  if (total === 0) return { ok: false, error: "noLines" };
+  try {
+    const pdf = await generateQuotePdf(id, user.id);
+    if (!pdf) return { ok: false, error: "notFound" };
+    await logAction({ userId: user.id, action: "quote_pdf", entityType: "quote", entityId: id });
+    return { ok: true };
+  } catch (error) {
+    console.error(`Quote ${id}: the PDF failed.`, error);
+    return { ok: false, error: "server" };
+  }
+}
+
+/** "Envoyer par email": the latest PDF, the totals and the link to accept it. */
+export async function emailQuote(id: number): Promise<QuoteSendResult> {
+  const user = await backOfficeAction();
+  if (!Number.isInteger(id)) return { ok: false, error: "notFound" };
+  const [quote] = await db.select().from(quoteRequests).where(eq(quoteRequests.id, id));
+  if (!quote) return { ok: false, error: "notFound" };
+  if (!quote.email) return { ok: false, error: "noEmail" };
+  const pdf = await latestQuotePdf(id);
+  if (!pdf) return { ok: false, error: "noPdf" };
+  const lines = await db.select().from(quoteLines).where(eq(quoteLines.quoteRequestId, id));
+  const { ttc } = quoteTotals(lines, await vatBasisPoints());
+  try {
+    const { contact } = await getSiteData();
+    await sendEmail(
+      quoteSentEmail(
+        {
+          to: quote.email,
+          locale: quote.locale,
+          name: quote.name,
+          reference: quote.reference,
+          totalTtcMillimes: ttc,
+          link: quoteLink(id, quote.locale),
+          pdf: await readFileBytes(pdf.storageKey),
+        },
+        { phones: contact.phones },
+      ),
+    );
+  } catch (error) {
+    console.error(`Quote ${quote.reference}: the email failed.`, error);
+    return { ok: false, error: "server" };
+  }
+  await db.transaction(async (tx) => {
+    // Sending the quote moves a new or studied request on; later statuses stay as they are.
+    if (quote.status === "new" || quote.status === "studying") {
+      await tx.update(quoteRequests).set({ status: "quote_sent" }).where(eq(quoteRequests.id, id));
+      await logAction(
+        {
+          userId: user.id,
+          action: "status_changed",
+          entityType: "quote",
+          entityId: id,
+          data: { from: quote.status, to: "quote_sent" },
+        },
+        tx,
+      );
+    }
+    await logAction(
+      {
+        userId: user.id,
+        action: "quote_emailed",
+        entityType: "quote",
+        entityId: id,
+        data: { to: quote.email },
+      },
+      tx,
+    );
   });
   return { ok: true };
 }

@@ -2,6 +2,7 @@ import { ArrowLeft, Download, MessageCircle, Phone } from "lucide-react";
 import { notFound } from "next/navigation";
 import { QuoteFollowUp } from "@/components/admin/quote-follow-up";
 import { QuoteLinesEditor } from "@/components/admin/quote-lines-editor";
+import { QuoteSend } from "@/components/admin/quote-send";
 import { Card, StatusBadge } from "@/components/admin/ui";
 import { CheckBadge } from "@/components/product-form/artwork-field";
 import { Button } from "@/components/ui/button";
@@ -18,7 +19,8 @@ import { productSchema } from "@/lib/forms/definition";
 import type { FormValues } from "@/lib/forms/engine";
 import { previewModel } from "@/lib/forms/preview";
 import { configurationSummary } from "@/lib/forms/summary";
-import { formatDinars } from "@/lib/money";
+import { formatDinars, quoteTotals } from "@/lib/money";
+import { quoteLink } from "@/lib/quotes/link";
 import { summaryWords } from "@/lib/quotes/words";
 import { formatPhone, telHref, whatsappHref } from "@/lib/shop";
 import { signedFileUrl } from "@/lib/storage";
@@ -89,6 +91,26 @@ export default async function QuotePage({ params }: PageProps<"/[locale]/admin/d
   const changed =
     product && quote.modelVersion !== null && quote.productVersion !== quote.modelVersion;
   const model = product && values ? previewModel(product, values) : null;
+  // Quote PDFs go in the Devis card, newest first; the rest are the customer's files.
+  const pdfs = quote.files
+    .filter((file) => file.purpose === "quote_pdf")
+    .reverse()
+    .map((file) => ({
+      id: file.id,
+      label: bt("quote.send.pdfName", { date: formatDateTime(file.createdAt) }),
+      href: signedFileUrl(file.id),
+    }));
+  const customerFiles = quote.files.filter((file) => file.purpose !== "quote_pdf");
+  const totals = quoteTotals(quote.lines, vat);
+  const sendWhatsapp = whatsappHref(
+    quote.phone,
+    bt("quote.send.whatsappText", {
+      name: quote.name,
+      reference: quote.reference,
+      total: formatDinars(totals.ttc),
+      link: quoteLink(quote.id, quote.locale),
+    }),
+  );
   const artworkFacts = quote.files.flatMap((file) =>
     file.purpose === "artwork" && file.checks ? [file.checks as unknown as ArtworkFacts] : [],
   );
@@ -207,11 +229,11 @@ export default async function QuotePage({ params }: PageProps<"/[locale]/admin/d
           </Card>
 
           <Card title={bt("quote.files")}>
-            {quote.files.length === 0 ? (
+            {customerFiles.length === 0 ? (
               <p className="text-ink-muted">{bt("quote.noFiles")}</p>
             ) : (
               <ul className="space-y-3">
-                {quote.files.map((file) => {
+                {customerFiles.map((file) => {
                   const facts =
                     file.purpose === "artwork" && file.checks
                       ? (file.checks as unknown as ArtworkFacts)
@@ -258,6 +280,15 @@ export default async function QuotePage({ params }: PageProps<"/[locale]/admin/d
 
           <Card title={bt("quote.lines.title")}>
             <QuoteLinesEditor id={quote.id} lines={quote.lines} vatBasisPoints={vat} />
+          </Card>
+
+          <Card title={bt("quote.send.title")}>
+            <QuoteSend
+              id={quote.id}
+              hasEmail={!!quote.email}
+              pdfs={pdfs}
+              whatsappUrl={sendWhatsapp}
+            />
           </Card>
         </div>
 

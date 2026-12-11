@@ -119,6 +119,10 @@ Blocking for launch are marked ⚠️.
 14. Quote PDF: matricule fiscal, bank details text, validity period, general conditions.
 15. Footer colour (for the owner, not the shop): BRAND.md and LANDING.md say dark purple `#4A1052`; the mockups
     use `#6C1878` for the footer and `#4A1052` only for the top bar. Docs win until decided.
+16. Quote PDF in Arabic script (for the owner, not the shop): the PDF uses the standard PDF fonts,
+    which can't draw Arabic, so a customer name typed in Arabic shows as "????" (the back office and
+    emails are fine). Fix: add `@pdf-lib/fontkit` and embed an Arabic font (Cairo, already used on
+    the site); needs approval as a new dependency.
 
 ## How to drive Claude Code with this plan
 

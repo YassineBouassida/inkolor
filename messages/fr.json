@@ -556,6 +556,20 @@
         "files": "Fichiers",
         "open": "Ouvrir la demande"
       }
+    },
+    "quoteSent": {
+      "subject": "Votre devis {reference}",
+      "greeting": "Bonjour {name},",
+      "body": "Voici le devis de l'atelier pour votre demande {reference} : {total} TTC. Vous le trouverez en PDF joint à ce message.",
+      "pdfLanguage": "Le devis est rédigé en français.",
+      "button": "Voir et accepter le devis",
+      "contact": "Une question ? Répondez à ce message ou appelez-nous au {phones}.",
+      "signature": "L'équipe INK'OLORS"
+    },
+    "quoteAccepted": {
+      "subject": "Devis accepté : {reference}",
+      "body": "{name} a accepté le devis {reference} ({total} TTC).",
+      "open": "Ouvrir la demande"
     }
   },
   "Styleguide": {
@@ -756,5 +770,28 @@
       "quote": "Vous recevez le devis, puis le prototype ou le BAT."
     },
     "inspiration": "Inspiration"
+  },
+  "QuoteLink": {
+    "metaTitle": "Votre devis | INK'OLORS",
+    "title": "Devis {reference}",
+    "intro": "Bonjour {name}, voici le devis de l'atelier pour votre demande.",
+    "designation": "Désignation",
+    "quantity": "Qté",
+    "unitPrice": "PU HT",
+    "total": "Total HT",
+    "totalHt": "Total HT",
+    "vat": "TVA {rate} %",
+    "totalTtc": "Total TTC",
+    "download": "Télécharger le devis (PDF)",
+    "accept": "Accepter le devis",
+    "accepting": "Envoi…",
+    "acceptText": "En acceptant, vous confirmez votre commande aux conditions du devis. L'atelier vous contacte ensuite pour la suite.",
+    "accepted": "Devis accepté. Merci ! L'atelier vous contacte très vite.",
+    "unavailable": "Ce devis ne peut plus être accepté en ligne : contactez l'atelier.",
+    "failed": "L'envoi a échoué. Réessayez ou contactez l'atelier.",
+    "noLines": "Le devis est en cours de préparation.",
+    "invalidTitle": "Lien invalide",
+    "invalidText": "Ce lien a expiré ou n'est pas valide. Contactez l'atelier pour en recevoir un nouveau.",
+    "whatsapp": "Une question ? Écrivez-nous sur WhatsApp"
   }
 }

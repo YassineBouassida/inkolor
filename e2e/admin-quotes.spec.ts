@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { eq } from "drizzle-orm";
 import { db } from "../db/index.ts";
 import { quoteLines, quoteRequests } from "../db/schema.ts";
+import { signedQuery } from "../lib/storage/signing.ts";
 import { removeE2eQuotes } from "./cleanup.ts";
 import { createUsers, loginAs, removeUsers, testUser } from "./login.ts";
 
@@ -94,6 +95,56 @@ test("search, follow-up, price lines and archive", async ({ page }) => {
   await expect(page.getByText("Aucune demande", { exact: true })).toBeVisible();
   await page.goto(`/admin/devis?q=${stamp.slice(-7)}&archives=1`);
   await expect(page.getByRole("link", { name: reference })).toBeVisible();
+});
+
+test("quote PDF, email, then the customer accepts it from the link", async ({ page }) => {
+  const sendReference = `IO-E2E-S${stamp.slice(-6)}`;
+  const [{ id }] = await db
+    .insert(quoteRequests)
+    .values({
+      reference: sendReference,
+      source: "product",
+      name: "E2E Client Devis",
+      phone: "+21622500930",
+      email: "e2e-devis@example.com",
+      locale: "fr",
+      status: "studying",
+    })
+    .$returningId();
+  await db.insert(quoteLines).values([
+    {
+      quoteRequestId: id,
+      position: 0,
+      designation: "Flyers A5",
+      quantity: 1000,
+      unitPriceMillimes: 120,
+    },
+  ]);
+
+  await loginAs(page, staff, `/admin/devis/${id}`);
+  const send = page.getByRole("region", { name: "Devis", exact: true });
+  await send.getByRole("button", { name: "Générer le devis PDF" }).click();
+  await expect(send.getByText("Devis PDF généré.")).toBeVisible();
+  await expect(send.getByRole("link", { name: /^Devis du / })).toHaveCount(1);
+  await send.getByRole("button", { name: "Envoyer par email" }).click();
+  await expect(send.getByText("Devis envoyé par email.")).toBeVisible();
+  const timeline = page.getByRole("region", { name: "Historique" });
+  await expect(timeline).toContainText("Devis envoyé par e-mail à e2e-devis@example.com");
+  await expect(timeline).toContainText("Statut : En étude → Devis envoyé");
+
+  // The customer's link: signed by the server; a wrong signature shows nothing.
+  await page.context().clearCookies();
+  await page.goto(`/devis/${id}?expires=9999999999&signature=${"x".repeat(43)}`);
+  await expect(page.getByRole("heading", { name: "Lien invalide" })).toBeVisible();
+  await page.goto(`/devis/${id}?${signedQuery("quote", String(id), 3600)}`);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(`Devis ${sendReference}`);
+  // 1000 × 0,120 = 120,000 HT + 22,800 TVA = 142,800 TTC.
+  await expect(page.getByText("142,800 DT")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Télécharger le devis (PDF)" })).toBeVisible();
+  await page.getByRole("button", { name: "Accepter le devis" }).click();
+  await expect(page.getByText("Devis accepté. Merci !")).toBeVisible();
+  const [stored] = await db.select().from(quoteRequests).where(eq(quoteRequests.id, id));
+  expect(stored.status).toBe("accepted");
 });
 
 test("on a phone: the menu sheet and request cards", async ({ page }) => {

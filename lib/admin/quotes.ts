@@ -156,6 +156,7 @@ export async function getQuote(id: number) {
         status: uploads.status,
         sizeBytes: uploads.sizeBytes,
         checks: uploads.checks,
+        createdAt: uploads.createdAt,
       })
       .from(uploads)
       .where(eq(uploads.quoteRequestId, id))

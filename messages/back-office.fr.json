@@ -163,6 +163,23 @@
       "quote_pdf": "Devis PDF",
       "bat": "BAT"
     },
-    "notFound": "Cette demande n'existe pas."
+    "notFound": "Cette demande n'existe pas.",
+    "send": {
+      "title": "Devis",
+      "generate": "Générer le devis PDF",
+      "email": "Envoyer par email",
+      "whatsapp": "Envoyer par WhatsApp",
+      "pdfs": "Devis générés",
+      "none": "Aucun devis généré pour le moment.",
+      "generated": "Devis PDF généré.",
+      "emailed": "Devis envoyé par email.",
+      "noLines": "Ajoutez et enregistrez des lignes avant de générer le devis.",
+      "noEmail": "Le client n'a pas donné d'adresse e-mail : envoyez le devis par WhatsApp.",
+      "noPdf": "Générez d'abord le devis PDF.",
+      "failed": "L'opération a échoué. Réessayez.",
+      "pdfName": "Devis du {date}",
+      "whatsappText": "Bonjour {name}, voici votre devis {reference} de l'atelier INK'OLORS : {total} TTC. Pour le voir et l'accepter : {link}",
+      "hint": "Le lien envoyé permet au client de voir le devis et de l'accepter en ligne pendant 90 jours."
+    }
   }
 }

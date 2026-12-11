@@ -1,6 +1,6 @@
-import { eq, inArray, like } from "drizzle-orm";
+import { and, eq, inArray, like } from "drizzle-orm";
 import { db } from "../db/index.ts";
-import { quoteRequests, uploads } from "../db/schema.ts";
+import { auditLog, quoteRequests, uploads } from "../db/schema.ts";
 import { deleteFile } from "../lib/storage/local.ts";
 
 /**
@@ -28,5 +28,8 @@ export async function removeE2eQuotes() {
     await deleteFile(file.storageKey);
     await db.delete(uploads).where(eq(uploads.id, file.id));
   }
+  await db
+    .delete(auditLog)
+    .where(and(eq(auditLog.entityType, "quote"), inArray(auditLog.entityId, ids.map(String))));
   await db.delete(quoteRequests).where(inArray(quoteRequests.id, ids));
 }

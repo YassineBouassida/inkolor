@@ -5,6 +5,7 @@ import ar from "@/messages/ar.json";
 import fr from "@/messages/fr.json";
 import { escapeHtml, type Email } from "../email";
 import type { SummaryLine } from "../forms/summary";
+import { formatDinars } from "../money";
 import { formatPhone } from "../shop";
 
 // The two emails of a new quote request (docs/SUR-MESURE.md §5): the customer's summary in their
@@ -159,5 +160,81 @@ export function shopQuoteEmail(
         button(data.adminUrl, t("open")),
       ].join("\n"),
     ),
+  };
+}
+
+/** The quote itself, sent from the back office: PDF attached, link to see and accept it. */
+export function quoteSentEmail(
+  data: {
+    to: string;
+    locale: Locale;
+    name: string;
+    reference: string;
+    totalTtcMillimes: number;
+    link: string;
+    pdf: Uint8Array;
+  },
+  shop: { phones: string[] },
+): Email {
+  const t = createTranslator({
+    locale: data.locale,
+    messages: messages[data.locale],
+    namespace: "Email.quoteSent",
+  });
+  const total = formatDinars(data.totalTtcMillimes);
+  const phones = shop.phones.map(formatPhone).join(" · ");
+  const body = t("body", { reference: data.reference, total });
+  // The PDF is in French: Arabic emails say so.
+  const language = data.locale === "fr" ? [] : [t("pdfLanguage")];
+  const colon = data.locale === "fr" ? " : " : ": ";
+  return {
+    to: data.to,
+    subject: t("subject", { reference: data.reference }),
+    text: [
+      t("greeting", { name: data.name }),
+      "",
+      body,
+      ...language,
+      "",
+      `${t("button")}${colon}${data.link}`,
+      "",
+      t("contact", { phones }),
+      "",
+      t("signature"),
+    ].join("\n"),
+    html: page(
+      data.locale,
+      [
+        paragraph(t("greeting", { name: data.name })),
+        paragraph(body),
+        ...language.map((line) => paragraph(line, "font-size:14px;color:#5c5560")),
+        button(data.link, t("button")),
+        paragraph(t("contact", { phones }), "font-size:14px;color:#5c5560"),
+        paragraph(t("signature")),
+      ].join("\n"),
+    ),
+    attachments: [{ filename: `Devis-${data.reference}.pdf`, content: data.pdf }],
+  };
+}
+
+/** To the shop when a customer accepts a quote online. */
+export function quoteAcceptedEmail(data: {
+  to: string[];
+  name: string;
+  reference: string;
+  totalTtcMillimes: number;
+  adminUrl: string;
+}): Email {
+  const t = createTranslator({ locale: "fr", messages: fr, namespace: "Email.quoteAccepted" });
+  const body = t("body", {
+    name: data.name,
+    reference: data.reference,
+    total: formatDinars(data.totalTtcMillimes),
+  });
+  return {
+    to: data.to,
+    subject: t("subject", { reference: data.reference }),
+    text: [body, "", `${t("open")} : ${data.adminUrl}`].join("\n"),
+    html: page("fr", [paragraph(body), button(data.adminUrl, t("open"))].join("\n")),
   };
 }

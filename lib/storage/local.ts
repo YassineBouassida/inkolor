@@ -1,5 +1,12 @@
 import { createReadStream, createWriteStream } from "node:fs";
-import { mkdir, readFile as readFromDisk, rename, rm, stat } from "node:fs/promises";
+import {
+  mkdir,
+  readFile as readFromDisk,
+  rename,
+  rm,
+  stat,
+  writeFile as writeToDisk,
+} from "node:fs/promises";
 import path from "node:path";
 import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
@@ -61,6 +68,13 @@ export async function fileSize(key: string) {
 export function readFile(key: string) {
   const stream = createReadStream(/*turbopackIgnore: true*/ pathForKey(key));
   return Readable.toWeb(stream) as ReadableStream<Uint8Array>;
+}
+
+/** Saves a file the server made itself (quote PDF…). */
+export async function writeBytes(key: string, bytes: Uint8Array) {
+  const target = pathForKey(key);
+  await mkdir(/*turbopackIgnore: true*/ path.dirname(target), { recursive: true });
+  await writeToDisk(/*turbopackIgnore: true*/ target, bytes, { flag: "wx" });
 }
 
 /** The whole file in memory, for the artwork checks (pdf-lib needs all of it). */
