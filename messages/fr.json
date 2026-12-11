@@ -525,20 +525,6 @@
     "invalidLink": "Ce lien a expiré ou a déjà été utilisé. Demandez-en un nouveau.",
     "backHome": "Retour au site"
   },
-  "Admin": {
-    "metaTitle": "Administration · INK'OLORS",
-    "title": "Tableau de bord",
-    "signedInAs": "Connecté en tant que <b>{email}</b>",
-    "role": {
-      "admin": "Administrateur",
-      "staff": "Équipe",
-      "customer": "Client"
-    },
-    "comingSoon": "Le back office arrive avec la phase 1 : demandes de devis, réalisations, produits, paramètres.",
-    "signOut": "Se déconnecter",
-    "forbiddenTitle": "Accès réservé à l'équipe",
-    "forbiddenText": "Ce compte n'a pas accès au back office. Contactez l'administrateur de l'atelier si vous pensez que c'est une erreur."
-  },
   "Email": {
     "magicLink": {
       "subject": "Votre lien de connexion Ink'olors",

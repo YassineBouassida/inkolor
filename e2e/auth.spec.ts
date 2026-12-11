@@ -51,9 +51,9 @@ test("the back office redirects to the login page without a session", async ({ p
   await expect(page).toHaveURL(/\/connexion\?next=%2Fadmin$/);
   await expect(page.getByRole("heading", { level: 1, name: "Connexion" })).toBeVisible();
 
+  // The back office is in French only.
   await page.goto("/ar/admin");
-  await expect(page).toHaveURL(/\/ar\/connexion\?next=%2Far%2Fadmin$/);
-  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page).toHaveURL(/\/connexion\?next=%2Fadmin$/);
 });
 
 test("staff logs in with a magic link, reaches /admin and logs out", async ({ page }) => {
@@ -63,7 +63,7 @@ test("staff logs in with a magic link, reaches /admin and logs out", async ({ pa
   await page.goto(await latestLink(staff.email));
   await expect(page).toHaveURL(/\/admin$/);
   await expect(page.getByRole("heading", { name: "Tableau de bord" })).toBeVisible();
-  await expect(page.getByText(staff.email)).toBeVisible();
+  await expect(page.getByText(staff.name).first()).toBeVisible();
 
   await page.getByRole("button", { name: "Se déconnecter" }).click();
   await expect(page).toHaveURL(/\/connexion$/);

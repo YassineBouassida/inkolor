@@ -2,6 +2,7 @@ import { and, asc, desc, eq, inArray, isNull, like, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { quoteRequests, settings, uploads, users, type QuoteSource } from "@/db/schema";
 import type { Locale } from "@/i18n/routing";
+import { logAction } from "@/lib/admin/audit";
 import { nextReference, referencePrefix } from "./reference";
 
 // Stores a quote request (docs/SUR-MESURE.md §5) from any source: product forms, the contact
@@ -70,6 +71,17 @@ export async function createQuoteRequest(input: NewQuoteRequest) {
               ),
             );
         }
+        // First line of the request's timeline in the back office.
+        await logAction(
+          {
+            userId: null,
+            action: "created",
+            entityType: "quote",
+            entityId: id,
+            data: { reference },
+          },
+          tx,
+        );
         return { id, reference };
       });
       const files = await db
