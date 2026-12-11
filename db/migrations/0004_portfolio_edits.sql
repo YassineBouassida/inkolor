@@ -1,0 +1,1 @@
+ALTER TABLE `portfolio_items` ADD `texts_edited_at` datetime(3);

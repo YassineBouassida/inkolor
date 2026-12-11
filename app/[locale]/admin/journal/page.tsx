@@ -1,7 +1,7 @@
 import { and, desc, eq, inArray, lt, type SQL } from "drizzle-orm";
 import { Card, PageHeader } from "@/components/admin/ui";
 import { db } from "@/db";
-import { auditLog, products, quoteRequests, users } from "@/db/schema";
+import { auditLog, portfolioItems, products, quoteRequests, users } from "@/db/schema";
 import { Link } from "@/i18n/navigation";
 import { requireBackOffice } from "@/lib/admin/guard";
 import { bt, formatDateTime } from "@/lib/admin/i18n";
@@ -11,7 +11,7 @@ import { localized } from "@/lib/localized";
 // Journal (docs/BACK-OFFICE.md), admin only: the audit log, newest first, 50 at a time
 // ("Plus anciens" continues from the last entry shown).
 
-const types = ["quote", "setting", "user", "product", "customers"] as const;
+const types = ["quote", "portfolio", "setting", "user", "product", "customers"] as const;
 const perPage = 50;
 
 export default async function JournalPage({ searchParams }: PageProps<"/[locale]/admin/journal">) {
@@ -50,7 +50,8 @@ export default async function JournalPage({ searchParams }: PageProps<"/[locale]
   const quoteIds = ids("quote").map(Number).filter(Number.isInteger);
   const productIds = ids("product").map(Number).filter(Number.isInteger);
   const userIds = ids("user");
-  const [quotes, productRows, userRows] = await Promise.all([
+  const portfolioIds = ids("portfolio").map(Number).filter(Number.isInteger);
+  const [quotes, productRows, userRows, portfolioRows] = await Promise.all([
     quoteIds.length
       ? db
           .select({ id: quoteRequests.id, reference: quoteRequests.reference })
@@ -66,7 +67,16 @@ export default async function JournalPage({ searchParams }: PageProps<"/[locale]
     userIds.length
       ? db.select({ id: users.id, name: users.name }).from(users).where(inArray(users.id, userIds))
       : [],
+    portfolioIds.length
+      ? db
+          .select({ id: portfolioItems.id, title: portfolioItems.title })
+          .from(portfolioItems)
+          .where(inArray(portfolioItems.id, portfolioIds))
+      : [],
   ]);
+  const portfolioTitles = new Map(
+    portfolioRows.map((row) => [String(row.id), localized(row.title, "fr")]),
+  );
   const references = new Map(quotes.map((quote) => [String(quote.id), quote.reference]));
   const productNames = new Map(
     productRows.map((row) => [String(row.id), localized(row.schema.name, "fr")]),
@@ -99,6 +109,17 @@ export default async function JournalPage({ searchParams }: PageProps<"/[locale]
         );
       case "user":
         return bt("journal.entity.user", { name: userNames.get(entry.entityId) ?? "—" });
+      case "portfolio":
+        return (
+          <Link
+            href={`/admin/realisations/${entry.entityId}`}
+            className="text-brand-purple hover:underline"
+          >
+            {bt("journal.entity.portfolio", {
+              name: portfolioTitles.get(entry.entityId) ?? entry.entityId,
+            })}
+          </Link>
+        );
       case "setting":
         return bt("journal.entity.setting");
       case "customers":

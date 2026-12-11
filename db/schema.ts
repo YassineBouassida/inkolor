@@ -232,6 +232,8 @@ export const portfolioItems = mysqlTable(
     height: int("height", { unsigned: true }).notNull(),
     sortOrder: int("sort_order").notNull().default(0),
     archived: boolean("archived").notNull().default(false),
+    // Set when the back office edits the texts: from then on `pnpm db:seed` leaves them alone.
+    textsEditedAt: datetime("texts_edited_at", { mode: "date", fsp: 3 }),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },

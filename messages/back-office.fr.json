@@ -351,7 +351,16 @@
       "product_enabled": "Produit affiché sur le site",
       "product_disabled": "Produit masqué du site",
       "product_texts_changed": "Textes modifiés (version {version})",
-      "customers_exported": "Export CSV des clients ({count})"
+      "customers_exported": "Export CSV des clients ({count})",
+      "portfolio_created": "Photo ajoutée",
+      "portfolio_texts_changed": "Textes modifiés",
+      "portfolio_approved": "Accord du client : montrée sur le site",
+      "portfolio_unapproved": "Retirée du site (pas d'accord)",
+      "portfolio_featured": "Mise à la une",
+      "portfolio_unfeatured": "Retirée de la une",
+      "portfolio_archived": "Archivée",
+      "portfolio_unarchived": "Sortie des archives",
+      "portfolio_moved": "Ordre modifié"
     },
     "entity": {
       "quote": "Demande {reference}",
@@ -363,5 +372,43 @@
     },
     "previous": "Plus récents",
     "next": "Plus anciens"
+  },
+  "portfolio": {
+    "title": "Réalisations",
+    "hint": "Seules les photos approuvées par le client apparaissent sur le site.",
+    "add": "Ajouter des photos",
+    "addHint": "JPG, PNG ou WebP, 25 Mo maximum. Elles sont redimensionnées et ajoutées non approuvées.",
+    "uploading": "Envoi de {name}…",
+    "uploadFailed": "{name} n'a pas pu être ajoutée.",
+    "showArchived": "Voir les archivées",
+    "hideArchived": "Masquer les archivées",
+    "empty": "Aucune réalisation.",
+    "approved": "Approuvée",
+    "notApproved": "Non approuvée",
+    "featured": "À la une",
+    "archived": "Archivée",
+    "up": "Monter {title}",
+    "down": "Descendre {title}",
+    "edit": "Modifier",
+    "back": "Réalisations",
+    "editTitle": "Modifier la réalisation",
+    "category": "Catégorie",
+    "titleFr": "Titre (français)",
+    "titleAr": "Titre (arabe)",
+    "captionFr": "Légende (français)",
+    "captionAr": "Légende (arabe)",
+    "altFr": "Description de la photo (français)",
+    "altAr": "Description de la photo (arabe)",
+    "altHint": "Lue par les lecteurs d'écran et les moteurs de recherche : ce qu'on voit sur la photo.",
+    "client": "Client",
+    "clientHint": "Jamais affiché sur le site.",
+    "approvedLabel": "Le client a donné son accord pour la montrer",
+    "featuredLabel": "À la une sur la page d'accueil",
+    "archive": "Archiver",
+    "unarchive": "Sortir des archives",
+    "errors": {
+      "required": "Le titre et la description en français sont obligatoires.",
+      "failed": "L'enregistrement a échoué. Réessayez."
+    }
   }
 }

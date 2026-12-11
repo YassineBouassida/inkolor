@@ -120,12 +120,18 @@ await db.transaction(async (tx) => {
       .onDuplicateKeyUpdate({ set: { activities, hint, whiteAvailable, sortOrder } });
   }
 
+  const editedItems = new Set(
+    (await tx.select().from(portfolioItems))
+      .filter((item) => item.textsEditedAt)
+      .map((item) => item.file),
+  );
   for (const item of portfolio.items) {
     const { category, title, caption, alt, client, width, height } = item;
-    await tx
-      .insert(portfolioItems)
-      .values(item)
-      .onDuplicateKeyUpdate({ set: { category, title, caption, alt, client, width, height } });
+    // Texts edited in the back office stay; the seed still fixes the image size.
+    const set = editedItems.has(item.file)
+      ? { width, height }
+      : { category, title, caption, alt, client, width, height };
+    await tx.insert(portfolioItems).values(item).onDuplicateKeyUpdate({ set });
   }
 
   await seedSettings(tx, settings, catalog.settings);

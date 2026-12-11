@@ -58,6 +58,20 @@ export function actionText(
         return bt("journal.actions.product_texts_changed", { version: value("version") });
     }
   }
+  if (entityType === "portfolio") {
+    switch (action) {
+      case "created":
+      case "texts_changed":
+      case "approved":
+      case "unapproved":
+      case "featured":
+      case "unfeatured":
+      case "archived":
+      case "unarchived":
+      case "moved":
+        return bt(`journal.actions.portfolio_${action}`);
+    }
+  }
   if (entityType === "customers" && action === "exported") {
     return bt("journal.actions.customers_exported", { count: value("count") });
   }
