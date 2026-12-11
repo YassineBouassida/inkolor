@@ -15,6 +15,19 @@ export type ShopContact = {
 
 export const e164 = /^\+[1-9]\d{6,14}$/;
 
+/**
+ * A phone number typed by a customer, in E.164, or null when it isn't one. Eight digits are a
+ * Tunisian number ("22 500 930" → "+21622500930"); "00" stands for "+".
+ */
+export function normalizePhone(input: string) {
+  let phone = input.replace(/[\s.\-()/]/g, "");
+  if (phone.startsWith("00")) phone = `+${phone.slice(2)}`;
+  if (/^\d{8}$/.test(phone)) phone = `+216${phone}`;
+  if (/^216\d{8}$/.test(phone)) phone = `+${phone}`;
+  if (phone.startsWith("+216") && phone.length !== 12) return null;
+  return e164.test(phone) ? phone : null;
+}
+
 /** "+21622500930" → "22 500 930" (Tunisian numbers); other numbers are shown as stored. */
 export function formatPhone(phone: string) {
   const match = /^\+216(\d{2})(\d{3})(\d{3})$/.exec(phone);

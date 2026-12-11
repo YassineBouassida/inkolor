@@ -193,7 +193,7 @@
         "message": "Votre besoin",
         "file": "Fichier (facultatif)",
         "submit": "Envoyer ma demande",
-        "notYet": "L'envoi en ligne arrive très bientôt. En attendant, appelez-nous ou écrivez-nous sur WhatsApp."
+        "email": "E-mail (facultatif)"
       }
     }
   },
@@ -494,16 +494,6 @@
     "configurator": "Un configurateur 3D pour ce produit arrive bientôt.",
     "configuratorLink": "Voir Sur mesure",
     "bandTitle": "Une question sur ce produit ?",
-    "ready": {
-      "title": "Votre demande est prête",
-      "text": "L'envoi en ligne arrive très bientôt. En attendant, envoyez votre configuration à l'atelier sur WhatsApp ou appelez-nous.",
-      "whatsapp": "Envoyer sur WhatsApp",
-      "call": "Appeler le {phone}",
-      "edit": "Modifier ma demande",
-      "message": "Bonjour, je souhaite un devis pour : {product}",
-      "line": "- {label} : {value}",
-      "artwork": "Fichiers envoyés sur le site"
-    },
     "words": {
       "yes": "Oui",
       "no": "Non",
@@ -556,6 +546,30 @@
       "body": "Cliquez sur le bouton ci-dessous pour vous connecter. Le lien est valable {minutes} minutes et ne fonctionne qu'une fois.",
       "button": "Se connecter",
       "ignore": "Vous n'avez rien demandé ? Ignorez cet email : personne ne peut se connecter sans ce lien."
+    },
+    "quote": {
+      "customer": {
+        "subject": "Votre demande de devis {reference}",
+        "greeting": "Bonjour {name},",
+        "intro": "Nous avons bien reçu votre demande. L'atelier l'étudie et vous rappelle pour vous envoyer un prix.",
+        "reference": "Référence",
+        "request": "Votre demande",
+        "message": "Votre message",
+        "files": "Fichiers reçus",
+        "whatsapp": "Continuer sur WhatsApp",
+        "contact": "Une question ? Appelez-nous au {phones}.",
+        "signature": "L'équipe INK'OLORS"
+      },
+      "shop": {
+        "subject": "Nouvelle demande {reference} : {subject}",
+        "intro": "Une nouvelle demande de devis est arrivée sur le site.",
+        "source": "Origine",
+        "customer": "Client",
+        "request": "Demande",
+        "message": "Message",
+        "files": "Fichiers",
+        "open": "Ouvrir la demande"
+      }
     }
   },
   "Styleguide": {
@@ -633,6 +647,52 @@
     "gallery": {
       "title": "Galerie de réalisations",
       "note": "Toutes les photos du seed, approuvées ou non : sur le site, seules les photos approuvées par le client apparaissent."
+    }
+  },
+  "Quote": {
+    "summaryTitle": "Votre demande",
+    "contactTitle": "Vos coordonnées",
+    "contactText": "L'atelier vous rappelle pour préciser votre projet et vous envoyer un prix.",
+    "name": "Nom et prénom",
+    "company": "Société (facultatif)",
+    "phone": "Téléphone",
+    "phoneHint": "8 chiffres pour un numéro tunisien, ou le format international avec +.",
+    "email": "E-mail (facultatif)",
+    "emailHint": "Pour recevoir le récapitulatif de votre demande.",
+    "honeypot": "Ne remplissez pas ce champ",
+    "submit": "Envoyer ma demande",
+    "sending": "Envoi…",
+    "edit": "Modifier ma demande",
+    "artwork": "Vos fichiers",
+    "errors": {
+      "name": "Indiquez votre nom.",
+      "phone": "Ce numéro n'est pas valide.",
+      "email": "Cette adresse e-mail n'est pas valide.",
+      "message": "Décrivez votre besoin.",
+      "invalid": "Vérifiez les champs signalés en rouge.",
+      "configuration": "Ce produit a changé depuis l'ouverture de la page : rechargez-la et vérifiez vos choix.",
+      "rateLimited": "Trop de demandes en peu de temps. Réessayez dans quelques minutes ou appelez-nous.",
+      "server": "L'envoi a échoué. Réessayez, ou écrivez-nous sur WhatsApp."
+    },
+    "sent": {
+      "title": "Demande envoyée",
+      "reference": "Référence <ref>{reference}</ref>",
+      "text": "Merci ! L'atelier étudie votre demande et vous rappelle pour vous envoyer un prix.",
+      "email": "Un récapitulatif a été envoyé à {email}.",
+      "whatsappText": "Pour aller plus vite, envoyez-nous la référence sur WhatsApp.",
+      "whatsapp": "Continuer sur WhatsApp",
+      "another": "Faire une autre demande"
+    },
+    "whatsappIntro": "Bonjour, voici ma demande de devis {reference} : {subject}",
+    "whatsappLine": "- {label} : {value}",
+    "contactSubject": "Demande de contact",
+    "otherProduct": "Autre projet",
+    "sources": {
+      "product": "Produit",
+      "custom": "Projet sur mesure",
+      "contact": "Formulaire de contact",
+      "box": "Configurateur de boîtes",
+      "display": "Configurateur de présentoirs"
     }
   }
 }

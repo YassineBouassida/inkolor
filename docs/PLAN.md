@@ -58,14 +58,15 @@ Phases 1 and 2 (about 3.5–5 months before going live).
 - [x] **P1.6 Form engine: renderer.** `<ProductForm>` with all field types, sticky price/quote box, `forcesQuote` logic. Works in RTL.
 - [x] **P1.7 Format preview.** SVG preview per `preview.shape` with trim, bleed, safe zones and dimensions; shows the uploaded file's thumbnail.
 - [x] **P1.8 Catalogue pages.** `/produits` and `/produits/[slug]` (form + preview + file rules + FAQ). In Phase 1 every product shows "Sur devis".
-  Until P1.10, submitting shows the request in plain words with a prefilled WhatsApp link (`<ProductOrder>`).
 - [x] **P1.9 Artwork upload.** Presigned upload, pdf.js thumbnail, server checks (type, page size vs trim + bleed, page count, image DPI) shown as badges. Never blocks.
-- [ ] **P1.10 Quote requests.** From a product form, the contact form, and the **generic custom-job form** (`projet-sur-mesure`). Reference number, emails to customer and shop, "Continuer sur WhatsApp" with a prefilled message. Rate limit + honeypot. Data model from `docs/SUR-MESURE.md` §5 so configurators plug in later.
+- [x] **P1.10 Quote requests.** From a product form, the contact form, and the **generic custom-job form** (`projet-sur-mesure`). Reference number, emails to customer and shop, "Continuer sur WhatsApp" with a prefilled message. Rate limit + honeypot. Data model from `docs/SUR-MESURE.md` §5 so configurators plug in later.
 - [ ] **P1.11 Page `/sur-mesure` (first version).** Hero, 4 steps, chooser cards for the two configurators marked "Bientôt" (link to the generic form for now), generic form, inspiration photos (`docs/SUR-MESURE.md` §1).
 - [ ] **P1.12 Back office v1** (`docs/BACK-OFFICE.md`): dashboard, **Demandes de devis** (list, detail, price lines, **PDF quote** + email, status, internal notes), Réalisations, Produits (enable/disable, edit labels), Clients, Paramètres, Utilisateurs, audit log. Usable on a phone.
 - [ ] **P1.13 Launch checks.** SEO (titles, meta, sitemap, robots, JSON-LD; the home page's Open Graph
   image from LANDING.md uses the packaging photo, so it waits for that client's approval; `SITE_URL`
-  set to the real domain, or canonical links point at localhost), 404/500 pages, unapproved
+  set to the real domain, or canonical links point at localhost; it is also the base of the
+  back-office link in the shop's email), a daily cron for `pnpm uploads:clean`, at least one admin
+  account (it gets the "new request" emails until the recipients setting is filled), 404/500 pages, unapproved
   portfolio photos moved out of `public/` (the site never links them, but their URL still works), legal pages, analytics, all **[À confirmer]** placeholders reviewed with the shop.
 
 ## Phase 2: Sur mesure, 3D configurators (priority)
