@@ -3,6 +3,7 @@ import { eq } from "drizzle-orm";
 import { db } from "../db/index.ts";
 import { uploads } from "../db/schema.ts";
 import { deleteFile } from "../lib/storage/local.ts";
+import { removeE2eUploads } from "./uploads.ts";
 
 // <ProductForm> on the dev preview pages (/dev/formulaires/<slug>, kept in the E2E=1 build).
 // What the form sends is shown as JSON under it.
@@ -11,6 +12,8 @@ async function sent(page: Page) {
   const text = await page.getByTestId("sent-values").textContent();
   return JSON.parse(text ?? "{}") as { values: Record<string, unknown>; quote: boolean };
 }
+
+test.afterAll(removeE2eUploads);
 
 async function submit(page: Page) {
   await page
@@ -155,22 +158,30 @@ test("a file with the wrong proportions is flagged in orange, not blocked", asyn
       },
       [width, height],
     );
-  const tryFile = async (width: number, height: number) =>
-    page.getByTestId("try-artwork").setInputFiles({
-      name: `${width}x${height}.png`,
+  const artwork = page.getByTestId("artwork-input");
+  const tryFile = async (width: number, height: number) => {
+    await artwork.setInputFiles({
+      name: `e2e-${width}x${height}.png`,
       mimeType: "image/png",
       buffer: Buffer.from(await image(width, height), "base64"),
     });
+    await expect(
+      page.getByRole("button", { name: `Retirer e2e-${width}x${height}.png` }),
+    ).toBeVisible();
+  };
 
   // 89 × 59 mm: the card with its 2 mm bleed.
   await tryFile(890, 590);
   await expect(box.locator("image")).toHaveCount(1);
   await expect(box.getByText(/Les proportions du fichier/)).toHaveCount(0);
 
+  await page.getByRole("button", { name: "Retirer e2e-890x590.png" }).click();
   await tryFile(600, 600);
   await expect(box.getByText(/Les proportions du fichier/)).toBeVisible();
+  await expect(page.getByText("Proportions différentes du format")).toBeVisible();
   await submit(page);
-  await expect(page.getByTestId("sent-values")).toBeVisible();
+  const { artwork: sentFiles } = (await sent(page)) as unknown as { artwork: { id: string }[] };
+  expect(sentFiles).toHaveLength(1);
 });
 
 test("on a phone the request bar stays reachable", async ({ page }) => {

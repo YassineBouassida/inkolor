@@ -414,6 +414,52 @@
       "requestQuote": "Demander un devis",
       "addToCart": "Ajouter au panier",
       "sending": "Envoi…"
+    },
+    "artwork": {
+      "label": "Votre fichier d'impression",
+      "optional": "facultatif",
+      "spec": "Format du fichier : {w} × {h} mm, fonds perdus compris ({bleed} mm de chaque côté).",
+      "specNoBleed": "Format du fichier : {w} × {h} mm.",
+      "add": "Choisir un fichier",
+      "drop": "ou glissez-le ici",
+      "rules": "{formats} · 200 Mo maximum par fichier",
+      "list": "Fichiers envoyés",
+      "uploading": "Envoi de {name}…",
+      "progress": "Envoi de {name}",
+      "uploaded": "{name} est envoyé.",
+      "failed": "L'envoi de {name} a échoué. Réessayez.",
+      "failedShort": "L'envoi a échoué. Retirez le fichier et réessayez.",
+      "wrongType": "{name} n'est pas accepté ici. Formats : {formats}.",
+      "remove": "Retirer {name}",
+      "checksLabel": "Vérifications du fichier",
+      "pagesLabel": "Pages",
+      "waiting": "Envoi du fichier…",
+      "never": "Ces vérifications ne bloquent pas votre demande : l'atelier contrôle chaque fichier et vous envoie un BAT avant l'impression.",
+      "levels": {
+        "ok": "Conforme",
+        "warn": "À vérifier",
+        "error": "Problème",
+        "info": "Information"
+      },
+      "checks": {
+        "type": "Fichier {format}",
+        "typeMismatch": "Ce fichier n'est pas un vrai {format}",
+        "unchecked": "Vérifié par l'atelier",
+        "size": "Format {w} × {h} mm",
+        "sizeScaled": "Fichier à l'échelle {scale}",
+        "noBleed": "Sans fonds perdus ({bleed} mm attendus)",
+        "rotated": "Orientation inversée",
+        "sizeMismatch": "Format {w} × {h} mm au lieu de {ew} × {eh} mm",
+        "ratioMismatch": "Proportions différentes du format",
+        "dpi": "{dpi} dpi",
+        "lowDpi": "{dpi} dpi, un peu faible ({min} conseillés)",
+        "veryLowDpi": "{dpi} dpi, trop faible : impression floue ({min} conseillés)",
+        "cmyk": "Couleurs CMJN",
+        "rgb": "Couleurs RVB, converties pour l'impression",
+        "pages": "{count, plural, one {# page} other {# pages}}",
+        "pagesMismatch": "{count, plural, one {# page} other {# pages}} pour {expected} attendues",
+        "singlePdf": "Un seul PDF avec toutes les pages, de préférence"
+      }
     }
   },
   "Preview": {
@@ -455,7 +501,8 @@
       "call": "Appeler le {phone}",
       "edit": "Modifier ma demande",
       "message": "Bonjour, je souhaite un devis pour : {product}",
-      "line": "- {label} : {value}"
+      "line": "- {label} : {value}",
+      "artwork": "Fichiers envoyés sur le site"
     },
     "words": {
       "yes": "Oui",

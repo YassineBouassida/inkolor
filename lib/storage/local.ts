@@ -1,5 +1,5 @@
 import { createReadStream, createWriteStream } from "node:fs";
-import { mkdir, rename, rm, stat } from "node:fs/promises";
+import { mkdir, readFile as readFromDisk, rename, rm, stat } from "node:fs/promises";
 import path from "node:path";
 import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
@@ -61,6 +61,11 @@ export async function fileSize(key: string) {
 export function readFile(key: string) {
   const stream = createReadStream(/*turbopackIgnore: true*/ pathForKey(key));
   return Readable.toWeb(stream) as ReadableStream<Uint8Array>;
+}
+
+/** The whole file in memory, for the artwork checks (pdf-lib needs all of it). */
+export async function readFileBytes(key: string) {
+  return new Uint8Array(await readFromDisk(/*turbopackIgnore: true*/ pathForKey(key)));
 }
 
 export async function deleteFile(key: string) {

@@ -59,7 +59,11 @@ box / floor display in a 3D sur-mesure configurator, upload their artwork, and r
   `public/`), behind `lib/storage/` so S3-compatible storage (Cloudflare R2) can replace it later.
   Upload: `POST /api/uploads` → PUT to the signed URL it returns (max 200 MB). Read: only through
   `signedFileUrl()`, after checking `canReadUpload()`.
-- PDF thumbnails in the browser: pdf.js. Image processing on the server: sharp.
+- Artwork (`lib/artwork/`): after an artwork PUT the server stores the file's _facts_ in
+  `uploads.checks` (type from its first bytes, PDF boxes and pages with pdf-lib, image pixels and
+  colours with sharp). The badges come from the pure `fileChecks` / `pagesCheck` against the
+  chosen format, so they follow the form and the back office recomputes them. Never block on them.
+  Thumbnails in the browser: pdf.js (`lib/artwork/thumbnails.ts`, loaded only for a PDF).
 - Email: Resend (or SMTP). WhatsApp: `https://wa.me/21622500930` click-to-chat links, no API.
 - 3D (Phase 2): three + @react-three/fiber + @react-three/drei, state in zustand. Box and display
   geometry are pure TypeScript in `lib/box/` and `lib/display/` (no React), shared by the 3D view,

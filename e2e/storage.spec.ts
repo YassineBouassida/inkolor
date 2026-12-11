@@ -43,8 +43,15 @@ test("a file goes up with a signed PUT and comes back only through a signed URL"
   // Not readable before the upload is finished.
   expect((await request.get(readUrl(body.id))).status()).toBe(404);
 
+  // Artwork: the answer carries what the server read from the file, for the badges. This one
+  // starts like a PDF but has no pages: the shop checks it by hand.
   const put = await request.put(body.upload.url, { data: pdf });
-  expect(put.status()).toBe(204);
+  expect(put.status()).toBe(200);
+  expect((await put.json()).facts).toMatchObject({
+    format: "pdf",
+    contentMatches: true,
+    readable: false,
+  });
   // The same URL can't overwrite the file.
   expect((await request.put(body.upload.url, { data: pdf })).status()).toBe(409);
 
