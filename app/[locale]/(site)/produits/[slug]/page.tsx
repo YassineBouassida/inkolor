@@ -102,12 +102,7 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
           </p>
         )}
         <div className="mt-8">
-          <ProductOrder
-            product={product}
-            catalog={catalog}
-            phone={contact.phones[0] ?? contact.whatsapp}
-            whatsapp={contact.whatsapp}
-          />
+          <ProductOrder product={product} catalog={catalog} />
         </div>
       </div>
       <div className="border-t">

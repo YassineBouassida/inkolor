@@ -3,7 +3,7 @@ import { eq } from "drizzle-orm";
 import { PDFDocument } from "pdf-lib";
 import { db } from "../db/index.ts";
 import { uploads } from "../db/schema.ts";
-import { removeE2eUploads } from "./uploads.ts";
+import { removeE2eUploads } from "./cleanup.ts";
 
 // Print files on a product page (docs/PRODUCT-FORMS.md §5): private upload, first page in the
 // format preview, the server's checks as badges, and nothing ever blocks the request.
@@ -47,8 +47,7 @@ test("a print-ready PDF gets green badges and shows in the preview", async ({ pa
   expect(row.checks).toMatchObject({ format: "pdf", contentMatches: true, pdf: { pages: 2 } });
 
   await box.getByRole("button", { name: "Demander un devis" }).click();
-  const ready = page.getByRole("region", { name: "Votre demande est prête" });
-  await expect(ready).toContainText(name);
+  await expect(page.getByRole("form", { name: "Vos coordonnées" })).toContainText(name);
 });
 
 test("a wrong file is flagged in orange or red, and the request still goes", async ({ page }) => {
@@ -71,7 +70,7 @@ test("a wrong file is flagged in orange or red, and the request still goes", asy
     .getByRole("complementary", { name: "Votre demande" })
     .getByRole("button", { name: "Demander un devis" })
     .click();
-  await expect(page.getByRole("region", { name: "Votre demande est prête" })).toBeVisible();
+  await expect(page.getByRole("form", { name: "Vos coordonnées" })).toBeVisible();
 });
 
 test("the uploader goes away when the shop designs the file", async ({ page }) => {

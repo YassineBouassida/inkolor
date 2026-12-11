@@ -1,4 +1,4 @@
-export type Email = { to: string; subject: string; text: string; html: string };
+export type Email = { to: string | string[]; subject: string; text: string; html: string };
 
 export function escapeHtml(value: string) {
   return value
@@ -17,7 +17,7 @@ export async function sendEmail(email: Email) {
     if (process.env.NODE_ENV === "production" && process.env.E2E !== "1") {
       throw new Error("RESEND_API_KEY is not set: emails can't be sent.");
     }
-    console.info(`[email] to ${email.to}: ${email.subject}\n${email.text}`);
+    console.info(`[email] to ${[email.to].flat().join(", ")}: ${email.subject}\n${email.text}`);
     return;
   }
   const response = await fetch("https://api.resend.com/emails", {

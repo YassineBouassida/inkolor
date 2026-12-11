@@ -3,7 +3,7 @@ import { eq } from "drizzle-orm";
 import { db } from "../db/index.ts";
 import { uploads } from "../db/schema.ts";
 import { deleteFile } from "../lib/storage/local.ts";
-import { removeE2eUploads } from "./uploads.ts";
+import { removeE2eUploads } from "./cleanup.ts";
 
 // <ProductForm> on the dev preview pages (/dev/formulaires/<slug>, kept in the E2E=1 build).
 // What the form sends is shown as JSON under it.
@@ -112,8 +112,10 @@ test("extra files are uploaded to private storage and sent as ids", async ({ pag
     "base64",
   );
   await page.goto("/dev/formulaires/deco-murale");
+  // The label opens the picker through our button; the input itself is hidden.
+  await expect(page.getByRole("button", { name: "Photos du mur" })).toBeVisible();
   await page
-    .getByLabel("Photos du mur")
+    .getByTestId("field-wallPhotos-input")
     .setInputFiles({ name, mimeType: "image/png", buffer: png });
   await expect(page.getByRole("button", { name: `Retirer ${name}` })).toBeVisible();
 

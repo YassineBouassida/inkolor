@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Minus, Plus, X } from "lucide-react";
+import { useRef, useState } from "react";
+import { FileUp, Minus, Plus, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { cn } from "cn";
 import { Input } from "@/components/ui/input";
@@ -520,11 +520,15 @@ export function FilesControl({
   describedBy,
   accept,
   maxFiles,
+  purpose = "photo",
 }: ControlProps<string[]> & {
   accept: string[];
   maxFiles: number;
+  /** `artwork` for print files (the server reads their facts), `photo` for the rest. */
+  purpose?: "photo" | "artwork";
 }) {
   const t = useTranslations("ProductForm.files");
+  const input = useRef<HTMLInputElement>(null);
   const [files, setFiles] = useState<UploadedFile[]>([]);
   const [status, setStatus] = useState<string | null>(null);
   const ids = value ?? [];
@@ -539,7 +543,7 @@ export function FilesControl({
         const created = await fetch("/api/uploads", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name: file.name, size: file.size, purpose: "photo" }),
+          body: JSON.stringify({ name: file.name, size: file.size, purpose }),
         });
         if (!created.ok) throw new Error(String(created.status));
         const { id: uploadId, upload: target } = (await created.json()) as {
@@ -564,22 +568,36 @@ export function FilesControl({
 
   return (
     <div className="space-y-2">
+      {/* The browser's own file button is in English: the label and our button open this input. */}
       <input
-        id={id}
+        ref={input}
         type="file"
+        tabIndex={-1}
+        aria-hidden
+        data-testid={`${id}-input`}
         multiple={maxFiles > 1}
         accept={accept.map((format) => `.${format}`).join(",")}
         disabled={ids.length >= maxFiles}
-        aria-describedby={[describedBy, `${id}-rules`].filter(Boolean).join(" ")}
         onChange={(event) => {
           if (event.target.files?.length) void upload(event.target.files);
           event.target.value = "";
         }}
-        className="block text-sm file:me-3 file:h-10 file:cursor-pointer file:rounded-lg file:border-0 file:bg-purple-tint file:px-4 file:font-semibold file:text-brand-purple"
+        className="sr-only"
       />
+      <button
+        id={id}
+        type="button"
+        disabled={ids.length >= maxFiles}
+        aria-describedby={[describedBy, `${id}-rules`].filter(Boolean).join(" ")}
+        onClick={() => input.current?.click()}
+        className="inline-flex h-10 items-center gap-2 rounded-lg bg-purple-tint px-4 text-sm font-semibold text-brand-purple hover:bg-purple-tint/70 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none disabled:opacity-50"
+      >
+        <FileUp className="size-4" aria-hidden />
+        {t("add")}
+      </button>
       <p id={`${id}-rules`} className="text-[13px] text-ink-muted">
         {t("rules", {
-          formats: accept.map((format) => format.toUpperCase()).join(", "),
+          formats: `⁨${accept.map((format) => format.toUpperCase()).join(", ")}⁩`,
           max: maxFiles,
         })}
       </p>

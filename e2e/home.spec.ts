@@ -68,12 +68,13 @@ test("FAQ answers open, placeholders stay visible", async ({ page }) => {
   await expect(page.getByText("[À confirmer par l'atelier]")).toBeVisible();
 });
 
-test("the contact form is laid out but not sent before quote requests exist", async ({ page }) => {
+test("the contact form lists the products and can be sent", async ({ page }) => {
+  // Sending is covered by quote.spec.ts.
   await page.goto("/");
   const form = page.getByRole("form", { name: "Demande de devis" });
-  await expect(form.getByLabel("Nom")).toBeVisible();
+  await expect(form.getByLabel("Nom et prénom")).toBeVisible();
   await expect(form.getByLabel("Produit")).toContainText("Cartes de visite");
-  await expect(form.getByRole("button", { name: "Envoyer ma demande" })).toBeDisabled();
+  await expect(form.getByRole("button", { name: "Envoyer ma demande" })).toBeEnabled();
 });
 
 test("search engines get the LocalBusiness data", async ({ page }) => {

@@ -18,20 +18,20 @@ export async function getProductsInCategories(categories: readonly string[]) {
   return rows.map((row) => row.schema);
 }
 
-/** An enabled product and the version its form is built from, or null. */
+/** An enabled product, its id and the version its form is built from, or null. */
 export async function getProduct(
   slug: string,
-): Promise<{ product: Product; version: number } | null> {
+): Promise<{ id: number; product: Product; version: number } | null> {
   "use cache";
   cacheTag("catalog");
   cacheLife("days");
 
   const [row] = await db
-    .select({ schema: products.schema, version: products.version })
+    .select({ id: products.id, schema: products.schema, version: products.version })
     .from(products)
     .where(and(eq(products.slug, slug), eq(products.enabled, true)));
   if (!row) return null;
-  return { product: productSchema.parse(row.schema), version: row.version };
+  return { id: row.id, product: productSchema.parse(row.schema), version: row.version };
 }
 
 /** Option sets and common fields shared by every product form. */

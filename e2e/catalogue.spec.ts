@@ -26,7 +26,7 @@ test("a product page: breadcrumb, form, file rules and questions", async ({ page
   await expect(page.getByText(/Cartes de visite : fonds perdus \d+ mm/)).toBeVisible();
 });
 
-test("submitting shows the request in plain words, ready for WhatsApp", async ({ page }) => {
+test("submitting asks for contact details, with the request in plain words", async ({ page }) => {
   await page.goto("/produits/cartes-de-visite");
   await page.getByRole("checkbox", { name: "Coins arrondis" }).check();
   await page
@@ -34,19 +34,14 @@ test("submitting shows the request in plain words, ready for WhatsApp", async ({
     .getByRole("button", { name: "Demander un devis" })
     .click();
 
-  const ready = page.getByRole("region", { name: "Votre demande est prête" });
-  await expect(ready.getByRole("heading")).toBeFocused();
-  await expect(ready).toContainText("Standard 85 × 55 mm");
-  await expect(ready).toContainText("Coins arrondis");
-  const href = await ready.getByRole("link", { name: "Envoyer sur WhatsApp" }).getAttribute("href");
-  const url = new URL(href ?? "");
-  expect(url.origin).toBe("https://wa.me");
-  expect(url.searchParams.get("text")).toContain(
-    "Bonjour, je souhaite un devis pour : Cartes de visite\n- Format : Standard 85 × 55 mm",
-  );
+  // Sending is covered by quote.spec.ts.
+  const contact = page.getByRole("form", { name: "Vos coordonnées" });
+  await expect(contact.getByRole("heading")).toBeFocused();
+  await expect(contact).toContainText("Standard 85 × 55 mm");
+  await expect(contact).toContainText("Coins arrondis");
 
   // Back to the form, with the same choices.
-  await ready.getByRole("button", { name: "Modifier ma demande" }).click();
+  await contact.getByRole("button", { name: "Modifier ma demande" }).click();
   await expect(page.getByRole("checkbox", { name: "Coins arrondis" })).toBeChecked();
 });
 

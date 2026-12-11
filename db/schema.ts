@@ -237,6 +237,7 @@ export const portfolioItems = mysqlTable(
 );
 
 export const quoteSources = ["product", "box", "display", "custom", "contact"] as const;
+export type QuoteSource = (typeof quoteSources)[number];
 export const quoteStatuses = [
   "new",
   "studying",

@@ -1,17 +1,14 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { localized } from "@/lib/localized";
 import { formatPhone, telHref, whatsappHref, type ShopContact } from "@/lib/shop";
+import { ContactForm } from "./contact-form";
 import { containerClass, h2Class, sectionClass } from "./section";
 
-const fieldClass = "h-11 border-line-strong bg-white px-3 text-base";
 const placeholderClass = "font-normal text-brand-purple-mid";
 
-// docs/LANDING.md §11. The form only gets sent once quote requests exist (P1.10): until then its
-// button is disabled and the note points to the phone and WhatsApp.
+// docs/LANDING.md §11: the shop's details next to the contact form.
 export async function ContactSection({
   contact,
   products,
@@ -65,78 +62,7 @@ export async function ContactSection({
         </p>
       </div>
 
-      <form
-        aria-label={t("form.label")}
-        className="flex min-w-0 flex-[1_1_460px] flex-col gap-4 self-start rounded-2xl border bg-white p-5 sm:p-7"
-      >
-        <div className="flex flex-wrap gap-4">
-          <div className="flex flex-[1_1_180px] flex-col gap-1.5">
-            <Label htmlFor="contact-name">{t("form.name")}</Label>
-            <Input
-              id="contact-name"
-              name="name"
-              autoComplete="name"
-              required
-              className={fieldClass}
-            />
-          </div>
-          <div className="flex flex-[1_1_180px] flex-col gap-1.5">
-            <Label htmlFor="contact-phone">{t("form.phone")}</Label>
-            <Input
-              id="contact-phone"
-              name="phone"
-              type="tel"
-              autoComplete="tel"
-              dir="ltr"
-              required
-              className={cn(fieldClass, "text-start rtl:text-end")}
-            />
-          </div>
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="contact-product">{t("form.product")}</Label>
-          <select
-            id="contact-product"
-            name="product"
-            defaultValue=""
-            className="h-11 rounded-lg border border-line-strong bg-white px-2.5 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-          >
-            <option value="" disabled>
-              {t("form.productPlaceholder")}
-            </option>
-            {products.map((product) => (
-              <option key={product.slug} value={product.slug}>
-                {product.name}
-              </option>
-            ))}
-            <option value="autre">{t("form.otherProduct")}</option>
-          </select>
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="contact-message">{t("form.message")}</Label>
-          <textarea
-            id="contact-message"
-            name="message"
-            rows={4}
-            className="resize-y rounded-lg border border-line-strong bg-white px-3 py-2.5 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-          />
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="contact-file">{t("form.file")}</Label>
-          <input id="contact-file" name="file" type="file" className="text-sm" />
-        </div>
-        <Button
-          type="submit"
-          disabled
-          aria-describedby="contact-not-yet"
-          className="h-[50px] text-base font-semibold"
-        >
-          {t("form.submit")}
-        </Button>
-        <p id="contact-not-yet" className="text-sm text-ink-muted">
-          {t("form.notYet")}
-        </p>
-      </form>
+      <ContactForm products={products} />
     </section>
   );
 }

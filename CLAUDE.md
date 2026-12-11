@@ -59,6 +59,13 @@ box / floor display in a 3D sur-mesure configurator, upload their artwork, and r
   `public/`), behind `lib/storage/` so S3-compatible storage (Cloudflare R2) can replace it later.
   Upload: `POST /api/uploads` → PUT to the signed URL it returns (max 200 MB). Read: only through
   `signedFileUrl()`, after checking `canReadUpload()`.
+- Quote requests (`lib/quotes/`): every source (product forms, the custom-job form, the contact
+  form, later the configurators) goes through `createQuoteRequest()`: reference `IO-2026-0001`,
+  uploads attached by id, phone in E.164. The public server actions check everything again,
+  with a honeypot (`website`) and a limit per IP (off when E2E=1). Emails are sent with `after()`:
+  a failed email never loses a request. The shop's email goes to the `notifications.recipients`
+  setting, or else to every active admin. `pnpm uploads:clean` (daily cron) deletes files never
+  attached to a request.
 - Artwork (`lib/artwork/`): after an artwork PUT the server stores the file's _facts_ in
   `uploads.checks` (type from its first bytes, PDF boxes and pages with pdf-lib, image pixels and
   colours with sharp). The badges come from the pure `fileChecks` / `pagesCheck` against the
