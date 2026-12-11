@@ -41,15 +41,25 @@ export function ProductOrder({
         <ProductForm
           product={product}
           catalog={catalog}
-          onSubmit={(values) =>
-            setSummary(
-              configurationSummary(product, catalog, values, locale, {
+          onSubmit={(values, { artwork }) =>
+            setSummary([
+              ...configurationSummary(product, catalog, values, locale, {
                 yes: t("words.yes"),
                 no: t("words.no"),
                 files: (count) => t("words.files", { count }),
                 units: { mm: units("mm"), cm: units("cm"), pieces: units("pieces") },
               }),
-            )
+              // Until P1.10 the shop can't open these from WhatsApp: the names say a file exists.
+              ...(artwork.length > 0
+                ? [
+                    {
+                      key: "artwork",
+                      label: t("ready.artwork"),
+                      value: artwork.map((file) => file.name).join(", "),
+                    },
+                  ]
+                : []),
+            ])
           }
         />
       </div>
@@ -72,7 +82,7 @@ export function ProductOrder({
             {summary.map((line) => (
               <div key={line.key} className="contents">
                 <dt className="text-ink-muted">{line.label}</dt>
-                <dd className="font-medium break-words">
+                <dd className="font-medium wrap-break-word">
                   <bdi>{line.value}</bdi>
                 </dd>
               </div>

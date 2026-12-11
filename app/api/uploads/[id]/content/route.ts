@@ -1,7 +1,14 @@
 import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { uploads } from "@/db/schema";
-import { deleteFile, FileTooLargeError, writeFile } from "@/lib/storage";
+import { analyseArtwork } from "@/lib/artwork/analyse";
+import {
+  deleteFile,
+  fileExtension,
+  FileTooLargeError,
+  readFileBytes,
+  writeFile,
+} from "@/lib/storage";
 import { verifySignature } from "@/lib/storage/signing";
 
 // Step 2 of an upload: the browser PUTs the file body to the signed URL from POST /api/uploads.
@@ -39,9 +46,18 @@ export async function PUT(request: Request, { params }: RouteContext<"/api/uploa
     return error("size_mismatch", 400);
   }
 
+  // Artwork: read its facts now, for the badges (lib/artwork). With R2 this moves to a call the
+  // browser makes once its direct upload is done.
+  const facts =
+    upload.purpose === "artwork"
+      ? await analyseArtwork(
+          fileExtension(upload.originalName) ?? "",
+          await readFileBytes(upload.storageKey),
+        )
+      : null;
   await db
     .update(uploads)
-    .set({ status: "uploaded" })
+    .set({ status: "uploaded", ...(facts ? { checks: facts } : {}) })
     .where(and(eq(uploads.id, id), eq(uploads.status, "pending")));
-  return new Response(null, { status: 204 });
+  return facts ? Response.json({ facts }) : new Response(null, { status: 204 });
 }

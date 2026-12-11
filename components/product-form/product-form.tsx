@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocale, useTranslations } from "next-intl";
 import {
@@ -29,10 +29,12 @@ import {
   type QuoteReason,
   type SizeValue,
 } from "@/lib/forms/engine";
+import { expectedPages, expectedSizeMm, fileChecks, pagesCheck } from "@/lib/artwork/checks";
 import { localized } from "@/lib/localized";
 import { previewModel } from "@/lib/forms/preview";
 import { formatDinars } from "@/lib/money";
-import { FormatPreview, type PreviewArtwork } from "./format-preview";
+import { ArtworkField, defaultArtworkAccept, type ArtworkFile } from "./artwork-field";
+import { FormatPreview } from "./format-preview";
 import {
   CardsControl,
   CheckboxesControl,
@@ -53,19 +55,21 @@ import {
 
 export type ProductPrice = { unitMillimes: number; totalMillimes: number } | null;
 
+/** What comes with the values: quote or order, and the uploaded print files (`uploads` ids). */
+export type SubmitContext = { quote: boolean; artwork: { id: string; name: string }[] };
+
+type ArtworkRules = { accept?: string[]; optional?: boolean; bleedMm?: number };
+
 export function ProductForm({
   product,
   catalog,
   price = null,
-  artwork,
   onSubmit,
 }: {
   product: Product;
   catalog: Catalog;
   price?: ProductPrice;
-  /** The customer's file, drawn inside the format preview (pages rendered by P1.9's uploader). */
-  artwork?: PreviewArtwork;
-  onSubmit: (values: FormValues, context: { quote: boolean }) => Promise<void> | void;
+  onSubmit: (values: FormValues, context: SubmitContext) => Promise<void> | void;
 }) {
   const t = useTranslations("ProductForm");
   const locale = useLocale();
@@ -87,6 +91,38 @@ export function ProductForm({
   const quote = price === null || reasons.length > 0;
   const preview = previewModel(product, values);
   const [failedSubmit, setFailedSubmit] = useState(false);
+
+  // Print files: asked for when the product has artwork rules and the customer has a file
+  // ("Votre fichier" → "J'ai mon fichier"), shown right after that question.
+  const [artworkFiles, setArtworkFiles] = useState<ArtworkFile[]>([]);
+  const artworkRules = (product.artwork ?? null) as ArtworkRules | null;
+  const hasDesignField = fields.some((field) => field.key === "design");
+  const wantsArtwork = !!artworkRules && (!hasDesignField || values.design === "upload");
+  const artworkAfter = hasDesignField ? "design" : fields.at(-1)?.key;
+  const uploading = wantsArtwork && artworkFiles.some((file) => file.status === "uploading");
+  const artworkPages = wantsArtwork ? artworkFiles.flatMap((file) => file.pages ?? []) : [];
+  const artwork = artworkPages.length > 0 ? { pages: artworkPages } : undefined;
+  let artworkSpec: string | null = null;
+  if (preview) {
+    const { withBleed } = expectedSizeMm(preview);
+    const size = { w: Math.round(withBleed.wMm), h: Math.round(withBleed.hMm) };
+    artworkSpec =
+      preview.bleedMm > 0
+        ? t("artwork.spec", { ...size, bleed: preview.bleedMm })
+        : t("artwork.specNoBleed", size);
+  }
+  const analysed = artworkFiles.flatMap((file) => (file.facts ? [file.facts] : []));
+  const pagesBadge = pagesCheck(analysed, expectedPages(product, catalog, values), product);
+
+  // A file still uploading holds the request back: its id isn't known yet.
+  const busy = form.formState.isSubmitting || uploading;
+  const submitLabel = uploading
+    ? t("artwork.waiting")
+    : form.formState.isSubmitting
+      ? t("box.sending")
+      : quote
+        ? t("box.requestQuote")
+        : t("box.addToCart");
 
   function errorText(
     field: Field,
@@ -141,7 +177,10 @@ export function ProductForm({
   const submit = form.handleSubmit(
     async (data) => {
       setFailedSubmit(false);
-      await onSubmit(data, { quote });
+      const sent = wantsArtwork
+        ? artworkFiles.flatMap((file) => (file.id ? [{ id: file.id, name: file.name }] : []))
+        : [];
+      await onSubmit(data, { quote, artwork: sent });
     },
     (errors) => {
       setFailedSubmit(true);
@@ -176,123 +215,139 @@ export function ProductForm({
         {fields
           .filter((field) => shown.has(field.key))
           .map((field) => (
-            <Controller
-              key={field.key}
-              name={field.key}
-              control={form.control}
-              render={({ field: controller, fieldState }) => {
-                const id = `field-${field.key}`;
-                const nested = fieldState.error as (FieldError & FieldErrors) | undefined;
-                const error = errorText(field, nested);
-                const hint = field.hint ? text(field.hint) : undefined;
-                const common = {
-                  id,
-                  value: controller.value as never,
-                  onChange: (next: unknown) => {
-                    controller.onChange(next);
-                    controller.onBlur();
-                  },
-                  invalid: !!fieldState.error,
-                  describedBy: describedByIds(id, hint, error),
-                  text,
-                };
-                const shell = (control: React.ReactNode, group = false) => (
-                  <FieldShell
-                    id={id}
-                    label={text(field.label)}
-                    hint={hint}
-                    required={field.required}
-                    error={error}
-                    group={group}
-                  >
-                    {control}
-                  </FieldShell>
-                );
+            <Fragment key={field.key}>
+              <Controller
+                name={field.key}
+                control={form.control}
+                render={({ field: controller, fieldState }) => {
+                  const id = `field-${field.key}`;
+                  const nested = fieldState.error as (FieldError & FieldErrors) | undefined;
+                  const error = errorText(field, nested);
+                  const hint = field.hint ? text(field.hint) : undefined;
+                  const common = {
+                    id,
+                    value: controller.value as never,
+                    onChange: (next: unknown) => {
+                      controller.onChange(next);
+                      controller.onBlur();
+                    },
+                    invalid: !!fieldState.error,
+                    describedBy: describedByIds(id, hint, error),
+                    text,
+                  };
+                  const shell = (control: React.ReactNode, group = false) => (
+                    <FieldShell
+                      id={id}
+                      label={text(field.label)}
+                      hint={hint}
+                      required={field.required}
+                      error={error}
+                      group={group}
+                    >
+                      {control}
+                    </FieldShell>
+                  );
 
-                switch (field.type) {
-                  case "select":
-                    return shell(
-                      <SelectControl {...common} options={resolveOptions(field, catalog)} />,
-                    );
-                  case "cards":
-                    return shell(
-                      <CardsControl {...common} options={resolveOptions(field, catalog)} />,
-                      true,
-                    );
-                  case "checkboxes":
-                    return shell(
-                      <CheckboxesControl {...common} options={resolveOptions(field, catalog)} />,
-                      true,
-                    );
-                  case "toggle":
-                    return shell(<ToggleControl {...common} />);
-                  case "number":
-                    return shell(
-                      <NumberControl
-                        {...common}
-                        min={field.min}
-                        max={field.max}
-                        step={field.step}
-                      />,
-                    );
-                  case "text":
-                  case "textarea":
-                    return shell(
-                      <TextControl
-                        {...common}
-                        multiline={field.type === "textarea"}
-                        maxLength={field.maxLength ?? defaultMaxLength[field.type]}
-                      />,
-                    );
-                  case "size":
-                    return shell(
-                      <SizeControl
-                        {...common}
-                        field={field}
-                        errors={{
-                          w: errorText(field, nested?.wMm as FieldError | undefined, "w"),
-                          h: errorText(field, nested?.hMm as FieldError | undefined, "h"),
-                        }}
-                      />,
-                      true,
-                    );
-                  case "dimensions":
-                    return shell(
-                      <DimensionsControl
-                        {...common}
-                        field={field}
-                        errors={Object.fromEntries(
-                          field.axes.map((axis) => [
-                            axis,
-                            errorText(field, nested?.[axis] as FieldError | undefined),
-                          ]),
-                        )}
-                      />,
-                      true,
-                    );
-                  case "quantity": {
-                    const tiers = resolveTiers(field, catalog);
-                    return tiers
-                      ? shell(
-                          <TiersControl {...common} tiers={tiers} unit={t("units.pieces")} />,
-                          true,
-                        )
-                      : shell(
-                          <NumberControl
-                            {...common}
-                            min={field.min ?? 1}
-                            max={field.max ?? 1_000_000}
-                            unit={t("units.pieces")}
-                          />,
-                        );
+                  switch (field.type) {
+                    case "select":
+                      return shell(
+                        <SelectControl {...common} options={resolveOptions(field, catalog)} />,
+                      );
+                    case "cards":
+                      return shell(
+                        <CardsControl {...common} options={resolveOptions(field, catalog)} />,
+                        true,
+                      );
+                    case "checkboxes":
+                      return shell(
+                        <CheckboxesControl {...common} options={resolveOptions(field, catalog)} />,
+                        true,
+                      );
+                    case "toggle":
+                      return shell(<ToggleControl {...common} />);
+                    case "number":
+                      return shell(
+                        <NumberControl
+                          {...common}
+                          min={field.min}
+                          max={field.max}
+                          step={field.step}
+                        />,
+                      );
+                    case "text":
+                    case "textarea":
+                      return shell(
+                        <TextControl
+                          {...common}
+                          multiline={field.type === "textarea"}
+                          maxLength={field.maxLength ?? defaultMaxLength[field.type]}
+                        />,
+                      );
+                    case "size":
+                      return shell(
+                        <SizeControl
+                          {...common}
+                          field={field}
+                          errors={{
+                            w: errorText(field, nested?.wMm as FieldError | undefined, "w"),
+                            h: errorText(field, nested?.hMm as FieldError | undefined, "h"),
+                          }}
+                        />,
+                        true,
+                      );
+                    case "dimensions":
+                      return shell(
+                        <DimensionsControl
+                          {...common}
+                          field={field}
+                          errors={Object.fromEntries(
+                            field.axes.map((axis) => [
+                              axis,
+                              errorText(field, nested?.[axis] as FieldError | undefined),
+                            ]),
+                          )}
+                        />,
+                        true,
+                      );
+                    case "quantity": {
+                      const tiers = resolveTiers(field, catalog);
+                      return tiers
+                        ? shell(
+                            <TiersControl {...common} tiers={tiers} unit={t("units.pieces")} />,
+                            true,
+                          )
+                        : shell(
+                            <NumberControl
+                              {...common}
+                              min={field.min ?? 1}
+                              max={field.max ?? 1_000_000}
+                              unit={t("units.pieces")}
+                            />,
+                          );
+                    }
+                    case "file":
+                      return shell(
+                        <FilesControl
+                          {...common}
+                          accept={field.accept}
+                          maxFiles={field.maxFiles}
+                        />,
+                      );
                   }
-                  case "file":
-                    return shell(
-                      <FilesControl {...common} accept={field.accept} maxFiles={field.maxFiles} />,
-                    );
-                }
-              }}
-            />
+                }}
+              />
+              {wantsArtwork && field.key === artworkAfter && artworkRules && (
+                <ArtworkField
+                  files={artworkFiles}
+                  setFiles={setArtworkFiles}
+                  accept={artworkRules.accept ?? defaultArtworkAccept}
+                  optional={artworkRules.optional === true}
+                  spec={artworkSpec}
+                  checksFor={(facts) => fileChecks(facts, preview, product)}
+                  pages={pagesBadge}
+                />
+              )}
+            </Fragment>
           ))}
       </div>
 
@@ -306,23 +361,16 @@ export function ProductForm({
         price={price}
         reasons={reasons}
         quote={quote}
-        submitting={form.formState.isSubmitting}
+        busy={busy}
+        submitLabel={submitLabel}
       />
       {/* Phones: a compact bar that stays above the Appeler / WhatsApp / Devis bar. */}
       <div className="sticky bottom-14 z-30 -mx-4 flex items-center justify-between gap-3 border-t bg-white px-4 py-3 shadow-[0_-2px_8px_rgb(0_0_0/.06)] lg:hidden">
         <p className="text-sm font-semibold text-brand-purple">
           {quote ? t("box.onQuote") : price && formatDinars(price.totalMillimes)}
         </p>
-        <Button
-          type="submit"
-          disabled={form.formState.isSubmitting}
-          className="h-11 px-5 font-semibold"
-        >
-          {form.formState.isSubmitting
-            ? t("box.sending")
-            : quote
-              ? t("box.requestQuote")
-              : t("box.addToCart")}
+        <Button type="submit" disabled={busy} className="h-11 px-5 font-semibold">
+          {submitLabel}
         </Button>
       </div>
     </form>
@@ -339,7 +387,8 @@ function RequestBox({
   price,
   reasons,
   quote,
-  submitting,
+  busy,
+  submitLabel,
 }: {
   className?: string;
   preview: React.ReactNode;
@@ -350,7 +399,8 @@ function RequestBox({
   price: ProductPrice;
   reasons: QuoteReason[];
   quote: boolean;
-  submitting: boolean;
+  busy: boolean;
+  submitLabel: string;
 }) {
   const t = useTranslations("ProductForm");
   const locale = useLocale();
@@ -436,12 +486,8 @@ function RequestBox({
           </dl>
         )}
       </div>
-      <Button
-        type="submit"
-        disabled={submitting}
-        className="h-[50px] w-full text-base font-semibold"
-      >
-        {submitting ? t("box.sending") : quote ? t("box.requestQuote") : t("box.addToCart")}
+      <Button type="submit" disabled={busy} className="h-[50px] w-full text-base font-semibold">
+        {submitLabel}
       </Button>
     </aside>
   );

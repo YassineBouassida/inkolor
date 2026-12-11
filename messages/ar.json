@@ -414,12 +414,58 @@
       "requestQuote": "اطلب عرض سعر",
       "addToCart": "أضف إلى السلة",
       "sending": "جارٍ الإرسال…"
+    },
+    "artwork": {
+      "label": "ملف الطباعة",
+      "optional": "اختياري",
+      "spec": "مقاس الملف: \u2066{w} × {h}\u2069 مم، مع هامش القص ({bleed} مم من كل جهة).",
+      "specNoBleed": "مقاس الملف: \u2066{w} × {h}\u2069 مم.",
+      "add": "اختر ملفًا",
+      "drop": "أو اسحبه إلى هنا",
+      "rules": "الصيغ: {formats} · الحد الأقصى 200 ميغابايت لكل ملف",
+      "list": "الملفات المرسلة",
+      "uploading": "جارٍ إرسال {name}…",
+      "progress": "إرسال {name}",
+      "uploaded": "تم إرسال {name}.",
+      "failed": "فشل إرسال {name}. أعد المحاولة.",
+      "failedShort": "فشل الإرسال. احذف الملف وأعد المحاولة.",
+      "wrongType": "الملف {name} غير مقبول هنا. الصيغ: {formats}.",
+      "remove": "حذف {name}",
+      "checksLabel": "فحص الملف",
+      "pagesLabel": "الصفحات",
+      "waiting": "جارٍ إرسال الملف…",
+      "never": "هذه الفحوصات لا تمنع إرسال طلبك: تتحقق الورشة من كل ملف وترسل لك نسخة للموافقة قبل الطباعة.",
+      "levels": {
+        "ok": "مطابق",
+        "warn": "يحتاج مراجعة",
+        "error": "مشكلة",
+        "info": "معلومة"
+      },
+      "checks": {
+        "type": "ملف {format}",
+        "typeMismatch": "هذا الملف ليس {format} حقيقيًا",
+        "unchecked": "تتحقق منه الورشة",
+        "size": "المقاس \u2066{w} × {h}\u2069 مم",
+        "sizeScaled": "ملف بمقياس {scale}",
+        "noBleed": "بدون هامش قص ({bleed} مم مطلوبة)",
+        "rotated": "الاتجاه معكوس",
+        "sizeMismatch": "المقاس \u2066{w} × {h}\u2069 مم بدل \u2066{ew} × {eh}\u2069 مم",
+        "ratioMismatch": "الأبعاد لا تناسب المقاس",
+        "dpi": "{dpi} dpi",
+        "lowDpi": "{dpi} dpi، دقة ضعيفة قليلًا ({min} يُنصح بها)",
+        "veryLowDpi": "{dpi} dpi، دقة ضعيفة جدًا: طباعة غير واضحة ({min} يُنصح بها)",
+        "cmyk": "ألوان CMYK",
+        "rgb": "ألوان RGB، تُحوَّل للطباعة",
+        "pages": "{count, plural, one {صفحة واحدة} two {صفحتان} few {# صفحات} many {# صفحة} other {# صفحة}}",
+        "pagesMismatch": "{count, plural, one {صفحة واحدة} two {صفحتان} few {# صفحات} many {# صفحة} other {# صفحة}} بدل {expected}",
+        "singlePdf": "يُفضَّل ملف PDF واحد بكل الصفحات"
+      }
     }
   },
   "Preview": {
     "title": "معاينة المقاس",
     "label": "معاينة: {size}",
-    "size": "{w} × {h} {unit}",
+    "size": "\u2066{w} × {h}\u2069 {unit}",
     "trim": "المقاس النهائي",
     "bleed": "هامش القص: {mm} مم",
     "safe": "منطقة الأمان: {mm} مم",
@@ -455,7 +501,8 @@
       "call": "اتصل على {phone}",
       "edit": "تعديل طلبي",
       "message": "مرحبًا، أرغب في عرض سعر لـ: {product}",
-      "line": "- {label}: {value}"
+      "line": "- {label}: {value}",
+      "artwork": "الملفات المرسلة عبر الموقع"
     },
     "words": {
       "yes": "نعم",
