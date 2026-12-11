@@ -64,13 +64,15 @@
       {
         "value": "recto",
         "label": {
-          "fr": "Recto"
+          "fr": "Recto",
+          "ar": "وجه واحد"
         }
       },
       {
         "value": "recto-verso",
         "label": {
-          "fr": "Recto-verso"
+          "fr": "Recto-verso",
+          "ar": "وجهان"
         }
       }
     ],
@@ -78,25 +80,29 @@
       {
         "value": "none",
         "label": {
-          "fr": "Sans pelliculage"
+          "fr": "Sans pelliculage",
+          "ar": "بدون تغليف بالسلوفان"
         }
       },
       {
         "value": "mat",
         "label": {
-          "fr": "Pelliculage mat"
+          "fr": "Pelliculage mat",
+          "ar": "سلوفان مطفأ"
         }
       },
       {
         "value": "brillant",
         "label": {
-          "fr": "Pelliculage brillant"
+          "fr": "Pelliculage brillant",
+          "ar": "سلوفان لامع"
         }
       },
       {
         "value": "soft-touch",
         "label": {
-          "fr": "Pelliculage soft-touch"
+          "fr": "Pelliculage soft-touch",
+          "ar": "سلوفان ناعم الملمس"
         }
       }
     ],
@@ -104,25 +110,29 @@
       {
         "value": "couche-mat-350",
         "label": {
-          "fr": "Couché mat 350 g"
+          "fr": "Couché mat 350 g",
+          "ar": "ورق مطلي مطفأ 350 غ"
         }
       },
       {
         "value": "couche-brillant-350",
         "label": {
-          "fr": "Couché brillant 350 g"
+          "fr": "Couché brillant 350 g",
+          "ar": "ورق مطلي لامع 350 غ"
         }
       },
       {
         "value": "creation-300",
         "label": {
-          "fr": "Papier création texturé 300 g"
+          "fr": "Papier création texturé 300 g",
+          "ar": "ورق فني محبب 300 غ"
         }
       },
       {
         "value": "kraft-300",
         "label": {
-          "fr": "Kraft 300 g"
+          "fr": "Kraft 300 g",
+          "ar": "كرافت 300 غ"
         }
       }
     ],
@@ -130,25 +140,29 @@
       {
         "value": "couche-135",
         "label": {
-          "fr": "Couché 135 g"
+          "fr": "Couché 135 g",
+          "ar": "ورق مطلي 135 غ"
         }
       },
       {
         "value": "couche-170",
         "label": {
-          "fr": "Couché 170 g"
+          "fr": "Couché 170 g",
+          "ar": "ورق مطلي 170 غ"
         }
       },
       {
         "value": "couche-250",
         "label": {
-          "fr": "Couché 250 g"
+          "fr": "Couché 250 g",
+          "ar": "ورق مطلي 250 غ"
         }
       },
       {
         "value": "couche-350",
         "label": {
-          "fr": "Couché 350 g"
+          "fr": "Couché 350 g",
+          "ar": "ورق مطلي 350 غ"
         }
       }
     ],
@@ -156,25 +170,29 @@
       {
         "value": "couche-brillant-170",
         "label": {
-          "fr": "Couché brillant 170 g"
+          "fr": "Couché brillant 170 g",
+          "ar": "ورق مطلي لامع 170 غ"
         }
       },
       {
         "value": "satin-200",
         "label": {
-          "fr": "Satiné 200 g"
+          "fr": "Satiné 200 g",
+          "ar": "ورق ساتان 200 غ"
         }
       },
       {
         "value": "photo-260",
         "label": {
-          "fr": "Papier photo 260 g"
+          "fr": "Papier photo 260 g",
+          "ar": "ورق فوتوغرافي 260 غ"
         }
       },
       {
         "value": "dos-bleu-115",
         "label": {
-          "fr": "Papier dos bleu 115 g (affichage)"
+          "fr": "Papier dos bleu 115 g (affichage)",
+          "ar": "ورق بظهر أزرق 115 غ (للإعلانات)"
         }
       }
     ],
@@ -182,19 +200,22 @@
       {
         "value": "offset-80",
         "label": {
-          "fr": "Offset 80 g"
+          "fr": "Offset 80 g",
+          "ar": "أوفست 80 غ"
         }
       },
       {
         "value": "offset-90",
         "label": {
-          "fr": "Offset 90 g"
+          "fr": "Offset 90 g",
+          "ar": "أوفست 90 غ"
         }
       },
       {
         "value": "offset-100",
         "label": {
-          "fr": "Offset 100 g"
+          "fr": "Offset 100 g",
+          "ar": "أوفست 100 غ"
         }
       }
     ],
@@ -239,22 +260,26 @@
       "key": "design",
       "type": "cards",
       "label": {
-        "fr": "Votre fichier"
+        "fr": "Votre fichier",
+        "ar": "ملفك"
       },
       "options": [
         {
           "value": "upload",
           "label": {
-            "fr": "J'ai mon fichier prêt à imprimer"
+            "fr": "J'ai mon fichier prêt à imprimer",
+            "ar": "لدي ملف جاهز للطباعة"
           }
         },
         {
           "value": "service",
           "label": {
-            "fr": "Création graphique par notre équipe"
+            "fr": "Création graphique par notre équipe",
+            "ar": "تصميم من فريقنا"
           },
           "hint": {
-            "fr": "Un graphiste vous contacte. Tarif sur devis."
+            "fr": "Un graphiste vous contacte. Tarif sur devis.",
+            "ar": "يتصل بك مصمم. السعر حسب العرض."
           },
           "forcesQuote": true
         }
@@ -266,19 +291,22 @@
       "key": "turnaround",
       "type": "select",
       "label": {
-        "fr": "Délai"
+        "fr": "Délai",
+        "ar": "الأجل"
       },
       "options": [
         {
           "value": "standard",
           "label": {
-            "fr": "Standard"
+            "fr": "Standard",
+            "ar": "عادي"
           }
         },
         {
           "value": "express",
           "label": {
-            "fr": "Express"
+            "fr": "Express",
+            "ar": "مستعجل"
           }
         }
       ],
@@ -288,7 +316,8 @@
       "key": "notes",
       "type": "textarea",
       "label": {
-        "fr": "Précisions pour l'atelier"
+        "fr": "Précisions pour l'atelier",
+        "ar": "ملاحظات للورشة"
       },
       "maxLength": 1000
     }
@@ -333,14 +362,16 @@
           "key": "format",
           "type": "size",
           "label": {
-            "fr": "Format"
+            "fr": "Format",
+            "ar": "المقاس"
           },
           "unit": "mm",
           "presets": [
             {
               "value": "standard",
               "label": {
-                "fr": "Standard 85 × 55 mm"
+                "fr": "Standard 85 × 55 mm",
+                "ar": "عادي 85 × 55 مم"
               },
               "w": 85,
               "h": 55
@@ -348,7 +379,8 @@
             {
               "value": "carre",
               "label": {
-                "fr": "Carré 55 × 55 mm"
+                "fr": "Carré 55 × 55 mm",
+                "ar": "مربع 55 × 55 مم"
               },
               "w": 55,
               "h": 55
@@ -356,7 +388,8 @@
             {
               "value": "pliee",
               "label": {
-                "fr": "Pliée 85 × 110 mm (ouverte)"
+                "fr": "Pliée 85 × 110 mm (ouverte)",
+                "ar": "مطوية 85 × 110 مم (مفتوحة)"
               },
               "w": 85,
               "h": 110
@@ -376,19 +409,22 @@
           "key": "orientation",
           "type": "cards",
           "label": {
-            "fr": "Orientation"
+            "fr": "Orientation",
+            "ar": "الاتجاه"
           },
           "options": [
             {
               "value": "paysage",
               "label": {
-                "fr": "Paysage"
+                "fr": "Paysage",
+                "ar": "أفقي"
               }
             },
             {
               "value": "portrait",
               "label": {
-                "fr": "Portrait"
+                "fr": "Portrait",
+                "ar": "عمودي"
               }
             }
           ],
@@ -402,7 +438,8 @@
           "key": "paper",
           "type": "select",
           "label": {
-            "fr": "Papier"
+            "fr": "Papier",
+            "ar": "الورق"
           },
           "optionsFrom": "paper-card",
           "default": "couche-mat-350",
@@ -412,7 +449,8 @@
           "key": "sides",
           "type": "cards",
           "label": {
-            "fr": "Impression"
+            "fr": "Impression",
+            "ar": "الطباعة"
           },
           "optionsFrom": "sides",
           "default": "recto-verso",
@@ -422,7 +460,8 @@
           "key": "lamination",
           "type": "select",
           "label": {
-            "fr": "Pelliculage"
+            "fr": "Pelliculage",
+            "ar": "التغليف بالسلوفان"
           },
           "optionsFrom": "lamination",
           "default": "mat",
@@ -438,25 +477,29 @@
           "key": "finishes",
           "type": "checkboxes",
           "label": {
-            "fr": "Finitions"
+            "fr": "Finitions",
+            "ar": "التشطيبات"
           },
           "options": [
             {
               "value": "coins-arrondis",
               "label": {
-                "fr": "Coins arrondis"
+                "fr": "Coins arrondis",
+                "ar": "زوايا مستديرة"
               }
             },
             {
               "value": "dorure",
               "label": {
-                "fr": "Dorure à chaud"
+                "fr": "Dorure à chaud",
+                "ar": "تذهيب ساخن"
               }
             },
             {
               "value": "vernis-selectif",
               "label": {
-                "fr": "Vernis sélectif 3D"
+                "fr": "Vernis sélectif 3D",
+                "ar": "ورنيش انتقائي بارز"
               }
             }
           ]
@@ -465,7 +508,8 @@
           "key": "quantity",
           "type": "quantity",
           "label": {
-            "fr": "Quantité"
+            "fr": "Quantité",
+            "ar": "الكمية"
           },
           "tiersFrom": "qty-cards",
           "default": 500,
@@ -508,14 +552,16 @@
           "key": "format",
           "type": "size",
           "label": {
-            "fr": "Format"
+            "fr": "Format",
+            "ar": "المقاس"
           },
           "unit": "mm",
           "presets": [
             {
               "value": "A6",
               "label": {
-                "fr": "A6 · 105 × 148 mm"
+                "fr": "A6 · 105 × 148 mm",
+                "ar": "A6 · 105 × 148 مم"
               },
               "w": 105,
               "h": 148
@@ -523,7 +569,8 @@
             {
               "value": "A5",
               "label": {
-                "fr": "A5 · 148 × 210 mm"
+                "fr": "A5 · 148 × 210 mm",
+                "ar": "A5 · 148 × 210 مم"
               },
               "w": 148,
               "h": 210
@@ -531,7 +578,8 @@
             {
               "value": "A4",
               "label": {
-                "fr": "A4 · 210 × 297 mm"
+                "fr": "A4 · 210 × 297 mm",
+                "ar": "A4 · 210 × 297 مم"
               },
               "w": 210,
               "h": 297
@@ -539,7 +587,8 @@
             {
               "value": "DL",
               "label": {
-                "fr": "DL · 99 × 210 mm"
+                "fr": "DL · 99 × 210 mm",
+                "ar": "DL · 99 × 210 مم"
               },
               "w": 99,
               "h": 210
@@ -559,7 +608,8 @@
           "key": "paper",
           "type": "select",
           "label": {
-            "fr": "Papier"
+            "fr": "Papier",
+            "ar": "الورق"
           },
           "optionsFrom": "paper-flyer",
           "default": "couche-135",
@@ -569,7 +619,8 @@
           "key": "sides",
           "type": "cards",
           "label": {
-            "fr": "Impression"
+            "fr": "Impression",
+            "ar": "الطباعة"
           },
           "optionsFrom": "sides",
           "default": "recto",
@@ -579,7 +630,8 @@
           "key": "lamination",
           "type": "select",
           "label": {
-            "fr": "Pelliculage"
+            "fr": "Pelliculage",
+            "ar": "التغليف بالسلوفان"
           },
           "optionsFrom": "lamination",
           "default": "none",
@@ -595,7 +647,8 @@
           "key": "quantity",
           "type": "quantity",
           "label": {
-            "fr": "Quantité"
+            "fr": "Quantité",
+            "ar": "الكمية"
           },
           "tiersFrom": "qty-flyers",
           "default": 1000,
@@ -638,14 +691,16 @@
           "key": "format",
           "type": "size",
           "label": {
-            "fr": "Format ouvert"
+            "fr": "Format ouvert",
+            "ar": "المقاس مفتوحًا"
           },
           "unit": "mm",
           "presets": [
             {
               "value": "A4",
               "label": {
-                "fr": "A4 ouvert · 297 × 210 mm"
+                "fr": "A4 ouvert · 297 × 210 mm",
+                "ar": "A4 مفتوح · 297 × 210 مم"
               },
               "w": 297,
               "h": 210
@@ -653,7 +708,8 @@
             {
               "value": "A3",
               "label": {
-                "fr": "A3 ouvert · 420 × 297 mm"
+                "fr": "A3 ouvert · 420 × 297 mm",
+                "ar": "A3 مفتوح · 420 × 297 مم"
               },
               "w": 420,
               "h": 297
@@ -667,34 +723,39 @@
           "key": "fold",
           "type": "cards",
           "label": {
-            "fr": "Pliage"
+            "fr": "Pliage",
+            "ar": "الطي"
           },
           "options": [
             {
               "value": "2-volets",
               "label": {
-                "fr": "2 volets (1 pli)"
+                "fr": "2 volets (1 pli)",
+                "ar": "جناحان (طية واحدة)"
               },
               "panels": 2
             },
             {
               "value": "3-volets-roule",
               "label": {
-                "fr": "3 volets roulés"
+                "fr": "3 volets roulés",
+                "ar": "3 أجنحة ملفوفة"
               },
               "panels": 3
             },
             {
               "value": "3-volets-z",
               "label": {
-                "fr": "3 volets accordéon (Z)"
+                "fr": "3 volets accordéon (Z)",
+                "ar": "3 أجنحة أكورديون (Z)"
               },
               "panels": 3
             },
             {
               "value": "croise",
               "label": {
-                "fr": "Pli croisé"
+                "fr": "Pli croisé",
+                "ar": "طي متقاطع"
               },
               "panels": 4
             }
@@ -706,7 +767,8 @@
           "key": "paper",
           "type": "select",
           "label": {
-            "fr": "Papier"
+            "fr": "Papier",
+            "ar": "الورق"
           },
           "optionsFrom": "paper-flyer",
           "default": "couche-170",
@@ -716,7 +778,8 @@
           "key": "quantity",
           "type": "quantity",
           "label": {
-            "fr": "Quantité"
+            "fr": "Quantité",
+            "ar": "الكمية"
           },
           "tiersFrom": "qty-flyers",
           "default": 500,
@@ -757,14 +820,16 @@
           "key": "format",
           "type": "size",
           "label": {
-            "fr": "Format"
+            "fr": "Format",
+            "ar": "المقاس"
           },
           "unit": "mm",
           "presets": [
             {
               "value": "A3",
               "label": {
-                "fr": "A3 · 297 × 420 mm"
+                "fr": "A3 · 297 × 420 mm",
+                "ar": "A3 · 297 × 420 مم"
               },
               "w": 297,
               "h": 420
@@ -772,7 +837,8 @@
             {
               "value": "A2",
               "label": {
-                "fr": "A2 · 420 × 594 mm"
+                "fr": "A2 · 420 × 594 mm",
+                "ar": "A2 · 420 × 594 مم"
               },
               "w": 420,
               "h": 594
@@ -780,7 +846,8 @@
             {
               "value": "A1",
               "label": {
-                "fr": "A1 · 594 × 841 mm"
+                "fr": "A1 · 594 × 841 mm",
+                "ar": "A1 · 594 × 841 مم"
               },
               "w": 594,
               "h": 841
@@ -788,7 +855,8 @@
             {
               "value": "A0",
               "label": {
-                "fr": "A0 · 841 × 1189 mm"
+                "fr": "A0 · 841 × 1189 mm",
+                "ar": "A0 · 841 × 1189 مم"
               },
               "w": 841,
               "h": 1189
@@ -796,7 +864,8 @@
             {
               "value": "50x70",
               "label": {
-                "fr": "50 × 70 cm"
+                "fr": "50 × 70 cm",
+                "ar": "50 × 70 سم"
               },
               "w": 500,
               "h": 700
@@ -816,7 +885,8 @@
           "key": "paper",
           "type": "select",
           "label": {
-            "fr": "Papier"
+            "fr": "Papier",
+            "ar": "الورق"
           },
           "optionsFrom": "paper-poster",
           "default": "couche-brillant-170",
@@ -826,7 +896,8 @@
           "key": "quantity",
           "type": "quantity",
           "label": {
-            "fr": "Quantité"
+            "fr": "Quantité",
+            "ar": "الكمية"
           },
           "tiersFrom": "qty-small",
           "default": 10,
@@ -873,14 +944,16 @@
           "key": "format",
           "type": "size",
           "label": {
-            "fr": "Format fermé"
+            "fr": "Format fermé",
+            "ar": "المقاس مغلقًا"
           },
           "unit": "mm",
           "presets": [
             {
               "value": "A5",
               "label": {
-                "fr": "A5 · 148 × 210 mm"
+                "fr": "A5 · 148 × 210 mm",
+                "ar": "A5 · 148 × 210 مم"
               },
               "w": 148,
               "h": 210
@@ -888,7 +961,8 @@
             {
               "value": "A4",
               "label": {
-                "fr": "A4 · 210 × 297 mm"
+                "fr": "A4 · 210 × 297 mm",
+                "ar": "A4 · 210 × 297 مم"
               },
               "w": 210,
               "h": 297
@@ -896,7 +970,8 @@
             {
               "value": "A4-paysage",
               "label": {
-                "fr": "A4 paysage · 297 × 210 mm"
+                "fr": "A4 paysage · 297 × 210 mm",
+                "ar": "A4 أفقي · 297 × 210 مم"
               },
               "w": 297,
               "h": 210
@@ -904,7 +979,8 @@
             {
               "value": "carre-210",
               "label": {
-                "fr": "Carré · 210 × 210 mm"
+                "fr": "Carré · 210 × 210 mm",
+                "ar": "مربع · 210 × 210 مم"
               },
               "w": 210,
               "h": 210
@@ -918,37 +994,44 @@
           "key": "binding",
           "type": "cards",
           "label": {
-            "fr": "Reliure"
+            "fr": "Reliure",
+            "ar": "التجليد"
           },
           "options": [
             {
               "value": "piqure",
               "label": {
-                "fr": "Piqûre à cheval (agrafes)"
+                "fr": "Piqûre à cheval (agrafes)",
+                "ar": "تدبيس في الوسط (دبابيس)"
               },
               "hint": {
-                "fr": "8 à 64 pages"
+                "fr": "8 à 64 pages",
+                "ar": "من 8 إلى 64 صفحة"
               }
             },
             {
               "value": "dos-carre-colle",
               "label": {
-                "fr": "Dos carré collé"
+                "fr": "Dos carré collé",
+                "ar": "كعب مربع ملصوق"
               },
               "hint": {
-                "fr": "À partir de 40 pages"
+                "fr": "À partir de 40 pages",
+                "ar": "ابتداءً من 40 صفحة"
               }
             },
             {
               "value": "spirale",
               "label": {
-                "fr": "Spirale / Wire-O"
+                "fr": "Spirale / Wire-O",
+                "ar": "لولب / Wire-O"
               }
             },
             {
               "value": "couverture-rigide",
               "label": {
-                "fr": "Couverture rigide"
+                "fr": "Couverture rigide",
+                "ar": "غلاف صلب"
               },
               "forcesQuote": true
             }
@@ -960,7 +1043,8 @@
           "key": "pages",
           "type": "number",
           "label": {
-            "fr": "Nombre de pages (couverture comprise)"
+            "fr": "Nombre de pages (couverture comprise)",
+            "ar": "عدد الصفحات (مع الغلاف)"
           },
           "min": 8,
           "max": 400,
@@ -972,7 +1056,8 @@
           "key": "paperInside",
           "type": "select",
           "label": {
-            "fr": "Papier intérieur"
+            "fr": "Papier intérieur",
+            "ar": "ورق الصفحات الداخلية"
           },
           "optionsFrom": "paper-flyer",
           "default": "couche-135",
@@ -982,7 +1067,8 @@
           "key": "paperCover",
           "type": "select",
           "label": {
-            "fr": "Papier couverture"
+            "fr": "Papier couverture",
+            "ar": "ورق الغلاف"
           },
           "optionsFrom": "paper-flyer",
           "default": "couche-350",
@@ -995,7 +1081,8 @@
           "key": "lamination",
           "type": "select",
           "label": {
-            "fr": "Pelliculage couverture"
+            "fr": "Pelliculage couverture",
+            "ar": "تغليف الغلاف بالسلوفان"
           },
           "optionsFrom": "lamination",
           "default": "mat"
@@ -1004,7 +1091,8 @@
           "key": "quantity",
           "type": "quantity",
           "label": {
-            "fr": "Quantité"
+            "fr": "Quantité",
+            "ar": "الكمية"
           },
           "tiersFrom": "qty-flyers",
           "default": 100,
@@ -1023,7 +1111,8 @@
             "max": 64
           },
           "message": {
-            "fr": "En piqûre à cheval, le nombre de pages doit être un multiple de 4 (64 pages max)."
+            "fr": "En piqûre à cheval, le nombre de pages doit être un multiple de 4 (64 pages max).",
+            "ar": "مع التدبيس في الوسط، يجب أن يكون عدد الصفحات من مضاعفات 4 (64 صفحة كحد أقصى)."
           }
         },
         {
@@ -1037,7 +1126,8 @@
             "multipleOf": 2
           },
           "message": {
-            "fr": "Le dos carré collé demande au moins 40 pages."
+            "fr": "Le dos carré collé demande au moins 40 pages.",
+            "ar": "الكعب المربع الملصوق يتطلب 40 صفحة على الأقل."
           }
         }
       ]
@@ -1077,33 +1167,38 @@
           "key": "type",
           "type": "cards",
           "label": {
-            "fr": "Type de menu"
+            "fr": "Type de menu",
+            "ar": "نوع القائمة"
           },
           "options": [
             {
               "value": "feuille",
               "label": {
-                "fr": "Feuille simple"
+                "fr": "Feuille simple",
+                "ar": "ورقة واحدة"
               },
               "pages": 2
             },
             {
               "value": "plie",
               "label": {
-                "fr": "Plié (4 pages)"
+                "fr": "Plié (4 pages)",
+                "ar": "مطوية (4 صفحات)"
               },
               "pages": 4
             },
             {
               "value": "livret",
               "label": {
-                "fr": "Livret agrafé"
+                "fr": "Livret agrafé",
+                "ar": "كتيب مدبّس"
               }
             },
             {
               "value": "couverture-simili-cuir",
               "label": {
-                "fr": "Couverture simili-cuir + feuillets"
+                "fr": "Couverture simili-cuir + feuillets",
+                "ar": "غلاف جلد صناعي مع أوراق"
               },
               "forcesQuote": true
             }
@@ -1115,14 +1210,16 @@
           "key": "format",
           "type": "size",
           "label": {
-            "fr": "Format"
+            "fr": "Format",
+            "ar": "المقاس"
           },
           "unit": "mm",
           "presets": [
             {
               "value": "A4",
               "label": {
-                "fr": "A4"
+                "fr": "A4",
+                "ar": "A4"
               },
               "w": 210,
               "h": 297
@@ -1130,7 +1227,8 @@
             {
               "value": "A5",
               "label": {
-                "fr": "A5"
+                "fr": "A5",
+                "ar": "A5"
               },
               "w": 148,
               "h": 210
@@ -1138,7 +1236,8 @@
             {
               "value": "long",
               "label": {
-                "fr": "Long · 150 × 350 mm"
+                "fr": "Long · 150 × 350 mm",
+                "ar": "طويل · 150 × 350 مم"
               },
               "w": 150,
               "h": 350
@@ -1158,7 +1257,8 @@
           "key": "pages",
           "type": "number",
           "label": {
-            "fr": "Nombre de pages"
+            "fr": "Nombre de pages",
+            "ar": "عدد الصفحات"
           },
           "min": 8,
           "max": 48,
@@ -1173,7 +1273,8 @@
           "key": "paper",
           "type": "select",
           "label": {
-            "fr": "Papier"
+            "fr": "Papier",
+            "ar": "الورق"
           },
           "optionsFrom": "paper-flyer",
           "default": "couche-350"
@@ -1182,19 +1283,22 @@
           "key": "lamination",
           "type": "select",
           "label": {
-            "fr": "Protection"
+            "fr": "Protection",
+            "ar": "الحماية"
           },
           "optionsFrom": "lamination",
           "default": "mat",
           "hint": {
-            "fr": "Le pelliculage protège des taches."
+            "fr": "Le pelliculage protège des taches.",
+            "ar": "التغليف بالسلوفان يحمي من البقع."
           }
         },
         {
           "key": "quantity",
           "type": "quantity",
           "label": {
-            "fr": "Quantité"
+            "fr": "Quantité",
+            "ar": "الكمية"
           },
           "tiersFrom": "qty-small",
           "default": 20,
@@ -1231,14 +1335,16 @@
           "key": "format",
           "type": "size",
           "label": {
-            "fr": "Format"
+            "fr": "Format",
+            "ar": "المقاس"
           },
           "unit": "mm",
           "presets": [
             {
               "value": "A4",
               "label": {
-                "fr": "A4 · 210 × 297 mm"
+                "fr": "A4 · 210 × 297 mm",
+                "ar": "A4 · 210 × 297 مم"
               },
               "w": 210,
               "h": 297
@@ -1252,7 +1358,8 @@
           "key": "paper",
           "type": "select",
           "label": {
-            "fr": "Papier"
+            "fr": "Papier",
+            "ar": "الورق"
           },
           "optionsFrom": "paper-office",
           "default": "offset-90",
@@ -1262,7 +1369,8 @@
           "key": "sides",
           "type": "cards",
           "label": {
-            "fr": "Impression"
+            "fr": "Impression",
+            "ar": "الطباعة"
           },
           "optionsFrom": "sides",
           "default": "recto",
@@ -1272,7 +1380,8 @@
           "key": "quantity",
           "type": "quantity",
           "label": {
-            "fr": "Quantité"
+            "fr": "Quantité",
+            "ar": "الكمية"
           },
           "tiersFrom": "qty-flyers",
           "default": 500,
@@ -1310,14 +1419,16 @@
           "key": "format",
           "type": "size",
           "label": {
-            "fr": "Format"
+            "fr": "Format",
+            "ar": "المقاس"
           },
           "unit": "mm",
           "presets": [
             {
               "value": "DL",
               "label": {
-                "fr": "DL · 110 × 220 mm"
+                "fr": "DL · 110 × 220 mm",
+                "ar": "DL · 110 × 220 مم"
               },
               "w": 220,
               "h": 110
@@ -1325,7 +1436,8 @@
             {
               "value": "C5",
               "label": {
-                "fr": "C5 · 162 × 229 mm"
+                "fr": "C5 · 162 × 229 mm",
+                "ar": "C5 · 162 × 229 مم"
               },
               "w": 229,
               "h": 162
@@ -1333,7 +1445,8 @@
             {
               "value": "C4",
               "label": {
-                "fr": "C4 · 229 × 324 mm"
+                "fr": "C4 · 229 × 324 mm",
+                "ar": "C4 · 229 × 324 مم"
               },
               "w": 324,
               "h": 229
@@ -1347,19 +1460,22 @@
           "key": "window",
           "type": "cards",
           "label": {
-            "fr": "Fenêtre"
+            "fr": "Fenêtre",
+            "ar": "النافذة"
           },
           "options": [
             {
               "value": "sans",
               "label": {
-                "fr": "Sans fenêtre"
+                "fr": "Sans fenêtre",
+                "ar": "بدون نافذة"
               }
             },
             {
               "value": "avec",
               "label": {
-                "fr": "Avec fenêtre"
+                "fr": "Avec fenêtre",
+                "ar": "بنافذة"
               }
             }
           ],
@@ -1369,19 +1485,22 @@
           "key": "colors",
           "type": "cards",
           "label": {
-            "fr": "Couleurs"
+            "fr": "Couleurs",
+            "ar": "الألوان"
           },
           "options": [
             {
               "value": "1-couleur",
               "label": {
-                "fr": "1 couleur"
+                "fr": "1 couleur",
+                "ar": "لون واحد"
               }
             },
             {
               "value": "quadri",
               "label": {
-                "fr": "Quadrichromie"
+                "fr": "Quadrichromie",
+                "ar": "أربعة ألوان"
               }
             }
           ],
@@ -1391,7 +1510,8 @@
           "key": "quantity",
           "type": "quantity",
           "label": {
-            "fr": "Quantité"
+            "fr": "Quantité",
+            "ar": "الكمية"
           },
           "tiersFrom": "qty-flyers",
           "default": 500,
@@ -1431,14 +1551,16 @@
           "key": "format",
           "type": "size",
           "label": {
-            "fr": "Format"
+            "fr": "Format",
+            "ar": "المقاس"
           },
           "unit": "mm",
           "presets": [
             {
               "value": "A4-rabats",
               "label": {
-                "fr": "Pour documents A4 (220 × 310 mm fermée)"
+                "fr": "Pour documents A4 (220 × 310 mm fermée)",
+                "ar": "لوثائق A4 (220 × 310 مم مغلقة)"
               },
               "w": 220,
               "h": 310
@@ -1452,7 +1574,8 @@
           "key": "paper",
           "type": "select",
           "label": {
-            "fr": "Papier"
+            "fr": "Papier",
+            "ar": "الورق"
           },
           "optionsFrom": "paper-card",
           "default": "couche-mat-350",
@@ -1462,7 +1585,8 @@
           "key": "sides",
           "type": "cards",
           "label": {
-            "fr": "Impression"
+            "fr": "Impression",
+            "ar": "الطباعة"
           },
           "optionsFrom": "sides",
           "default": "recto"
@@ -1471,7 +1595,8 @@
           "key": "lamination",
           "type": "select",
           "label": {
-            "fr": "Pelliculage"
+            "fr": "Pelliculage",
+            "ar": "التغليف بالسلوفان"
           },
           "optionsFrom": "lamination",
           "default": "mat"
@@ -1480,7 +1605,8 @@
           "key": "cardSlot",
           "type": "toggle",
           "label": {
-            "fr": "Encoches pour carte de visite"
+            "fr": "Encoches pour carte de visite",
+            "ar": "شقوق لبطاقة الزيارة"
           },
           "default": true
         },
@@ -1488,7 +1614,8 @@
           "key": "quantity",
           "type": "quantity",
           "label": {
-            "fr": "Quantité"
+            "fr": "Quantité",
+            "ar": "الكمية"
           },
           "tiersFrom": "qty-cards",
           "default": 250,
@@ -1539,40 +1666,47 @@
           "key": "shape",
           "type": "cards",
           "label": {
-            "fr": "Forme"
+            "fr": "Forme",
+            "ar": "الشكل"
           },
           "options": [
             {
               "value": "rond",
               "label": {
-                "fr": "Rond"
+                "fr": "Rond",
+                "ar": "دائري"
               }
             },
             {
               "value": "carre",
               "label": {
-                "fr": "Carré"
+                "fr": "Carré",
+                "ar": "مربع"
               }
             },
             {
               "value": "rectangle",
               "label": {
-                "fr": "Rectangle"
+                "fr": "Rectangle",
+                "ar": "مستطيل"
               }
             },
             {
               "value": "ovale",
               "label": {
-                "fr": "Ovale"
+                "fr": "Ovale",
+                "ar": "بيضوي"
               }
             },
             {
               "value": "forme",
               "label": {
-                "fr": "Découpe à la forme"
+                "fr": "Découpe à la forme",
+                "ar": "قص حسب الشكل"
               },
               "hint": {
-                "fr": "Ajoutez un tracé de découpe à votre fichier."
+                "fr": "Ajoutez un tracé de découpe à votre fichier.",
+                "ar": "أضف خط قص إلى ملفك."
               }
             }
           ],
@@ -1583,7 +1717,8 @@
           "key": "diameter",
           "type": "number",
           "label": {
-            "fr": "Diamètre (mm)"
+            "fr": "Diamètre (mm)",
+            "ar": "القطر (مم)"
           },
           "min": 20,
           "max": 300,
@@ -1597,7 +1732,8 @@
           "key": "dimensions",
           "type": "dimensions",
           "label": {
-            "fr": "Dimensions (mm)"
+            "fr": "Dimensions (mm)",
+            "ar": "الأبعاد (مم)"
           },
           "axes": [
             "w",
@@ -1619,37 +1755,43 @@
           "key": "material",
           "type": "select",
           "label": {
-            "fr": "Support"
+            "fr": "Support",
+            "ar": "المادة"
           },
           "options": [
             {
               "value": "vinyle-blanc",
               "label": {
-                "fr": "Vinyle blanc"
+                "fr": "Vinyle blanc",
+                "ar": "فينيل أبيض"
               }
             },
             {
               "value": "transparent",
               "label": {
-                "fr": "Vinyle transparent"
+                "fr": "Vinyle transparent",
+                "ar": "فينيل شفاف"
               }
             },
             {
               "value": "papier-couche",
               "label": {
-                "fr": "Papier couché"
+                "fr": "Papier couché",
+                "ar": "ورق مطلي"
               }
             },
             {
               "value": "kraft",
               "label": {
-                "fr": "Papier kraft"
+                "fr": "Papier kraft",
+                "ar": "ورق كرافت"
               }
             },
             {
               "value": "metallise",
               "label": {
-                "fr": "Métallisé argent"
+                "fr": "Métallisé argent",
+                "ar": "فضي معدني"
               }
             }
           ],
@@ -1660,25 +1802,29 @@
           "key": "finish",
           "type": "select",
           "label": {
-            "fr": "Finition"
+            "fr": "Finition",
+            "ar": "التشطيب"
           },
           "options": [
             {
               "value": "mat",
               "label": {
-                "fr": "Mat"
+                "fr": "Mat",
+                "ar": "مطفأ"
               }
             },
             {
               "value": "brillant",
               "label": {
-                "fr": "Brillant"
+                "fr": "Brillant",
+                "ar": "لامع"
               }
             },
             {
               "value": "dorure",
               "label": {
-                "fr": "Dorure à chaud"
+                "fr": "Dorure à chaud",
+                "ar": "تذهيب ساخن"
               }
             }
           ],
@@ -1688,19 +1834,22 @@
           "key": "packaging",
           "type": "cards",
           "label": {
-            "fr": "Conditionnement"
+            "fr": "Conditionnement",
+            "ar": "التعبئة"
           },
           "options": [
             {
               "value": "planches",
               "label": {
-                "fr": "En planches"
+                "fr": "En planches",
+                "ar": "في ألواح"
               }
             },
             {
               "value": "rouleau",
               "label": {
-                "fr": "En rouleau (pose machine)"
+                "fr": "En rouleau (pose machine)",
+                "ar": "في لفائف (للتركيب الآلي)"
               }
             }
           ],
@@ -1710,7 +1859,8 @@
           "key": "quantity",
           "type": "quantity",
           "label": {
-            "fr": "Quantité"
+            "fr": "Quantité",
+            "ar": "الكمية"
           },
           "tiersFrom": "qty-labels",
           "default": 500,
@@ -1748,14 +1898,16 @@
           "key": "format",
           "type": "size",
           "label": {
-            "fr": "Format"
+            "fr": "Format",
+            "ar": "المقاس"
           },
           "unit": "cm",
           "presets": [
             {
               "value": "85x200",
               "label": {
-                "fr": "85 × 200 cm"
+                "fr": "85 × 200 cm",
+                "ar": "85 × 200 سم"
               },
               "w": 850,
               "h": 2000
@@ -1763,7 +1915,8 @@
             {
               "value": "100x200",
               "label": {
-                "fr": "100 × 200 cm"
+                "fr": "100 × 200 cm",
+                "ar": "100 × 200 سم"
               },
               "w": 1000,
               "h": 2000
@@ -1771,7 +1924,8 @@
             {
               "value": "120x200",
               "label": {
-                "fr": "120 × 200 cm"
+                "fr": "120 × 200 cm",
+                "ar": "120 × 200 سم"
               },
               "w": 1200,
               "h": 2000
@@ -1785,19 +1939,22 @@
           "key": "quality",
           "type": "cards",
           "label": {
-            "fr": "Structure"
+            "fr": "Structure",
+            "ar": "الهيكل"
           },
           "options": [
             {
               "value": "standard",
               "label": {
-                "fr": "Standard"
+                "fr": "Standard",
+                "ar": "عادي"
               }
             },
             {
               "value": "premium",
               "label": {
-                "fr": "Premium (embase large)"
+                "fr": "Premium (embase large)",
+                "ar": "ممتاز (قاعدة عريضة)"
               }
             }
           ],
@@ -1807,7 +1964,8 @@
           "key": "quantity",
           "type": "quantity",
           "label": {
-            "fr": "Quantité"
+            "fr": "Quantité",
+            "ar": "الكمية"
           },
           "tiersFrom": "qty-small",
           "default": 1,
@@ -1847,7 +2005,8 @@
           "key": "dimensions",
           "type": "dimensions",
           "label": {
-            "fr": "Dimensions (cm)"
+            "fr": "Dimensions (cm)",
+            "ar": "الأبعاد (سم)"
           },
           "axes": [
             "w",
@@ -1866,25 +2025,29 @@
           "key": "material",
           "type": "select",
           "label": {
-            "fr": "Matière"
+            "fr": "Matière",
+            "ar": "المادة"
           },
           "options": [
             {
               "value": "bache-510",
               "label": {
-                "fr": "Bâche PVC 510 g"
+                "fr": "Bâche PVC 510 g",
+                "ar": "قماش PVC 510 غ"
               }
             },
             {
               "value": "micro-perforee",
               "label": {
-                "fr": "Bâche micro-perforée (vent)"
+                "fr": "Bâche micro-perforée (vent)",
+                "ar": "قماش مثقب (مقاوم للرياح)"
               }
             },
             {
               "value": "mesh",
               "label": {
-                "fr": "Mesh"
+                "fr": "Mesh",
+                "ar": "شبكي (Mesh)"
               }
             }
           ],
@@ -1895,25 +2058,29 @@
           "key": "finishing",
           "type": "checkboxes",
           "label": {
-            "fr": "Finitions"
+            "fr": "Finitions",
+            "ar": "التشطيبات"
           },
           "options": [
             {
               "value": "ourlets",
               "label": {
-                "fr": "Ourlets"
+                "fr": "Ourlets",
+                "ar": "حواف مخيطة"
               }
             },
             {
               "value": "oeillets",
               "label": {
-                "fr": "Œillets tous les 50 cm"
+                "fr": "Œillets tous les 50 cm",
+                "ar": "حلقات كل 50 سم"
               }
             },
             {
               "value": "fourreaux",
               "label": {
-                "fr": "Fourreaux (passage de tube)"
+                "fr": "Fourreaux (passage de tube)",
+                "ar": "جيوب (لتمرير الأنبوب)"
               }
             }
           ],
@@ -1926,7 +2093,8 @@
           "key": "quantity",
           "type": "quantity",
           "label": {
-            "fr": "Quantité"
+            "fr": "Quantité",
+            "ar": "الكمية"
           },
           "mode": "free",
           "min": 1,
@@ -1967,7 +2135,8 @@
           "key": "dimensions",
           "type": "dimensions",
           "label": {
-            "fr": "Dimensions (cm)"
+            "fr": "Dimensions (cm)",
+            "ar": "الأبعاد (سم)"
           },
           "axes": [
             "w",
@@ -1986,31 +2155,36 @@
           "key": "material",
           "type": "select",
           "label": {
-            "fr": "Support"
+            "fr": "Support",
+            "ar": "المادة"
           },
           "options": [
             {
               "value": "vinyle-blanc",
               "label": {
-                "fr": "Vinyle blanc"
+                "fr": "Vinyle blanc",
+                "ar": "فينيل أبيض"
               }
             },
             {
               "value": "transparent",
               "label": {
-                "fr": "Vinyle transparent"
+                "fr": "Vinyle transparent",
+                "ar": "فينيل شفاف"
               }
             },
             {
               "value": "micro-perfore",
               "label": {
-                "fr": "Micro-perforé (vision à sens unique)"
+                "fr": "Micro-perforé (vision à sens unique)",
+                "ar": "مثقب (رؤية من جهة واحدة)"
               }
             },
             {
               "value": "depoli",
               "label": {
-                "fr": "Dépoli (effet verre sablé)"
+                "fr": "Dépoli (effet verre sablé)",
+                "ar": "مصنفر (تأثير الزجاج المرمل)"
               }
             }
           ],
@@ -2021,7 +2195,8 @@
           "key": "lamination",
           "type": "toggle",
           "label": {
-            "fr": "Lamination de protection"
+            "fr": "Lamination de protection",
+            "ar": "طبقة حماية"
           },
           "default": true
         },
@@ -2029,19 +2204,22 @@
           "key": "cut",
           "type": "cards",
           "label": {
-            "fr": "Découpe"
+            "fr": "Découpe",
+            "ar": "القص"
           },
           "options": [
             {
               "value": "rectangle",
               "label": {
-                "fr": "Rectangle"
+                "fr": "Rectangle",
+                "ar": "مستطيل"
               }
             },
             {
               "value": "forme",
               "label": {
-                "fr": "À la forme"
+                "fr": "À la forme",
+                "ar": "حسب الشكل"
               }
             }
           ],
@@ -2051,7 +2229,8 @@
           "key": "installation",
           "type": "toggle",
           "label": {
-            "fr": "Pose par notre équipe"
+            "fr": "Pose par notre équipe",
+            "ar": "التركيب من فريقنا"
           },
           "default": false,
           "forcesQuoteIfTrue": true
@@ -2060,7 +2239,8 @@
           "key": "quantity",
           "type": "quantity",
           "label": {
-            "fr": "Quantité"
+            "fr": "Quantité",
+            "ar": "الكمية"
           },
           "mode": "free",
           "min": 1,
@@ -2104,7 +2284,8 @@
           "key": "dimensions",
           "type": "dimensions",
           "label": {
-            "fr": "Dimensions (cm)"
+            "fr": "Dimensions (cm)",
+            "ar": "الأبعاد (سم)"
           },
           "axes": [
             "w",
@@ -2123,37 +2304,43 @@
           "key": "material",
           "type": "select",
           "label": {
-            "fr": "Support"
+            "fr": "Support",
+            "ar": "المادة"
           },
           "options": [
             {
               "value": "forex-3",
               "label": {
-                "fr": "PVC Forex 3 mm"
+                "fr": "PVC Forex 3 mm",
+                "ar": "PVC فوركس 3 مم"
               }
             },
             {
               "value": "forex-5",
               "label": {
-                "fr": "PVC Forex 5 mm"
+                "fr": "PVC Forex 5 mm",
+                "ar": "PVC فوركس 5 مم"
               }
             },
             {
               "value": "forex-10",
               "label": {
-                "fr": "PVC Forex 10 mm"
+                "fr": "PVC Forex 10 mm",
+                "ar": "PVC فوركس 10 مم"
               }
             },
             {
               "value": "dibond-3",
               "label": {
-                "fr": "Dibond 3 mm"
+                "fr": "Dibond 3 mm",
+                "ar": "ديبوند 3 مم"
               }
             },
             {
               "value": "plexi-5",
               "label": {
-                "fr": "Plexiglas 5 mm"
+                "fr": "Plexiglas 5 mm",
+                "ar": "بلكسيغلاس 5 مم"
               }
             }
           ],
@@ -2164,31 +2351,36 @@
           "key": "fixing",
           "type": "select",
           "label": {
-            "fr": "Fixation"
+            "fr": "Fixation",
+            "ar": "التثبيت"
           },
           "options": [
             {
               "value": "aucune",
               "label": {
-                "fr": "Aucune"
+                "fr": "Aucune",
+                "ar": "بدون"
               }
             },
             {
               "value": "entretoises",
               "label": {
-                "fr": "Entretoises"
+                "fr": "Entretoises",
+                "ar": "فواصل تثبيت"
               }
             },
             {
               "value": "adhesif",
               "label": {
-                "fr": "Adhésif double face"
+                "fr": "Adhésif double face",
+                "ar": "لاصق بوجهين"
               }
             },
             {
               "value": "perforations",
               "label": {
-                "fr": "Perçages aux coins"
+                "fr": "Perçages aux coins",
+                "ar": "ثقوب في الزوايا"
               }
             }
           ],
@@ -2198,7 +2390,8 @@
           "key": "quantity",
           "type": "quantity",
           "label": {
-            "fr": "Quantité"
+            "fr": "Quantité",
+            "ar": "الكمية"
           },
           "mode": "free",
           "min": 1,
@@ -2239,14 +2432,16 @@
           "key": "format",
           "type": "size",
           "label": {
-            "fr": "Format"
+            "fr": "Format",
+            "ar": "المقاس"
           },
           "unit": "cm",
           "presets": [
             {
               "value": "30x40",
               "label": {
-                "fr": "30 × 40 cm"
+                "fr": "30 × 40 cm",
+                "ar": "30 × 40 سم"
               },
               "w": 300,
               "h": 400
@@ -2254,7 +2449,8 @@
             {
               "value": "40x60",
               "label": {
-                "fr": "40 × 60 cm"
+                "fr": "40 × 60 cm",
+                "ar": "40 × 60 سم"
               },
               "w": 400,
               "h": 600
@@ -2262,7 +2458,8 @@
             {
               "value": "60x90",
               "label": {
-                "fr": "60 × 90 cm"
+                "fr": "60 × 90 cm",
+                "ar": "60 × 90 سم"
               },
               "w": 600,
               "h": 900
@@ -2270,7 +2467,8 @@
             {
               "value": "80x120",
               "label": {
-                "fr": "80 × 120 cm"
+                "fr": "80 × 120 cm",
+                "ar": "80 × 120 سم"
               },
               "w": 800,
               "h": 1200
@@ -2290,19 +2488,22 @@
           "key": "orientation",
           "type": "cards",
           "label": {
-            "fr": "Orientation"
+            "fr": "Orientation",
+            "ar": "الاتجاه"
           },
           "options": [
             {
               "value": "portrait",
               "label": {
-                "fr": "Portrait"
+                "fr": "Portrait",
+                "ar": "عمودي"
               }
             },
             {
               "value": "paysage",
               "label": {
-                "fr": "Paysage"
+                "fr": "Paysage",
+                "ar": "أفقي"
               }
             }
           ],
@@ -2312,20 +2513,23 @@
           "key": "frame",
           "type": "cards",
           "label": {
-            "fr": "Châssis"
+            "fr": "Châssis",
+            "ar": "الإطار"
           },
           "options": [
             {
               "value": "2cm",
               "label": {
-                "fr": "2 cm"
+                "fr": "2 cm",
+                "ar": "2 سم"
               },
               "depthMm": 20
             },
             {
               "value": "4cm",
               "label": {
-                "fr": "4 cm (galerie)"
+                "fr": "4 cm (galerie)",
+                "ar": "4 سم (عرض فني)"
               },
               "depthMm": 40
             }
@@ -2336,25 +2540,29 @@
           "key": "edge",
           "type": "select",
           "label": {
-            "fr": "Bords"
+            "fr": "Bords",
+            "ar": "الحواف"
           },
           "options": [
             {
               "value": "miroir",
               "label": {
-                "fr": "Image en miroir"
+                "fr": "Image en miroir",
+                "ar": "صورة معكوسة"
               }
             },
             {
               "value": "image",
               "label": {
-                "fr": "Image enveloppante"
+                "fr": "Image enveloppante",
+                "ar": "صورة ملتفة"
               }
             },
             {
               "value": "couleur",
               "label": {
-                "fr": "Couleur unie"
+                "fr": "Couleur unie",
+                "ar": "لون موحد"
               }
             }
           ],
@@ -2364,7 +2572,8 @@
           "key": "quantity",
           "type": "quantity",
           "label": {
-            "fr": "Quantité"
+            "fr": "Quantité",
+            "ar": "الكمية"
           },
           "tiersFrom": "qty-small",
           "default": 1,
@@ -2402,7 +2611,8 @@
           "key": "dimensions",
           "type": "dimensions",
           "label": {
-            "fr": "Dimensions du mur (cm)"
+            "fr": "Dimensions du mur (cm)",
+            "ar": "أبعاد الجدار (سم)"
           },
           "axes": [
             "w",
@@ -2421,25 +2631,29 @@
           "key": "material",
           "type": "select",
           "label": {
-            "fr": "Matière"
+            "fr": "Matière",
+            "ar": "المادة"
           },
           "options": [
             {
               "value": "intisse",
               "label": {
-                "fr": "Papier peint intissé"
+                "fr": "Papier peint intissé",
+                "ar": "ورق جدران غير منسوج"
               }
             },
             {
               "value": "vinyle-adhesif",
               "label": {
-                "fr": "Vinyle adhésif mural"
+                "fr": "Vinyle adhésif mural",
+                "ar": "فينيل لاصق للجدران"
               }
             },
             {
               "value": "toile-textile",
               "label": {
-                "fr": "Toile textile"
+                "fr": "Toile textile",
+                "ar": "قماش نسيجي"
               }
             }
           ],
@@ -2450,7 +2664,8 @@
           "key": "installation",
           "type": "toggle",
           "label": {
-            "fr": "Pose par notre équipe"
+            "fr": "Pose par notre équipe",
+            "ar": "التركيب من فريقنا"
           },
           "default": false,
           "forcesQuoteIfTrue": true
@@ -2459,7 +2674,8 @@
           "key": "wallPhotos",
           "type": "file",
           "label": {
-            "fr": "Photos du mur (facultatif)"
+            "fr": "Photos du mur (facultatif)",
+            "ar": "صور الجدار (اختياري)"
           },
           "accept": [
             "jpg",
@@ -2479,8 +2695,8 @@
         "ar": "تغليف حسب الطلب"
       },
       "summary": {
-        "fr": "Étuis, boîtes pliantes, boîtes bouteille, coffrets. Les modèles standard se configurent en 3D (/sur-mesure/boites) ; ce formulaire sert pour tout le reste.",
-        "ar": "أغلفة، علب قابلة للطي، علب قوارير، علب هدايا. النماذج القياسية تُصمم بالأبعاد الثلاثية (/sur-mesure/boites)؛ هذه الاستمارة لكل ما تبقى."
+        "fr": "Étuis, boîtes pliantes, boîtes bouteille, coffrets : décrivez votre emballage, nous vous envoyons un devis.",
+        "ar": "أغلفة، علب قابلة للطي، علب قوارير، علب هدايا: صِف علبتك ونرسل لك عرض السعر."
       },
       "pricing": {
         "mode": "quote"
@@ -2498,7 +2714,8 @@
           "key": "boxType",
           "type": "cards",
           "label": {
-            "fr": "Type d'emballage"
+            "fr": "Type d'emballage",
+            "ar": "نوع التغليف"
           },
           "options": [
             {
@@ -2543,7 +2760,8 @@
           "key": "dimensions",
           "type": "dimensions",
           "label": {
-            "fr": "Dimensions intérieures (mm)"
+            "fr": "Dimensions intérieures (mm)",
+            "ar": "الأبعاد الداخلية (مم)"
           },
           "axes": [
             "l",
@@ -2559,31 +2777,36 @@
           "key": "material",
           "type": "select",
           "label": {
-            "fr": "Carton"
+            "fr": "Carton",
+            "ar": "الكرتون"
           },
           "options": [
             {
               "value": "compact-blanc",
               "label": {
-                "fr": "Carton compact blanc"
+                "fr": "Carton compact blanc",
+                "ar": "كرتون مضغوط أبيض"
               }
             },
             {
               "value": "kraft",
               "label": {
-                "fr": "Carton kraft"
+                "fr": "Carton kraft",
+                "ar": "كرتون كرافت"
               }
             },
             {
               "value": "micro-cannelure",
               "label": {
-                "fr": "Micro-cannelure (plus résistant)"
+                "fr": "Micro-cannelure (plus résistant)",
+                "ar": "كرتون مموج دقيق (أكثر متانة)"
               }
             },
             {
               "value": "conseil",
               "label": {
-                "fr": "Je souhaite un conseil"
+                "fr": "Je souhaite un conseil",
+                "ar": "أرغب في نصيحة"
               }
             }
           ],
@@ -2593,31 +2816,36 @@
           "key": "finishes",
           "type": "checkboxes",
           "label": {
-            "fr": "Finitions"
+            "fr": "Finitions",
+            "ar": "التشطيبات"
           },
           "options": [
             {
               "value": "pelliculage",
               "label": {
-                "fr": "Pelliculage"
+                "fr": "Pelliculage",
+                "ar": "التغليف بالسلوفان"
               }
             },
             {
               "value": "dorure",
               "label": {
-                "fr": "Dorure à chaud"
+                "fr": "Dorure à chaud",
+                "ar": "تذهيب ساخن"
               }
             },
             {
               "value": "vernis-selectif",
               "label": {
-                "fr": "Vernis sélectif"
+                "fr": "Vernis sélectif",
+                "ar": "ورنيش انتقائي"
               }
             },
             {
               "value": "fenetre",
               "label": {
-                "fr": "Fenêtre transparente"
+                "fr": "Fenêtre transparente",
+                "ar": "نافذة شفافة"
               }
             }
           ]
@@ -2626,7 +2854,8 @@
           "key": "quantity",
           "type": "number",
           "label": {
-            "fr": "Quantité souhaitée"
+            "fr": "Quantité souhaitée",
+            "ar": "الكمية المطلوبة"
           },
           "min": 50,
           "max": 1000000,
@@ -2637,7 +2866,8 @@
           "key": "sample",
           "type": "toggle",
           "label": {
-            "fr": "Je souhaite un prototype avant production"
+            "fr": "Je souhaite un prototype avant production",
+            "ar": "أرغب في نموذج أولي قبل الإنتاج"
           },
           "default": false
         },
@@ -2645,7 +2875,8 @@
           "key": "references",
           "type": "file",
           "label": {
-            "fr": "Photos ou modèle existant (facultatif)"
+            "fr": "Photos ou modèle existant (facultatif)",
+            "ar": "صور أو نموذج موجود (اختياري)"
           },
           "accept": [
             "jpg",
@@ -2676,31 +2907,36 @@
           "key": "displayType",
           "type": "cards",
           "label": {
-            "fr": "Type"
+            "fr": "Type",
+            "ar": "النوع"
           },
           "options": [
             {
               "value": "comptoir",
               "label": {
-                "fr": "Présentoir de comptoir"
+                "fr": "Présentoir de comptoir",
+                "ar": "حامل عرض للمنضدة"
               }
             },
             {
               "value": "sol",
               "label": {
-                "fr": "Présentoir de sol"
+                "fr": "Présentoir de sol",
+                "ar": "حامل عرض أرضي"
               }
             },
             {
               "value": "habillage-gondole",
               "label": {
-                "fr": "Habillage de gondole / linéaire"
+                "fr": "Habillage de gondole / linéaire",
+                "ar": "تزيين الرفوف"
               }
             },
             {
               "value": "stop-rayon",
               "label": {
-                "fr": "Stop-rayon, wobbler"
+                "fr": "Stop-rayon, wobbler",
+                "ar": "لافتات رفوف متحركة"
               }
             }
           ],
@@ -2710,7 +2946,8 @@
           "key": "dimensions",
           "type": "dimensions",
           "label": {
-            "fr": "Dimensions approximatives (cm)"
+            "fr": "Dimensions approximatives (cm)",
+            "ar": "الأبعاد التقريبية (سم)"
           },
           "axes": [
             "w",
@@ -2725,7 +2962,8 @@
           "key": "productInfo",
           "type": "textarea",
           "label": {
-            "fr": "Produits à présenter (taille, poids, nombre)"
+            "fr": "Produits à présenter (taille, poids, nombre)",
+            "ar": "المنتجات المعروضة (الحجم، الوزن، العدد)"
           },
           "required": true
         },
@@ -2733,7 +2971,8 @@
           "key": "quantity",
           "type": "number",
           "label": {
-            "fr": "Quantité"
+            "fr": "Quantité",
+            "ar": "الكمية"
           },
           "min": 1,
           "max": 100000,
@@ -2744,7 +2983,8 @@
           "key": "references",
           "type": "file",
           "label": {
-            "fr": "Visuels ou inspirations"
+            "fr": "Visuels ou inspirations",
+            "ar": "تصاميم أو أفكار"
           },
           "accept": [
             "jpg",
@@ -2776,31 +3016,36 @@
           "key": "vehicle",
           "type": "select",
           "label": {
-            "fr": "Véhicule"
+            "fr": "Véhicule",
+            "ar": "المركبة"
           },
           "options": [
             {
               "value": "voiture",
               "label": {
-                "fr": "Voiture"
+                "fr": "Voiture",
+                "ar": "سيارة"
               }
             },
             {
               "value": "utilitaire",
               "label": {
-                "fr": "Utilitaire / fourgon"
+                "fr": "Utilitaire / fourgon",
+                "ar": "شاحنة خفيفة / فورغون"
               }
             },
             {
               "value": "camion",
               "label": {
-                "fr": "Camion"
+                "fr": "Camion",
+                "ar": "شاحنة"
               }
             },
             {
               "value": "autre",
               "label": {
-                "fr": "Autre"
+                "fr": "Autre",
+                "ar": "أخرى"
               }
             }
           ],
@@ -2810,7 +3055,8 @@
           "key": "model",
           "type": "text",
           "label": {
-            "fr": "Marque et modèle"
+            "fr": "Marque et modèle",
+            "ar": "العلامة والطراز"
           },
           "required": true
         },
@@ -2818,25 +3064,29 @@
           "key": "coverage",
           "type": "cards",
           "label": {
-            "fr": "Couverture"
+            "fr": "Couverture",
+            "ar": "التغطية"
           },
           "options": [
             {
               "value": "lettrage",
               "label": {
-                "fr": "Lettrage / logo"
+                "fr": "Lettrage / logo",
+                "ar": "كتابة / شعار"
               }
             },
             {
               "value": "partiel",
               "label": {
-                "fr": "Covering partiel"
+                "fr": "Covering partiel",
+                "ar": "تغليف جزئي"
               }
             },
             {
               "value": "total",
               "label": {
-                "fr": "Covering total"
+                "fr": "Covering total",
+                "ar": "تغليف كامل"
               }
             }
           ],
@@ -2846,7 +3096,8 @@
           "key": "vehicleCount",
           "type": "number",
           "label": {
-            "fr": "Nombre de véhicules"
+            "fr": "Nombre de véhicules",
+            "ar": "عدد المركبات"
           },
           "min": 1,
           "max": 500,
@@ -2856,7 +3107,8 @@
           "key": "vehiclePhotos",
           "type": "file",
           "label": {
-            "fr": "Photos du véhicule (4 côtés)"
+            "fr": "Photos du véhicule (4 côtés)",
+            "ar": "صور المركبة (4 جهات)"
           },
           "accept": [
             "jpg",
@@ -2892,31 +3144,36 @@
           "key": "signType",
           "type": "cards",
           "label": {
-            "fr": "Type"
+            "fr": "Type",
+            "ar": "النوع"
           },
           "options": [
             {
               "value": "lettres-relief",
               "label": {
-                "fr": "Lettres / logo en relief"
+                "fr": "Lettres / logo en relief",
+                "ar": "حروف / شعار بارز"
               }
             },
             {
               "value": "enseigne",
               "label": {
-                "fr": "Enseigne de façade"
+                "fr": "Enseigne de façade",
+                "ar": "لافتة واجهة"
               }
             },
             {
               "value": "plaque",
               "label": {
-                "fr": "Plaque professionnelle"
+                "fr": "Plaque professionnelle",
+                "ar": "لوحة مهنية"
               }
             },
             {
               "value": "orientation",
               "label": {
-                "fr": "Signalétique intérieure"
+                "fr": "Signalétique intérieure",
+                "ar": "لافتات داخلية"
               }
             }
           ],
@@ -2926,37 +3183,43 @@
           "key": "material",
           "type": "select",
           "label": {
-            "fr": "Matière souhaitée"
+            "fr": "Matière souhaitée",
+            "ar": "المادة المطلوبة"
           },
           "options": [
             {
               "value": "pvc",
               "label": {
-                "fr": "PVC"
+                "fr": "PVC",
+                "ar": "PVC"
               }
             },
             {
               "value": "plexi",
               "label": {
-                "fr": "Plexiglas"
+                "fr": "Plexiglas",
+                "ar": "بلكسيغلاس"
               }
             },
             {
               "value": "alu",
               "label": {
-                "fr": "Aluminium / Dibond"
+                "fr": "Aluminium / Dibond",
+                "ar": "ألمنيوم / ديبوند"
               }
             },
             {
               "value": "inox",
               "label": {
-                "fr": "Inox"
+                "fr": "Inox",
+                "ar": "فولاذ مقاوم للصدأ"
               }
             },
             {
               "value": "conseil",
               "label": {
-                "fr": "Je souhaite un conseil"
+                "fr": "Je souhaite un conseil",
+                "ar": "أرغب في نصيحة"
               }
             }
           ],
@@ -2966,19 +3229,22 @@
           "key": "lighting",
           "type": "cards",
           "label": {
-            "fr": "Éclairage"
+            "fr": "Éclairage",
+            "ar": "الإضاءة"
           },
           "options": [
             {
               "value": "non",
               "label": {
-                "fr": "Sans"
+                "fr": "Sans",
+                "ar": "بدون"
               }
             },
             {
               "value": "led",
               "label": {
-                "fr": "LED"
+                "fr": "LED",
+                "ar": "LED"
               }
             }
           ],
@@ -2988,19 +3254,22 @@
           "key": "location",
           "type": "cards",
           "label": {
-            "fr": "Emplacement"
+            "fr": "Emplacement",
+            "ar": "المكان"
           },
           "options": [
             {
               "value": "interieur",
               "label": {
-                "fr": "Intérieur"
+                "fr": "Intérieur",
+                "ar": "داخلي"
               }
             },
             {
               "value": "exterieur",
               "label": {
-                "fr": "Extérieur"
+                "fr": "Extérieur",
+                "ar": "خارجي"
               }
             }
           ],
@@ -3010,7 +3279,8 @@
           "key": "dimensions",
           "type": "dimensions",
           "label": {
-            "fr": "Taille approximative (cm)"
+            "fr": "Taille approximative (cm)",
+            "ar": "الحجم التقريبي (سم)"
           },
           "axes": [
             "w",
@@ -3024,7 +3294,8 @@
           "key": "sitePhotos",
           "type": "file",
           "label": {
-            "fr": "Photos de l'emplacement"
+            "fr": "Photos de l'emplacement",
+            "ar": "صور المكان"
           },
           "accept": [
             "jpg",
@@ -3066,43 +3337,50 @@
           "key": "projectType",
           "type": "cards",
           "label": {
-            "fr": "Type de projet"
+            "fr": "Type de projet",
+            "ar": "نوع المشروع"
           },
           "options": [
             {
               "value": "packaging",
               "label": {
-                "fr": "Packaging"
+                "fr": "Packaging",
+                "ar": "تغليف"
               }
             },
             {
               "value": "plv",
               "label": {
-                "fr": "PLV / présentoir"
+                "fr": "PLV / présentoir",
+                "ar": "وسائل عرض / حامل"
               }
             },
             {
               "value": "stand",
               "label": {
-                "fr": "Stand, événement, habillage"
+                "fr": "Stand, événement, habillage",
+                "ar": "جناح معرض، فعالية، تزيين"
               }
             },
             {
               "value": "signaletique",
               "label": {
-                "fr": "Signalétique"
+                "fr": "Signalétique",
+                "ar": "لافتات"
               }
             },
             {
               "value": "impression",
               "label": {
-                "fr": "Impression spéciale"
+                "fr": "Impression spéciale",
+                "ar": "طباعة خاصة"
               }
             },
             {
               "value": "autre",
               "label": {
-                "fr": "Autre"
+                "fr": "Autre",
+                "ar": "أخرى"
               }
             }
           ],
@@ -3112,10 +3390,12 @@
           "key": "description",
           "type": "textarea",
           "label": {
-            "fr": "Décrivez votre besoin"
+            "fr": "Décrivez votre besoin",
+            "ar": "صِف حاجتك"
           },
           "hint": {
-            "fr": "Usage, matière souhaitée, contraintes…"
+            "fr": "Usage, matière souhaitée, contraintes…",
+            "ar": "الاستعمال، المادة المطلوبة، القيود…"
           },
           "maxLength": 3000,
           "required": true
@@ -3124,7 +3404,8 @@
           "key": "dimensions",
           "type": "dimensions",
           "label": {
-            "fr": "Dimensions approximatives (cm)"
+            "fr": "Dimensions approximatives (cm)",
+            "ar": "الأبعاد التقريبية (سم)"
           },
           "axes": [
             "w",
@@ -3139,7 +3420,8 @@
           "key": "quantity",
           "type": "number",
           "label": {
-            "fr": "Quantité"
+            "fr": "Quantité",
+            "ar": "الكمية"
           },
           "min": 1,
           "max": 1000000,
@@ -3150,17 +3432,20 @@
           "key": "deadline",
           "type": "text",
           "label": {
-            "fr": "Date souhaitée"
+            "fr": "Date souhaitée",
+            "ar": "التاريخ المطلوب"
           },
           "hint": {
-            "fr": "Par exemple : avant le 15 mars"
+            "fr": "Par exemple : avant le 15 mars",
+            "ar": "مثلًا: قبل 15 مارس"
           }
         },
         {
           "key": "references",
           "type": "file",
           "label": {
-            "fr": "Croquis, photos, inspirations"
+            "fr": "Croquis, photos, inspirations",
+            "ar": "رسومات، صور، أفكار"
           },
           "accept": [
             "jpg",

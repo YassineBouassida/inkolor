@@ -57,8 +57,8 @@ Phases 1 and 2 (about 3.5–5 months before going live).
   *Done when:* unit tests cover every product in the seed (valid defaults pass; each rule fails when broken).
 - [x] **P1.6 Form engine: renderer.** `<ProductForm>` with all field types, sticky price/quote box, `forcesQuote` logic. Works in RTL.
 - [x] **P1.7 Format preview.** SVG preview per `preview.shape` with trim, bleed, safe zones and dimensions; shows the uploaded file's thumbnail.
-- [ ] **P1.8 Catalogue pages.** `/produits` and `/produits/[slug]` (form + preview + file rules + FAQ). In Phase 1 every product shows "Sur devis".
-  Arabic for the forms: field labels, options and hints in `seed/products.json` are French only so far.
+- [x] **P1.8 Catalogue pages.** `/produits` and `/produits/[slug]` (form + preview + file rules + FAQ). In Phase 1 every product shows "Sur devis".
+  Until P1.10, submitting shows the request in plain words with a prefilled WhatsApp link (`<ProductOrder>`).
 - [ ] **P1.9 Artwork upload.** Presigned upload, pdf.js thumbnail, server checks (type, page size vs trim + bleed, page count, image DPI) shown as badges. Never blocks.
 - [ ] **P1.10 Quote requests.** From a product form, the contact form, and the **generic custom-job form** (`projet-sur-mesure`). Reference number, emails to customer and shop, "Continuer sur WhatsApp" with a prefilled message. Rate limit + honeypot. Data model from `docs/SUR-MESURE.md` §5 so configurators plug in later.
 - [ ] **P1.11 Page `/sur-mesure` (first version).** Hero, 4 steps, chooser cards for the two configurators marked "Bientôt" (link to the generic form for now), generic form, inspiration photos (`docs/SUR-MESURE.md` §1).

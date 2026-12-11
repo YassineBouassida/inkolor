@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { formatPhone, whatsappHref } from "@/lib/shop";
+import { phoneInText, whatsappHref } from "@/lib/shop";
 import { quoteHref } from "@/components/site/nav-links";
 import { Chip, containerClass, Eyebrow } from "./section";
 
@@ -51,7 +51,7 @@ export async function Hero({ photos, whatsapp }: { photos: HeroPhoto[]; whatsapp
             href={whatsappHref(whatsapp)}
             className="underline underline-offset-4 hover:text-brand-purple-dark"
           >
-            {t("whatsapp", { phone: formatPhone(whatsapp) })}
+            {t("whatsapp", { phone: phoneInText(whatsapp) })}
           </a>
         </p>
         <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2.5 text-sm text-ink-soft">

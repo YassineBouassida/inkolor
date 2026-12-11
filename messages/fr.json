@@ -436,6 +436,33 @@
     "ratioMismatch": "Les proportions du fichier ne correspondent pas à ce format : nous vérifierons et vous enverrons un BAT.",
     "note": "Aperçu indicatif, à l'échelle du format choisi."
   },
+  "Catalogue": {
+    "metaTitle": "Nos produits | INK'OLORS",
+    "metaDescription": "Cartes de visite, flyers, brochures, stickers, grand format, décoration, packaging et projets sur devis : configurez votre produit et demandez votre devis.",
+    "title": "Nos produits",
+    "text": "Choisissez un produit, configurez-le, puis envoyez votre demande : l'atelier vous répond avec un prix."
+  },
+  "Product": {
+    "products": "Produits",
+    "metaDescription": "{product} à Sfax : configurez votre produit, envoyez votre fichier et demandez votre devis.",
+    "configurator": "Un configurateur 3D pour ce produit arrive bientôt.",
+    "configuratorLink": "Voir Sur mesure",
+    "bandTitle": "Une question sur ce produit ?",
+    "ready": {
+      "title": "Votre demande est prête",
+      "text": "L'envoi en ligne arrive très bientôt. En attendant, envoyez votre configuration à l'atelier sur WhatsApp ou appelez-nous.",
+      "whatsapp": "Envoyer sur WhatsApp",
+      "call": "Appeler le {phone}",
+      "edit": "Modifier ma demande",
+      "message": "Bonjour, je souhaite un devis pour : {product}",
+      "line": "- {label} : {value}"
+    },
+    "words": {
+      "yes": "Oui",
+      "no": "Non",
+      "files": "{count, plural, one {# fichier} other {# fichiers}}"
+    }
+  },
   "Portfolio": {
     "metaTitle": "Nos réalisations | INK'OLORS",
     "metaDescription": "Packaging, grand format, PLV, étiquettes et impression : des projets sortis de l'atelier Ink'olors à Sfax.",
