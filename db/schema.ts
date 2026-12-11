@@ -132,6 +132,8 @@ export const products = mysqlTable(
     // Bumped whenever `schema` changes; quotes and orders keep the version they were made with.
     version: int("version", { unsigned: true }).notNull().default(1),
     schema: json<ProductDefinition>("schema").notNull(),
+    // Set when the back office edits the definition: from then on `pnpm db:seed` leaves it alone.
+    schemaEditedAt: datetime("schema_edited_at", { mode: "date", fsp: 3 }),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },

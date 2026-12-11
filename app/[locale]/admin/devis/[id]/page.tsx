@@ -12,6 +12,7 @@ import type { ArtworkFacts } from "@/lib/artwork/facts";
 import { entityHistory } from "@/lib/admin/audit";
 import { requireBackOffice } from "@/lib/admin/guard";
 import { bt, formatDateTime } from "@/lib/admin/i18n";
+import { actionText } from "@/lib/admin/timeline";
 import { getQuote, teamMembers } from "@/lib/admin/quotes";
 import { vatBasisPoints } from "@/lib/admin/settings";
 import { getFormCatalog } from "@/lib/catalog";
@@ -31,33 +32,6 @@ import { signedFileUrl } from "@/lib/storage";
 
 function megabytes(bytes: number) {
   return `${(bytes / 1024 / 1024).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} Mo`;
-}
-
-function timelineText(action: string, data: Record<string, unknown> | null) {
-  const value = (key: string) => (data?.[key] == null ? "" : String(data[key]));
-  const status = (key: string) => bt(`status.${value(key) as "new"}`);
-  switch (action) {
-    case "created":
-      return bt("quote.timeline.created", { reference: value("reference") });
-    case "status_changed":
-      return bt("quote.timeline.status_changed", { from: status("from"), to: status("to") });
-    case "assigned":
-      return bt("quote.timeline.assigned", { to: value("to") || bt("quotes.unassigned") });
-    case "lines_changed":
-      return bt("quote.timeline.lines_changed", {
-        total: formatDinars(Number(data?.totalHt ?? 0)),
-      });
-    case "quote_emailed":
-      return bt("quote.timeline.quote_emailed", { to: value("to") });
-    case "notes_changed":
-    case "archived":
-    case "unarchived":
-    case "quote_pdf":
-    case "quote_accepted":
-      return bt(`quote.timeline.${action}`);
-    default:
-      return action;
-  }
 }
 
 export default async function QuotePage({ params }: PageProps<"/[locale]/admin/devis/[id]">) {
@@ -310,7 +284,7 @@ export default async function QuotePage({ params }: PageProps<"/[locale]/admin/d
               <ol className="space-y-3 text-sm">
                 {history.map((entry) => (
                   <li key={entry.id} className="border-s-2 border-purple-tint ps-3">
-                    <p>{timelineText(entry.action, entry.data)}</p>
+                    <p>{actionText("quote", entry.action, entry.data)}</p>
                     <p className="text-xs text-ink-muted">
                       {formatDateTime(entry.createdAt)} ·{" "}
                       {entry.userName ?? bt("quote.timeline.system")}

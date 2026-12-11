@@ -20,7 +20,13 @@ async function save(key: string, value: unknown, userId: string) {
     .insert(settings)
     .values({ key, value, updatedBy: userId })
     .onDuplicateKeyUpdate({ set: { value, updatedBy: userId } });
-  await logAction({ userId, action: "updated", entityType: "setting", entityId: key });
+  await logAction({
+    userId,
+    action: "updated",
+    entityType: "setting",
+    entityId: key,
+    data: { key },
+  });
 }
 
 const lines = (text: string) =>

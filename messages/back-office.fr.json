@@ -268,5 +268,100 @@
       "customer": "Ce compte est un compte client : il ne peut pas être invité dans l'équipe.",
       "failed": "L'opération a échoué. Réessayez."
     }
+  },
+  "products": {
+    "title": "Produits",
+    "hint": "Un produit désactivé disparaît du site (menu, catalogue, sa page). Les demandes déjà reçues le gardent.",
+    "columns": {
+      "name": "Produit",
+      "category": "Catégorie",
+      "version": "Version",
+      "enabled": "Sur le site"
+    },
+    "enabled": "Sur le site",
+    "disabled": "Masqué",
+    "edited": "modifié ici",
+    "edit": "Modifier",
+    "toggleOn": "Afficher {name} sur le site",
+    "toggleOff": "Masquer {name} du site",
+    "back": "Produits",
+    "editTitle": "Modifier : {name}",
+    "nameFr": "Nom (français)",
+    "nameAr": "Nom (arabe)",
+    "summaryFr": "Résumé (français)",
+    "summaryAr": "Résumé (arabe)",
+    "versionNote": "Enregistrer crée la version {next}. Le seed ne remplace plus ce produit : ses autres textes et options restent ceux d'aujourd'hui.",
+    "optionsLater": "Les options du formulaire (formats, papiers, finitions…) se modifient pour l'instant dans seed/products.json.",
+    "view": "Voir la page",
+    "errors": {
+      "nameFr": "Le nom en français est obligatoire.",
+      "invalid": "Ces textes rendent le produit invalide.",
+      "failed": "L'enregistrement a échoué. Réessayez."
+    }
+  },
+  "customers": {
+    "title": "Clients",
+    "hint": "Construits à partir des demandes, regroupés par numéro de téléphone.",
+    "search": "Rechercher",
+    "searchPlaceholder": "Nom, société, téléphone ou e-mail",
+    "export": "Exporter (CSV)",
+    "count": "{count, plural, =0 {Aucun client} one {# client} other {# clients}}",
+    "empty": "Aucun client ne correspond.",
+    "columns": {
+      "name": "Client",
+      "phone": "Téléphone",
+      "email": "E-mail",
+      "requests": "Demandes",
+      "last": "Dernière demande"
+    },
+    "back": "Clients",
+    "details": "Coordonnées",
+    "otherNames": "Aussi enregistré comme",
+    "emails": "E-mails",
+    "history": "Demandes",
+    "archivedNote": "(archivée)"
+  },
+  "journal": {
+    "title": "Journal",
+    "hint": "Qui a fait quoi, et quand. Rien n'est supprimé.",
+    "empty": "Rien pour le moment.",
+    "filter": "Afficher",
+    "all": "Tout",
+    "types": {
+      "quote": "Demandes",
+      "setting": "Paramètres",
+      "user": "Utilisateurs",
+      "product": "Produits",
+      "portfolio": "Réalisations",
+      "customers": "Clients"
+    },
+    "columns": {
+      "date": "Date",
+      "who": "Qui",
+      "what": "Quoi"
+    },
+    "system": "Site",
+    "actions": {
+      "setting_updated": "Paramètre modifié : {key}",
+      "user_invited": "Invitation de {email} ({role})",
+      "user_reinvited": "Nouvelle invitation de {email} ({role})",
+      "user_role_changed": "Rôle modifié : {from} → {to}",
+      "user_deactivated": "Accès désactivé",
+      "user_reactivated": "Accès réactivé",
+      "product_enabled": "Produit affiché sur le site",
+      "product_disabled": "Produit masqué du site",
+      "product_texts_changed": "Textes modifiés (version {version})",
+      "customers_exported": "Export CSV des clients ({count})"
+    },
+    "entity": {
+      "quote": "Demande {reference}",
+      "setting": "Paramètres",
+      "user": "Utilisateur {name}",
+      "product": "Produit {name}",
+      "portfolio": "Réalisation {name}",
+      "customers": "Clients"
+    },
+    "previous": "Plus récents",
+    "next": "Plus anciens"
   }
 }

@@ -53,7 +53,13 @@ async function seedSettings(
   }
 }
 
-const counts = { products: 0, productVersions: 0, models: 0, modelVersions: 0 };
+const counts = {
+  products: 0,
+  productVersions: 0,
+  models: 0,
+  modelVersions: 0,
+  keptEdits: [] as string[],
+};
 
 await db.transaction(async (tx) => {
   const currentProducts = new Map(
@@ -66,9 +72,18 @@ await db.transaction(async (tx) => {
       counts.products++;
       continue;
     }
+    const { category, kind, sortOrder, schema } = row;
+    // Edited in the back office: the shop's version wins, the seed only reports the difference.
+    if (existing.schemaEditedAt) {
+      if (!isDeepStrictEqual(existing.schema, row.schema)) counts.keptEdits.push(row.slug);
+      await tx
+        .update(products)
+        .set({ category, kind, sortOrder })
+        .where(eq(products.slug, row.slug));
+      continue;
+    }
     const changed = !isDeepStrictEqual(existing.schema, row.schema);
     if (changed) counts.productVersions++;
-    const { category, kind, sortOrder, schema } = row;
     await tx
       .update(products)
       .set({ category, kind, sortOrder, schema, version: existing.version + (changed ? 1 : 0) })
@@ -126,6 +141,9 @@ console.log(
     `configurator models: ${configurator.models.length} (${counts.models} new, ${counts.modelVersions} new versions)`,
     `box sizes: ${configurator.sizes.length}`,
     `portfolio items: ${portfolio.items.length}`,
+    ...(counts.keptEdits.length
+      ? [`kept back-office edits (seed differs): ${counts.keptEdits.join(", ")}`]
+      : []),
   ].join("\n"),
 );
 
