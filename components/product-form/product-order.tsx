@@ -24,7 +24,16 @@ import { ProductForm } from "./product-form";
 type Configured = { values: FormValues; artwork: SubmitContext["artwork"]; lines: SummaryLine[] };
 type Sent = Extract<QuoteResult, { ok: true }>;
 
-export function ProductOrder({ product, catalog }: { product: Product; catalog: Catalog }) {
+export function ProductOrder({
+  product,
+  catalog,
+  compact = false,
+}: {
+  product: Product;
+  catalog: Catalog;
+  /** The form without its request box, for a narrow column (/sur-mesure). */
+  compact?: boolean;
+}) {
   const t = useTranslations("Quote");
   const words = useTranslations("Product.words");
   const units = useTranslations("ProductForm.units");
@@ -104,7 +113,13 @@ export function ProductOrder({ product, catalog }: { product: Product; catalog: 
     <>
       {/* Hidden, not unmounted, so "Modifier ma demande" comes back to the same choices. */}
       <div hidden={configured !== null}>
-        <ProductForm key={formKey} product={product} catalog={catalog} onSubmit={configure} />
+        <ProductForm
+          key={formKey}
+          product={product}
+          catalog={catalog}
+          compact={compact}
+          onSubmit={configure}
+        />
       </div>
       {configured && (
         <form

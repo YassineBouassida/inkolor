@@ -694,5 +694,81 @@
       "box": "Configurateur de boîtes",
       "display": "Configurateur de présentoirs"
     }
+  },
+  "SurMesure": {
+    "metaTitle": "Solutions sur mesure : packaging, présentoirs et projets spéciaux | INK'OLORS",
+    "metaDescription": "Packaging, présentoirs et projets spéciaux conçus à vos dimensions et produits dans notre atelier à Sfax. Décrivez votre projet : nous vous envoyons un devis.",
+    "name": "Sur mesure",
+    "eyebrow": "Sur mesure · configurateurs 3D",
+    "title": "Solutions sur mesure",
+    "line": "Packaging, présentoirs et projets spéciaux, conçus à vos dimensions et produits dans notre atelier à Sfax. Décrivez votre idée : nous vous envoyons un devis.",
+    "primary": "Découvrir les configurateurs",
+    "secondary": "Décrire un projet",
+    "steps": {
+      "title": "Comment ça marche",
+      "items": {
+        "needs": {
+          "title": "Vos besoins",
+          "text": "Décrivez votre produit, vos dimensions et votre quantité."
+        },
+        "design": {
+          "title": "Conception",
+          "text": "Nous préparons le modèle, le plan de découpe et le devis."
+        },
+        "proof": {
+          "title": "Prototype et BAT",
+          "text": "Vous validez un prototype ou une épreuve avant la production."
+        },
+        "production": {
+          "title": "Production et livraison",
+          "text": "Impression, découpe et façonnage dans notre atelier à Sfax."
+        }
+      }
+    },
+    "chooser": {
+      "eyebrow": "Nos configurateurs",
+      "title": "Que souhaitez-vous créer ?",
+      "text": "Les configurateurs 3D arrivent bientôt. En attendant, décrivez votre projet : l'atelier vous répond avec un devis.",
+      "soon": "Bientôt",
+      "waiting": "En attendant, décrivez-le",
+      "boxes": {
+        "tag": "Emballage",
+        "title": "Boîtes & caisses",
+        "text": "Boîte d'expédition, caisse américaine, étui. Taille standard ou sur mesure, aperçu 3D et plan de découpe."
+      },
+      "display": {
+        "tag": "PLV",
+        "title": "Présentoir de sol",
+        "text": "Hauteur, largeur, étages, fronton et visuels : réglez tout et voyez le résultat en 3D."
+      },
+      "other": {
+        "tag": "Sur devis",
+        "title": "Un autre projet",
+        "text": "PLV de comptoir, coffret, stand, habillage… Décrivez votre idée, nous la concevons avec vous.",
+        "cta": "Décrire mon projet"
+      },
+      "featuresLabel": "Bientôt avec les configurateurs",
+      "features": {
+        "preview": "<strong>Aperçu 3D en direct</strong>, vue par vue, boîte ouverte ou fermée",
+        "dieline": "<strong>Plan de découpe</strong> téléchargeable (SVG)",
+        "price": "<strong>Prix indicatif</strong> ou devis rapide de l'atelier"
+      }
+    },
+    "project": {
+      "title": "Votre projet ne rentre dans aucune case ?",
+      "text": "Décrivez-le : nous vous proposons une solution et un devis."
+    },
+    "talk": {
+      "title": "Vous préférez en parler ?",
+      "text": "Appelez le <tel1>{phone1}</tel1> ou le <tel2>{phone2}</tel2>, ou envoyez-nous un message.",
+      "whatsapp": "Écrire sur WhatsApp"
+    },
+    "next": {
+      "title": "Ensuite",
+      "reference": "Vous recevez un numéro de demande, et un récapitulatif par e-mail si vous en donnez un.",
+      "call": "Notre équipe étudie votre projet et vous rappelle.",
+      "quote": "Vous recevez le devis, puis le prototype ou le BAT."
+    },
+    "inspiration": "Inspiration"
   }
 }

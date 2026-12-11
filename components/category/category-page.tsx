@@ -23,6 +23,34 @@ import {
 // "Page introuvable", and `dynamicParams = false` isn't allowed. Unknown paths now reach the
 // [...rest] catch-all, which answers a real 404.
 
+/** Public portfolio items of some categories, featured first, ready for the gallery. */
+export function portfolioGallery(
+  portfolio: Awaited<ReturnType<typeof getPortfolio>>,
+  categories: readonly string[],
+  locale: string,
+) {
+  const categoryLabel = new Map(
+    portfolio.categories.map((c) => [c.slug, localized(c.label, locale)]),
+  );
+  const gallery = portfolio.items
+    .filter((item) => categories.includes(item.category))
+    .sort((a, b) => Number(b.featured) - Number(a.featured))
+    .map((item) => ({
+      file: item.file,
+      width: item.width,
+      height: item.height,
+      alt: localized(item.alt, locale),
+      title: localized(item.title, locale),
+      caption: item.caption ? localized(item.caption, locale) : null,
+      category: item.category,
+      categoryLabel: categoryLabel.get(item.category) ?? item.category,
+    }));
+  return {
+    gallery,
+    categories: [...categoryLabel].map(([slug, label]) => ({ slug, label })),
+  };
+}
+
 export async function categoryMetadata(slug: CategorySlug, locale: string): Promise<Metadata> {
   const t = await getTranslations({ locale: locale as Locale, namespace: "Category" });
   const path = `/${slug}`;
@@ -74,22 +102,7 @@ export async function CategoryPage({ slug, locale }: { slug: CategorySlug; local
     }));
   }
 
-  const categoryLabel = new Map(
-    portfolio.categories.map((c) => [c.slug, localized(c.label, locale)]),
-  );
-  const gallery = portfolio.items
-    .filter((item) => (config.portfolioCategories as readonly string[]).includes(item.category))
-    .sort((a, b) => Number(b.featured) - Number(a.featured))
-    .map((item) => ({
-      file: item.file,
-      width: item.width,
-      height: item.height,
-      alt: localized(item.alt, locale),
-      title: localized(item.title, locale),
-      caption: item.caption ? localized(item.caption, locale) : null,
-      category: item.category,
-      categoryLabel: categoryLabel.get(item.category) ?? item.category,
-    }));
+  const { gallery, categories } = portfolioGallery(portfolio, config.portfolioCategories, locale);
 
   const files = fileRules(products);
   const questions = [
@@ -126,7 +139,7 @@ export async function CategoryPage({ slug, locale }: { slug: CategorySlug; local
       <CategoryProducts slug={slug} cards={cards} />
       <PortfolioSection
         items={gallery}
-        categories={[...categoryLabel].map(([category, label]) => ({ slug: category, label }))}
+        categories={categories}
         title={t(`pages.${slug}.portfolioTitle`)}
       />
       <StepsAndQuestions questions={questions} />
