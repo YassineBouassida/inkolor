@@ -64,11 +64,14 @@ export function ProductForm({
   product,
   catalog,
   price = null,
+  compact = false,
   onSubmit,
 }: {
   product: Product;
   catalog: Catalog;
   price?: ProductPrice;
+  /** Fields only, with the button at the end: no request box (the /sur-mesure form). */
+  compact?: boolean;
   onSubmit: (values: FormValues, context: SubmitContext) => Promise<void> | void;
 }) {
   const t = useTranslations("ProductForm");
@@ -198,7 +201,7 @@ export function ProductForm({
       noValidate
       onSubmit={submit}
       aria-label={t("label", { product: text(product.name) })}
-      className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start"
+      className={cn("grid gap-8", !compact && "lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start")}
     >
       <div className="space-y-7 rounded-2xl border bg-white p-5 sm:p-7">
         {preview && (
@@ -349,30 +352,39 @@ export function ProductForm({
               )}
             </Fragment>
           ))}
+        {compact && (
+          <Button type="submit" disabled={busy} className="h-12 px-6 text-base font-semibold">
+            {submitLabel}
+          </Button>
+        )}
       </div>
 
-      <RequestBox
-        className="hidden lg:sticky lg:top-28 lg:block"
-        preview={preview && <FormatPreview model={preview} artwork={artwork} />}
-        product={product}
-        fields={fields}
-        values={values}
-        catalog={catalog}
-        price={price}
-        reasons={reasons}
-        quote={quote}
-        busy={busy}
-        submitLabel={submitLabel}
-      />
-      {/* Phones: a compact bar that stays above the Appeler / WhatsApp / Devis bar. */}
-      <div className="sticky bottom-14 z-30 -mx-4 flex items-center justify-between gap-3 border-t bg-white px-4 py-3 shadow-[0_-2px_8px_rgb(0_0_0/.06)] lg:hidden">
-        <p className="text-sm font-semibold text-brand-purple">
-          {quote ? t("box.onQuote") : price && formatDinars(price.totalMillimes)}
-        </p>
-        <Button type="submit" disabled={busy} className="h-11 px-5 font-semibold">
-          {submitLabel}
-        </Button>
-      </div>
+      {!compact && (
+        <>
+          <RequestBox
+            className="hidden lg:sticky lg:top-28 lg:block"
+            preview={preview && <FormatPreview model={preview} artwork={artwork} />}
+            product={product}
+            fields={fields}
+            values={values}
+            catalog={catalog}
+            price={price}
+            reasons={reasons}
+            quote={quote}
+            busy={busy}
+            submitLabel={submitLabel}
+          />
+          {/* Phones: a compact bar that stays above the Appeler / WhatsApp / Devis bar. */}
+          <div className="sticky bottom-14 z-30 -mx-4 flex items-center justify-between gap-3 border-t bg-white px-4 py-3 shadow-[0_-2px_8px_rgb(0_0_0/.06)] lg:hidden">
+            <p className="text-sm font-semibold text-brand-purple">
+              {quote ? t("box.onQuote") : price && formatDinars(price.totalMillimes)}
+            </p>
+            <Button type="submit" disabled={busy} className="h-11 px-5 font-semibold">
+              {submitLabel}
+            </Button>
+          </div>
+        </>
+      )}
     </form>
   );
 }
