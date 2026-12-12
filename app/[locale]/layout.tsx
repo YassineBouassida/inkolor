@@ -22,7 +22,19 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
   const t = await getTranslations({ locale, namespace: "Metadata" });
-  return { metadataBase: new URL(siteUrl), title: t("title"), description: t("description") };
+  return {
+    metadataBase: new URL(siteUrl),
+    title: t("title"),
+    description: t("description"),
+    // Shared links: the brand card from opengraph-image.tsx; pages keep their own <title>.
+    openGraph: {
+      siteName: "INK'OLORS",
+      type: "website",
+      locale: locale === "ar" ? "ar_TN" : "fr_TN",
+      alternateLocale: locale === "ar" ? "fr_TN" : "ar_TN",
+    },
+    twitter: { card: "summary_large_image" },
+  };
 }
 
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {

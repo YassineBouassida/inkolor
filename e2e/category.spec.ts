@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { portfolioVisibility } from "./portfolio-data.ts";
 
 // Category landing pages (docs/LANDING.md): /packaging, /grand-format, /etiquettes, /impression.
 
@@ -46,8 +47,11 @@ test("packaging shows the box types of the packaging form", async ({ page }) => 
     "href",
     "/produits/packaging-sur-mesure",
   );
-  // The olive-oil boxes aren't approved for publication yet.
-  await expect(page.getByRole("img", { name: /Terra Delyssa/ })).toHaveCount(0);
+  // Packaging work that isn't approved (or is archived) never shows.
+  const { hidden } = await portfolioVisibility();
+  for (const alt of hidden) {
+    await expect(page.getByRole("img", { name: alt, exact: true })).toHaveCount(0);
+  }
 });
 
 test("the file answer comes from the products' artwork rules", async ({ page }) => {

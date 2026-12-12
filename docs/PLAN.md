@@ -70,6 +70,10 @@ Phases 1 and 2 (about 3.5–5 months before going live).
   back-office link in the shop's email), a daily cron for `pnpm uploads:clean`, at least one admin
   account (it gets the "new request" emails until the recipients setting is filled), 404/500 pages, unapproved
   portfolio photos moved out of `public/` (the site never links them, but their URL still works), legal pages, analytics, all **[À confirmer]** placeholders reviewed with the shop.
+  Done in code (2026-12-12): sitemap, robots, Open Graph brand card, 404 and 500 pages, legal pages,
+  photos moved to private storage (`seed/photos/` → `/media/portfolio`), link and image checker,
+  the placeholder list in `docs/TO-CONFIRM.md`. Left for launch day: `SITE_URL`, the cron, the
+  first admin, analytics (question 17), the review of `docs/TO-CONFIRM.md` with the shop.
 
 ## Phase 2: Sur mesure, 3D configurators (priority)
 
@@ -125,6 +129,11 @@ Blocking for launch are marked ⚠️.
     which can't draw Arabic, so a customer name typed in Arabic shows as "????" (the back office and
     emails are fine). Fix: add `@pdf-lib/fontkit` and embed an Arabic font (Cairo, already used on
     the site); needs approval as a new dependency.
+17. Analytics (owner and shop): none today, and the privacy page says so. A privacy-friendly tool
+    without cookies (Plausible, Umami) needs no consent banner; Google Analytics would need one and
+    a change to the privacy page.
+18. Data protection (shop, with its accountant or lawyer): whether the customer data collected by
+    the forms must be declared to the INPDP (organic law 2004-63), and how long it is kept.
 
 ## How to drive Claude Code with this plan
 

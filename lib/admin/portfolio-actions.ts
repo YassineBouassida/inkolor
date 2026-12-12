@@ -107,9 +107,13 @@ export async function movePortfolioItem(
       .select()
       .from(portfolioItems)
       .where(
-        direction === "up"
-          ? lt(portfolioItems.sortOrder, item.sortOrder)
-          : gt(portfolioItems.sortOrder, item.sortOrder),
+        and(
+          // The neighbour in the list the team sees: archived photos are listed apart.
+          eq(portfolioItems.archived, item.archived),
+          direction === "up"
+            ? lt(portfolioItems.sortOrder, item.sortOrder)
+            : gt(portfolioItems.sortOrder, item.sortOrder),
+        ),
       )
       .orderBy(direction === "up" ? desc(portfolioItems.sortOrder) : asc(portfolioItems.sortOrder))
       .limit(1);

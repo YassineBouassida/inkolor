@@ -218,7 +218,8 @@ export const portfolioItems = mysqlTable(
   "portfolio_items",
   {
     id: id(),
-    // Public image path, e.g. "/portfolio/stickers-ronds-dorure.jpg".
+    // "/media/portfolio/<name>.jpg": a file in private storage (portfolio/), served by that route
+    // to everyone once approved, to the team only before.
     file: varchar("file", { length: 255 }).notNull().unique(),
     category: varchar("category", { length: 50 }).notNull(),
     title: json<Localized>("title").notNull(),

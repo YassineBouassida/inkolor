@@ -28,7 +28,10 @@ describe("previewAllPortfolio", () => {
 });
 
 describe("pickHeroItems", () => {
-  const item = (file: string, featured = false) => ({ file: `/portfolio/${file}.jpg`, featured });
+  const item = (file: string, featured = false) => ({
+    file: `/media/portfolio/${file}.jpg`,
+    featured,
+  });
 
   it("uses the mockup's photos when they are public", () => {
     const items = [
@@ -38,18 +41,18 @@ describe("pickHeroItems", () => {
       item("packaging-etui-huile-olive"),
     ];
     expect(pickHeroItems(items).map((i) => i.file)).toEqual([
-      "/portfolio/packaging-etui-huile-olive.jpg",
-      "/portfolio/covering-vehicule-utilitaire.jpg",
-      "/portfolio/stickers-ronds-dorure.jpg",
+      "/media/portfolio/packaging-etui-huile-olive.jpg",
+      "/media/portfolio/covering-vehicule-utilitaire.jpg",
+      "/media/portfolio/stickers-ronds-dorure.jpg",
     ]);
   });
 
   it("fills the gaps with other public work, featured first", () => {
     const items = [item("atelier"), item("kiosque", true), item("stickers-ronds-dorure")];
     expect(pickHeroItems(items).map((i) => i.file)).toEqual([
-      "/portfolio/stickers-ronds-dorure.jpg",
-      "/portfolio/kiosque.jpg",
-      "/portfolio/atelier.jpg",
+      "/media/portfolio/stickers-ronds-dorure.jpg",
+      "/media/portfolio/kiosque.jpg",
+      "/media/portfolio/atelier.jpg",
     ]);
   });
 });

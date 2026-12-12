@@ -17,9 +17,9 @@ export function isPublicItem(item: Visibility, previewAll = false) {
 // Hero mosaic from docs/LANDING.md: olive-oil boxes (tall), van, gold stickers. Any of them that
 // isn't approved is replaced by another public item, featured first.
 const heroFiles = [
-  "/portfolio/packaging-etui-huile-olive.jpg",
-  "/portfolio/covering-vehicule-utilitaire.jpg",
-  "/portfolio/stickers-ronds-dorure.jpg",
+  "/media/portfolio/packaging-etui-huile-olive.jpg",
+  "/media/portfolio/covering-vehicule-utilitaire.jpg",
+  "/media/portfolio/stickers-ronds-dorure.jpg",
 ];
 
 export function pickHeroItems<T extends { file: string; featured: boolean }>(

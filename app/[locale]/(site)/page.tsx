@@ -20,7 +20,7 @@ import { siteUrl } from "@/lib/site-url";
 
 // Home page, docs/LANDING.md. Section order follows the mockup.
 
-const workshopPhoto = "/portfolio/atelier-decoupe-numerique.jpg";
+const workshopPhoto = "/media/portfolio/atelier-decoupe-numerique.jpg";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;

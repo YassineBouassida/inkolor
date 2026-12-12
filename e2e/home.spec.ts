@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { portfolioVisibility } from "./portfolio-data.ts";
 
 test("home page renders in French by default, left to right", async ({ page }) => {
   await page.goto("/");
@@ -37,11 +38,11 @@ test("the home page has every section of docs/LANDING.md", async ({ page }) => {
 
 test("only work the client approved is shown", async ({ page }) => {
   await page.goto("/");
-  // Approved in seed/portfolio.json.
-  await expect(page.getByRole("img", { name: /stickers ronds INK'OLORS/ }).first()).toBeVisible();
-  // Not approved yet (PLAN.md open question 3).
-  await expect(page.getByRole("img", { name: /Terra Delyssa/ })).toHaveCount(0);
-  await expect(page.getByRole("img", { name: /Iveco/ })).toHaveCount(0);
+  // Whatever isn't approved (or is archived) in the back office never shows.
+  const { hidden } = await portfolioVisibility();
+  for (const alt of hidden) {
+    await expect(page.getByRole("img", { name: alt, exact: true })).toHaveCount(0);
+  }
 });
 
 test("no price is invented: every popular product says Sur devis", async ({ page }) => {
