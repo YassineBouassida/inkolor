@@ -88,7 +88,8 @@ box / floor display in a 3D sur-mesure configurator, upload their artwork, and r
   chosen format, so they follow the form and the back office recomputes them. Never block on them.
   Thumbnails in the browser: pdf.js (`lib/artwork/thumbnails.ts`, loaded only for a PDF).
 - Email: Resend (or SMTP). WhatsApp: `https://wa.me/21622500930` click-to-chat links, no API.
-- 3D (Phase 2): three + @react-three/fiber + @react-three/drei, state in zustand. Box and display
+- 3D (Phase 2): three + @react-three/fiber + @react-three/drei, state in zustand. Read
+  `docs/NOTES-3D.md` first (metres, hinges, printed face, on-demand rendering, snapshots). Box and display
   geometry are pure TypeScript in `lib/box/` and `lib/display/` (no React), shared by the 3D view,
   the SVG/PDF dieline and the server.
 - Tests: Vitest (units: form schema → zod, pricing, box geometry, SVG snapshots), Playwright (main user flows + screenshots).
