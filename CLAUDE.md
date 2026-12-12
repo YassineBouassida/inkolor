@@ -89,7 +89,9 @@ box / floor display in a 3D sur-mesure configurator, upload their artwork, and r
   Thumbnails in the browser: pdf.js (`lib/artwork/thumbnails.ts`, loaded only for a PDF).
 - Email: Resend (or SMTP). WhatsApp: `https://wa.me/21622500930` click-to-chat links, no API.
 - 3D (Phase 2): three + @react-three/fiber + @react-three/drei, state in zustand. Read
-  `docs/NOTES-3D.md` first (metres, hinges, printed face, on-demand rendering, snapshots). Box and display
+  `docs/NOTES-3D.md` first (metres, hinges, printed face, on-demand rendering, snapshots). Box models
+  are panel trees in `lib/box/models/` (sizes as formulas of L, W, H, t); `pnpm box:dieline <model> L W H [t]`
+  writes a 1:1 SVG and PDF into `dielines/` for test prints. Box and display
   geometry are pure TypeScript in `lib/box/` and `lib/display/` (no React), shared by the 3D view,
   the SVG/PDF dieline and the server.
 - Tests: Vitest (units: form schema → zod, pricing, box geometry, SVG snapshots), Playwright (main user flows + screenshots).

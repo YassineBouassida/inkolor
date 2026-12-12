@@ -16,6 +16,8 @@ const eslintConfig = defineConfig([
   ...nextTs,
   {
     files: ["**/*.{ts,tsx}"],
+    // Box and display geometry name panels "left-in", "right-top"…: not CSS, no layout to flip.
+    ignores: ["lib/box/**", "lib/display/**"],
     rules: {
       "no-restricted-syntax": [
         "error",

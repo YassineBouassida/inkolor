@@ -50,3 +50,6 @@ next-env.d.ts
 /blob-report/
 /playwright/.cache/
 /.screens/
+
+# pnpm box:dieline output
+/dielines/

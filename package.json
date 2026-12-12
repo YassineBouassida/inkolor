@@ -19,7 +19,8 @@
     "db:seed": "node --env-file-if-exists=.env.local db/seed.ts",
     "user:create": "node --env-file-if-exists=.env.local db/create-user.ts",
     "uploads:clean": "node --env-file-if-exists=.env.local db/clean-uploads.ts",
-    "screens": "node --env-file-if-exists=.env.local scripts/screens.ts"
+    "screens": "node --env-file-if-exists=.env.local scripts/screens.ts",
+    "box:dieline": "node scripts/dieline.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "7.0.10",
