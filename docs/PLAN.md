@@ -79,7 +79,7 @@ Phases 1 and 2 (about 3.5–5 months before going live).
 
 Full spec: `docs/SUR-MESURE.md`. Stack additions: `three`, `@react-three/fiber`, `@react-three/drei`, `zustand`, `pdfkit` (dieline PDF).
 
-- [ ] **P2.1 3D warm-up.** A `/dev/3d` playground: one cardboard panel with a texture, one hinge animated by a slider, CameraControls presets, snapshot to PNG. Write down in `docs/NOTES-3D.md` what was learned (units, pivots, textures). *(The developer is new to Three.js: keep this small and explicit.)*
+- [x] **P2.1 3D warm-up.** A `/dev/3d` playground: one cardboard panel with a texture, one hinge animated by a slider, CameraControls presets, snapshot to PNG. Write down in `docs/NOTES-3D.md` what was learned (units, pivots, textures). *(The developer is new to Three.js: keep this small and explicit.)*
 - [ ] **P2.2 Box geometry + dieline.** `lib/box/`: panel-tree models for `mailer-0427`, `rsc-0201`, `etui-tuck`; `layoutFlat`, `dieline`, `toSVG`, `toPDF`.
   *Done when:* unit + SVG snapshot tests pass; the shop prints one dieline per model at 1:1 and confirms it folds.
 - [ ] **P2.3 3D folding box.** R3F viewer built from the same model: fold slider (à plat → fermée → ouverte), kraft/white materials inside and outside, camera presets, "Plan de découpe" tab with SVG download, PNG snapshot.
