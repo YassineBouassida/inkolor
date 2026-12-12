@@ -858,5 +858,36 @@
         }
       }
     }
+  },
+  "BoxViewer": {
+    "label": "Aperçu de la boîte",
+    "tabs": {
+      "view3d": "3D",
+      "dieline": "Plan de découpe"
+    },
+    "fold": "Pliage",
+    "flat": "À plat",
+    "closed": "Fermée",
+    "open": "Ouverte",
+    "presets": {
+      "label": "Vues",
+      "threeQuarter": "Vue 3/4",
+      "top": "Dessus",
+      "front": "Face avant",
+      "back": "Arrière",
+      "left": "Gauche",
+      "right": "Droite",
+      "inside": "Intérieur"
+    },
+    "hintMouse": "Glissez pour tourner · molette pour zoomer",
+    "hintTouch": "Glissez pour tourner · pincez pour zoomer",
+    "snapshot": "Capture PNG",
+    "snapshotAlt": "Capture de la boîte",
+    "snapshotDownload": "Télécharger la capture",
+    "dielineAlt": "Plan de découpe de la boîte",
+    "dielineDownload": "Télécharger le plan (SVG)",
+    "zoomIn": "Agrandir le plan",
+    "zoomOut": "Réduire le plan",
+    "dielineNote": "Schéma indicatif : le tracé de production est validé par l'atelier."
   }
 }

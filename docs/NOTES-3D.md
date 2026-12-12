@@ -94,3 +94,22 @@ for someone new to Three.js. Read it before the box and display configurators (P
   `--use-angle=swiftshader --enable-unsafe-swiftshader` (`e2e/three.spec.ts`).
 - Look at every camera preset and fold state before calling 3D work done: a wrong angle sign or a
   mirrored texture only shows on screen.
+
+## Folding a whole box (P2.3)
+
+- `lib/box/fold3d.ts` computes every panel's matrix without React, so the folding is tested
+  (`fold3d.test.ts`: flat = one board thick, closed = the box's outer size, the lid rises when
+  open). `components/box/box-mesh.tsx` only places meshes with those matrices
+  (`matrixAutoUpdate={false}`).
+- The blank folds in its own plane ("flat space": x, y on the board, z out of it; the board fills
+  z ∈ [−t, 0], so the printed outside is the −z face, material index 5). One matrix per panel:
+  parent · move to the hinge · turn · move the child's hinge to its origin.
+- Which way is "up" for each hinge: `top` turns around +x, `bottom` around −x, `left` around +y,
+  `right` around −y; a positive fold angle always lifts the panel towards +z.
+- A tube of walls (RSC, étui) closes lying on one wall: `uprightRotation` stands it up and turns
+  its front towards the viewer once closed.
+- Framing: compute the distance from the bounding sphere and the field of view
+  (`r / sin(fov / 2)`), then `setTarget` + `dollyTo`. Don't use camera-controls' `fitToBox` to
+  re-frame: it also snaps the angle to the nearest side (a flat blank ends up seen edge-on).
+- Check every model at fold 0, 0.5, 1 (and 2 with a lid) and every preset in screenshots: a
+  wrong axis sign looks fine in tests that only measure sizes.
