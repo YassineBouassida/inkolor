@@ -61,7 +61,9 @@ Phases 1 and 2 (about 3.5–5 months before going live).
 - [x] **P1.9 Artwork upload.** Presigned upload, pdf.js thumbnail, server checks (type, page size vs trim + bleed, page count, image DPI) shown as badges. Never blocks.
 - [x] **P1.10 Quote requests.** From a product form, the contact form, and the **generic custom-job form** (`projet-sur-mesure`). Reference number, emails to customer and shop, "Continuer sur WhatsApp" with a prefilled message. Rate limit + honeypot. Data model from `docs/SUR-MESURE.md` §5 so configurators plug in later.
 - [x] **P1.11 Page `/sur-mesure` (first version).** Hero, 4 steps, chooser cards for the two configurators marked "Bientôt" (link to the generic form for now), generic form, inspiration photos (`docs/SUR-MESURE.md` §1).
-- [ ] **P1.12 Back office v1** (`docs/BACK-OFFICE.md`): dashboard, **Demandes de devis** (list, detail, price lines, **PDF quote** + email, status, internal notes), Réalisations, Produits (enable/disable, edit labels), Clients, Paramètres, Utilisateurs, audit log. Usable on a phone.
+- [x] **P1.12 Back office v1** (`docs/BACK-OFFICE.md`): dashboard, **Demandes de devis** (list, detail, price lines, **PDF quote** + email, status, internal notes), Réalisations, Produits (enable/disable, edit labels), Clients, Paramètres, Utilisateurs, audit log. Usable on a phone.
+  Later: drag-and-drop order (up / down buttons now), editing form options from the admin (seed
+  for now), notes on customers, the optional 8:00 summary email; Arabic in the PDF (open question 16).
 - [ ] **P1.13 Launch checks.** SEO (titles, meta, sitemap, robots, JSON-LD; the home page's Open Graph
   image from LANDING.md uses the packaging photo, so it waits for that client's approval; `SITE_URL`
   set to the real domain, or canonical links point at localhost; it is also the base of the
@@ -119,6 +121,10 @@ Blocking for launch are marked ⚠️.
 14. Quote PDF: matricule fiscal, bank details text, validity period, general conditions.
 15. Footer colour (for the owner, not the shop): BRAND.md and LANDING.md say dark purple `#4A1052`; the mockups
     use `#6C1878` for the footer and `#4A1052` only for the top bar. Docs win until decided.
+16. Quote PDF in Arabic script (for the owner, not the shop): the PDF uses the standard PDF fonts,
+    which can't draw Arabic, so a customer name typed in Arabic shows as "????" (the back office and
+    emails are fine). Fix: add `@pdf-lib/fontkit` and embed an Arabic font (Cairo, already used on
+    the site); needs approval as a new dependency.
 
 ## How to drive Claude Code with this plan
 

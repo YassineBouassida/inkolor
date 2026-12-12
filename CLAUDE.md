@@ -41,9 +41,21 @@ box / floor display in a 3D sur-mesure configurator, upload their artwork, and r
   (safe to rerun). Dev runs MariaDB 10.4: no `JSON_ARRAYAGG` or `LATERAL`, so Drizzle relational
   queries with `with:` fail. Use joins. JSON columns use the `json()` helper in `db/schema.ts`.
 - Auth: Better Auth (email + magic link; phone field on profile). Admin role for the shop.
-  Config in `lib/auth.ts`; no self sign-up, accounts come from `pnpm user:create` (until P1.12).
-  The proxy only checks that a session cookie exists: every back-office page and server action
-  must call `requireSession()` (`lib/session.ts`) and check `canUseBackOffice()` (`lib/roles.ts`).
+  Config in `lib/auth.ts`; no self sign-up: the team is invited from /admin/utilisateurs (or
+  `pnpm user:create` for the first admin).
+  The proxy only checks that a session cookie exists: every back-office page calls
+  `requireBackOffice()` and every server action `backOfficeAction()` (`lib/admin/guard.ts`, with
+  `{ adminOnly: true }` for admin screens). A layout doesn't protect the pages under it.
+- Back office (`app/[locale]/admin`, `lib/admin/`): French only. Its text is in
+  `messages/back-office.fr.json`, read through `bt()` (`lib/admin/i18n.ts`), not next-intl, so public
+  pages never load it; `/ar/admin/…` redirects to `/admin/…`. Every change goes through
+  `logAction()` (audit log, shown as timelines and the Journal). Nothing is deleted: archive.
+  Products and portfolio texts edited there get `schema_edited_at` / `texts_edited_at`, and
+  `pnpm db:seed` then leaves them alone. Uploaded portfolio photos live in private storage and are
+  served by `/media/portfolio/<name>` (public only once approved).
+- e2e tests that need a session use `loginAs()` (`e2e/login.ts`); test data is named "E2E …" and
+  removed by `e2e/cleanup.ts`. Never change real records (approvals, settings, products) in a test
+  without putting them back exactly.
 - i18n: next-intl. Locales: `fr` (default), `ar` (RTL, `dir="rtl"`). Every UI string is in message files.
   Always import `Link` from `@/i18n/navigation`, never `next/link`: it turns prefetching off, because
   Next 16 prefetches the rewritten unprefixed French URLs in an endless loop.

@@ -13,6 +13,12 @@ const productPath = /^(?:\/(ar))?\/produits\/([^/]+)\/?$/;
 export default async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const adminLocale = backOfficeLocale(pathname);
+  // The back office is in French only: "/ar/admin/…" opens "/admin/…".
+  if (adminLocale && adminLocale !== routing.defaultLocale) {
+    const url = request.nextUrl.clone();
+    url.pathname = pathname.slice(adminLocale.length + 1);
+    return NextResponse.redirect(url);
+  }
   // Quick check only (is there a session cookie at all?). Back-office pages verify the session
   // and the role themselves.
   if (adminLocale && !getSessionCookie(request)) {

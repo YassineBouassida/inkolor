@@ -1,0 +1,79 @@
+import { formatDinars } from "@/lib/money";
+import { bt } from "./i18n";
+
+// Audit log entries in plain French, for a request's timeline and the global Journal.
+
+export function actionText(
+  entityType: string,
+  action: string,
+  data: Record<string, unknown> | null,
+) {
+  const value = (key: string) => (data?.[key] == null ? "" : String(data[key]));
+  const status = (key: string) => bt(`status.${value(key) as "new"}`);
+  const role = (key: string) => bt(`role.${(value(key) || "staff") as "staff"}`);
+
+  if (entityType === "quote") {
+    switch (action) {
+      case "created":
+        return bt("quote.timeline.created", { reference: value("reference") });
+      case "status_changed":
+        return bt("quote.timeline.status_changed", { from: status("from"), to: status("to") });
+      case "assigned":
+        return bt("quote.timeline.assigned", { to: value("to") || bt("quotes.unassigned") });
+      case "lines_changed":
+        return bt("quote.timeline.lines_changed", {
+          total: formatDinars(Number(data?.totalHt ?? 0)),
+        });
+      case "quote_emailed":
+        return bt("quote.timeline.quote_emailed", { to: value("to") });
+      case "notes_changed":
+      case "archived":
+      case "unarchived":
+      case "quote_pdf":
+      case "quote_accepted":
+        return bt(`quote.timeline.${action}`);
+    }
+  }
+  if (entityType === "setting" && action === "updated") {
+    return bt("journal.actions.setting_updated", { key: value("key") });
+  }
+  if (entityType === "user") {
+    switch (action) {
+      case "invited":
+      case "reinvited":
+        return bt(`journal.actions.user_${action}`, { email: value("email"), role: role("role") });
+      case "role_changed":
+        return bt("journal.actions.user_role_changed", { from: role("from"), to: role("to") });
+      case "deactivated":
+      case "reactivated":
+        return bt(`journal.actions.user_${action}`);
+    }
+  }
+  if (entityType === "product") {
+    switch (action) {
+      case "enabled":
+      case "disabled":
+        return bt(`journal.actions.product_${action}`);
+      case "texts_changed":
+        return bt("journal.actions.product_texts_changed", { version: value("version") });
+    }
+  }
+  if (entityType === "portfolio") {
+    switch (action) {
+      case "created":
+      case "texts_changed":
+      case "approved":
+      case "unapproved":
+      case "featured":
+      case "unfeatured":
+      case "archived":
+      case "unarchived":
+      case "moved":
+        return bt(`journal.actions.portfolio_${action}`);
+    }
+  }
+  if (entityType === "customers" && action === "exported") {
+    return bt("journal.actions.customers_exported", { count: value("count") });
+  }
+  return `${entityType} · ${action}`;
+}

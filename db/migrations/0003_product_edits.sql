@@ -1,0 +1,1 @@
+ALTER TABLE `products` ADD `schema_edited_at` datetime(3);

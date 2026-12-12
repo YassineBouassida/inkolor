@@ -1,6 +1,6 @@
-import { eq, inArray, like } from "drizzle-orm";
+import { and, eq, inArray, like } from "drizzle-orm";
 import { db } from "../db/index.ts";
-import { quoteRequests, uploads } from "../db/schema.ts";
+import { auditLog, portfolioItems, quoteRequests, uploads } from "../db/schema.ts";
 import { deleteFile } from "../lib/storage/local.ts";
 
 /**
@@ -28,5 +28,21 @@ export async function removeE2eQuotes() {
     await deleteFile(file.storageKey);
     await db.delete(uploads).where(eq(uploads.id, file.id));
   }
+  await db
+    .delete(auditLog)
+    .where(and(eq(auditLog.entityType, "quote"), inArray(auditLog.entityId, ids.map(String))));
   await db.delete(quoteRequests).where(inArray(quoteRequests.id, ids));
+}
+
+/** Deletes the test portfolio photos (title "E2E …"), their files and journal entries. */
+export async function removeE2ePortfolio() {
+  const items = await db.select().from(portfolioItems);
+  for (const item of items.filter((row) => row.title.fr.startsWith("E2E"))) {
+    const name = item.file.replace("/media/portfolio/", "");
+    if (name !== item.file) await deleteFile(`portfolio/${name}`);
+    await db
+      .delete(auditLog)
+      .where(and(eq(auditLog.entityType, "portfolio"), eq(auditLog.entityId, String(item.id))));
+    await db.delete(portfolioItems).where(eq(portfolioItems.id, item.id));
+  }
 }

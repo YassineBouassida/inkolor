@@ -20,6 +20,7 @@ import { normalizePhone, whatsappHref } from "@/lib/shop";
 import { getSiteData } from "@/lib/site-data";
 import { siteUrl } from "@/lib/site-url";
 import { createQuoteRequest, quoteRecipients } from "./create";
+import { summaryWords } from "./words";
 import { customerQuoteEmail, shopQuoteEmail } from "./emails";
 
 // Public quote forms (docs/PLAN.md P1.10): a product's form (or the generic custom-job form,
@@ -92,17 +93,7 @@ async function checkContact(raw: unknown, extra: ContactField[] = []): Promise<C
 }
 
 function summary(product: Product, catalog: Catalog, values: FormValues, locale: Locale) {
-  const t = createTranslator({ locale, messages: messages[locale] });
-  return configurationSummary(product, catalog, values, locale, {
-    yes: t("Product.words.yes"),
-    no: t("Product.words.no"),
-    files: (count) => t("Product.words.files", { count }),
-    units: {
-      mm: t("ProductForm.units.mm"),
-      cm: t("ProductForm.units.cm"),
-      pieces: t("ProductForm.units.pieces"),
-    },
-  });
+  return configurationSummary(product, catalog, values, locale, summaryWords(locale));
 }
 
 type Request = {
