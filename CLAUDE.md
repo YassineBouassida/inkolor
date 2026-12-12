@@ -51,11 +51,15 @@ box / floor display in a 3D sur-mesure configurator, upload their artwork, and r
   pages never load it; `/ar/admin/…` redirects to `/admin/…`. Every change goes through
   `logAction()` (audit log, shown as timelines and the Journal). Nothing is deleted: archive.
   Products and portfolio texts edited there get `schema_edited_at` / `texts_edited_at`, and
-  `pnpm db:seed` then leaves them alone. Uploaded portfolio photos live in private storage and are
-  served by `/media/portfolio/<name>` (public only once approved).
+  `pnpm db:seed` then leaves them alone.
+- Portfolio photos are never in `public/`: seeded ones come from `seed/photos/` (copied into private
+  storage by `pnpm db:seed`), uploaded ones from the back office. `/media/portfolio/<name>` serves
+  them to everyone once approved, to the team only before.
 - e2e tests that need a session use `loginAs()` (`e2e/login.ts`); test data is named "E2E …" and
   removed by `e2e/cleanup.ts`. Never change real records (approvals, settings, products) in a test
-  without putting them back exactly.
+  without putting them back exactly, and don't assume the seed's approvals: read them
+  (`e2e/portfolio-data.ts`). The shop changes them in the back office.
+- Placeholders still waiting for the shop: `docs/TO-CONFIRM.md` (update it when adding one).
 - i18n: next-intl. Locales: `fr` (default), `ar` (RTL, `dir="rtl"`). Every UI string is in message files.
   Always import `Link` from `@/i18n/navigation`, never `next/link`: it turns prefetching off, because
   Next 16 prefetches the rewritten unprefixed French URLs in an endless loop.

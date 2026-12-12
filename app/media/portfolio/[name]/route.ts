@@ -12,7 +12,8 @@ import { readFileBytes } from "@/lib/storage";
 
 export async function GET(_request: Request, { params }: RouteContext<"/media/portfolio/[name]">) {
   const { name } = await params;
-  if (!/^[0-9a-f-]{36}\.jpg$/.test(name)) return new Response(null, { status: 404 });
+  // Seeded photos keep their readable names; uploads are UUIDs.
+  if (!/^[a-z0-9-]+\.jpg$/.test(name)) return new Response(null, { status: 404 });
   const [item] = await db
     .select({ clientApproved: portfolioItems.clientApproved, archived: portfolioItems.archived })
     .from(portfolioItems)

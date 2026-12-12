@@ -184,6 +184,12 @@ export function portfolioRows(portfolio: PortfolioSeed) {
     "portfolio file",
   );
   const categories = new Set(portfolio.categories.map((c) => c.slug));
+  for (const item of portfolio.items) {
+    // A photo in seed/photos, served by /media/portfolio (never from public/).
+    if (!/^\/media\/portfolio\/[a-z0-9-]+\.jpg$/.test(item.file)) {
+      throw new Error(`Portfolio item ${item.file} must be /media/portfolio/<name>.jpg`);
+    }
+  }
   const items = portfolio.items.map((item, index): typeof portfolioItems.$inferInsert => {
     if (!categories.has(item.category)) {
       throw new Error(`Portfolio item ${item.file} has unknown category ${item.category}`);

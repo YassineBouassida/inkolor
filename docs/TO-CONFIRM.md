@@ -1,0 +1,47 @@
+# What the shop still has to confirm
+
+Every "[À confirmer]" placeholder visible on the site or in the quote PDF, sorted by how it gets
+fixed. Go through it with the shop before launch (PLAN.md, P1.13). The open questions in PLAN.md
+say *why* each one is missing; this list says *where* it shows.
+
+## 1. The shop can fill these in itself: back office → Paramètres
+
+| What | Shows on | Today |
+|---|---|---|
+| Street address | Top of the contact section, footer, Mentions légales | "[rue à confirmer]" |
+| Opening hours (FR and AR) | Contact section, footer | "[à confirmer]" |
+| Shop email | Contact section, Mentions légales, Confidentialité | "[à confirmer]" |
+| Social links (Facebook, Instagram…) | Footer (hidden while empty) | none |
+| Who gets the "new request" emails | Emails | every active admin |
+| Quote PDF: validity, delays, payment, conditions, legal footer (matricule fiscal, RIB) | Every quote PDF | "[À confirmer par l'atelier]" (validity: 30 days) |
+
+## 2. Texts to change in the code (messages/fr.json and messages/ar.json)
+
+Give the developer the answer; the Arabic needs the same change.
+
+| Key | Shows on | Placeholder |
+|---|---|---|
+| `Home.hero.points.pickup` | Home hero | "[livraison à confirmer]" |
+| `Home.steps.items.receive.text` | Home and category steps | "[zones à confirmer]" |
+| `Home.workshop.machines` | Home, L'atelier | "[Liste des machines à confirmer]" |
+| `Home.faq.items.delays.a` | Home FAQ | delays |
+| `Home.faq.items.payment.a` | Home FAQ | "espèces, virement, D17, carte…" |
+| `Home.faq.items.delivery.a` | Home FAQ | delivery outside Sfax |
+| `Home.contact.mapPlaceholder` | Contact section | the map waits for the street address |
+| `Category.faq.delays.a` | Every category page and product page FAQ | delays |
+| `Category.faq.minimum.a` | Packaging FAQ | minimum quantity |
+| `Legal.legalNotice.sections.publisher.body` | Mentions légales | legal form, matricule fiscal / RNE, publication manager |
+| `Legal.legalNotice.sections.hosting.body` | Mentions légales | host's name and address (known once hosting is chosen) |
+| `Legal.privacy.sections.recipients.body` | Confidentialité | host's name |
+| `Legal.privacy.sections.retention.body` | Confidentialité | how long requests and files are kept |
+
+## 3. Data and decisions (seed files or the owner)
+
+- Products, papers, formats and finishes really offered: `seed/products.json` (open question 4).
+- Client approval for each portfolio photo: back office → Réalisations (open question 3). The
+  home page share image (Open Graph) uses the packaging photo once its client agrees; until then
+  it is a plain brand card.
+- Sur mesure sizes and prices: `seed/configurator.json` (open question 13, Phase 2).
+- Analytics: which tool, if any (open question 17). The privacy page says there is none today.
+- Data protection: whether the shop must declare its customer data to the INPDP (open question 18).
+- Arabic copy review by a native speaker (open question 10), legal pages included.

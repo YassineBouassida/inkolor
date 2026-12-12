@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { portfolioVisibility } from "./portfolio-data.ts";
 
 // /realisations: every public job, never unapproved client work (docs/BRAND.md, Photos).
 
@@ -8,13 +9,13 @@ test("the portfolio page shows approved client work only", async ({ page }) => {
   await expect(page).toHaveTitle("Nos réalisations | INK'OLORS");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nos réalisations");
 
-  // Approved in seed/portfolio.json.
-  await expect(
-    page.getByRole("button", { name: "Agrandir : Stickers ronds avec dorure" }),
-  ).toBeVisible();
-  // Not approved yet.
-  for (const name of [/Terra Delyssa/, /Iveco/, /Jufré/, /Damascino/]) {
-    await expect(page.getByRole("img", { name })).toHaveCount(0);
+  // The approvals as they are in the back office now.
+  const { shown, hidden } = await portfolioVisibility();
+  for (const title of shown) {
+    await expect(page.getByRole("button", { name: `Agrandir : ${title}` })).toBeVisible();
+  }
+  for (const alt of hidden) {
+    await expect(page.getByRole("img", { name: alt, exact: true })).toHaveCount(0);
   }
   // The workshop photo is approved but isn't client work: it stays on the home page.
   await expect(page.getByRole("img", { name: /table numérique/ })).toHaveCount(0);

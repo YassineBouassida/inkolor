@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { isDeepStrictEqual } from "node:util";
 import { eq, sql } from "drizzle-orm";
 import { db, pool } from "./index.ts";
@@ -21,6 +22,7 @@ import {
   type ShopSeed,
   type SeedSettings,
 } from "./seed-data.ts";
+import { deleteFile, fileSize, writeBytes } from "../lib/storage/local.ts";
 
 // `pnpm db:seed` imports seed/*.json. Safe to run again: it updates what the seed files describe
 // and leaves alone what the shop manages in the admin (enabled/archived/approved flags, featured,
@@ -120,6 +122,13 @@ await db.transaction(async (tx) => {
       .onDuplicateKeyUpdate({ set: { activities, hint, whiteAvailable, sortOrder } });
   }
 
+  // Photos used to be in public/portfolio: rows from then get their new address (once).
+  for (const item of portfolio.items) {
+    await tx
+      .update(portfolioItems)
+      .set({ file: item.file })
+      .where(eq(portfolioItems.file, item.file.replace("/media/portfolio/", "/portfolio/")));
+  }
   const editedItems = new Set(
     (await tx.select().from(portfolioItems))
       .filter((item) => item.textsEditedAt)
@@ -141,12 +150,26 @@ await db.transaction(async (tx) => {
   await seedSettings(tx, configSettings, configurator.configSettings);
 });
 
+// Portfolio photos: seed/photos/<name> → private storage (portfolio/<name>), served by
+// /media/portfolio/<name> once approved. Copied when missing or changed.
+let photosCopied = 0;
+for (const item of portfolio.items) {
+  const name = item.file.replace("/media/portfolio/", "");
+  const bytes = new Uint8Array(await readFile(new URL(`../seed/photos/${name}`, import.meta.url)));
+  const key = `portfolio/${name}`;
+  const size = await fileSize(key);
+  if (size === bytes.length) continue;
+  if (size !== null) await deleteFile(key);
+  await writeBytes(key, bytes);
+  photosCopied++;
+}
+
 console.log(
   [
     `products: ${catalog.products.length} (${counts.products} new, ${counts.productVersions} new versions)`,
     `configurator models: ${configurator.models.length} (${counts.models} new, ${counts.modelVersions} new versions)`,
     `box sizes: ${configurator.sizes.length}`,
-    `portfolio items: ${portfolio.items.length}`,
+    `portfolio items: ${portfolio.items.length} (${photosCopied} photos copied to storage)`,
     ...(counts.keptEdits.length
       ? [`kept back-office edits (seed differs): ${counts.keptEdits.join(", ")}`]
       : []),

@@ -10,7 +10,7 @@
   ],
   "items": [
     {
-      "file": "/portfolio/packaging-etui-huile-olive.jpg",
+      "file": "/media/portfolio/packaging-etui-huile-olive.jpg",
       "category": "packaging",
       "title": { "fr": "Étuis pour huile d'olive premium", "ar": "علب لزيت الزيتون الممتاز" },
       "caption": { "fr": "Étuis carton imprimés en quadri pour bouteilles d'huile d'olive, avec base noire.", "ar": "علب كرتونية مطبوعة بالألوان الأربعة لقوارير زيت الزيتون، بقاعدة سوداء." },
@@ -21,7 +21,7 @@
       "width": 500, "height": 695
     },
     {
-      "file": "/portfolio/covering-vehicule-utilitaire.jpg",
+      "file": "/media/portfolio/covering-vehicule-utilitaire.jpg",
       "category": "grand-format",
       "title": { "fr": "Covering d'un véhicule utilitaire", "ar": "تغليف شاحنة خفيفة" },
       "caption": { "fr": "Habillage complet d'un fourgon aux couleurs d'une marque d'huile d'olive.", "ar": "تغليف كامل لشاحنة بألوان علامة لزيت الزيتون." },
@@ -32,7 +32,7 @@
       "width": 684, "height": 863
     },
     {
-      "file": "/portfolio/stickers-ronds-dorure.jpg",
+      "file": "/media/portfolio/stickers-ronds-dorure.jpg",
       "category": "etiquettes",
       "title": { "fr": "Stickers ronds avec dorure", "ar": "ملصقات دائرية مذهبة" },
       "caption": { "fr": "Étiquettes rondes transparentes avec dorure à chaud, découpées à la forme.", "ar": "ملصقات دائرية شفافة بتذهيب ساخن، مقصوصة حسب الشكل." },
@@ -43,7 +43,7 @@
       "width": 501, "height": 808
     },
     {
-      "file": "/portfolio/plv-presentoir-comptoir-carton.jpg",
+      "file": "/media/portfolio/plv-presentoir-comptoir-carton.jpg",
       "category": "plv",
       "title": { "fr": "Présentoir de comptoir en carton", "ar": "حامل عرض كرتوني للمنضدة" },
       "caption": { "fr": "PLV de comptoir à trois niveaux avec découpes pour les produits.", "ar": "وسيلة عرض للمنضدة بثلاث درجات مع فتحات للمنتجات." },
@@ -54,7 +54,7 @@
       "width": 740, "height": 900
     },
     {
-      "file": "/portfolio/catalogue-couverture-rigide.jpg",
+      "file": "/media/portfolio/catalogue-couverture-rigide.jpg",
       "category": "impression",
       "title": { "fr": "Catalogue à couverture rigide", "ar": "كتالوج بغلاف صلب" },
       "caption": { "fr": "Catalogue produits format paysage, couverture cartonnée, impression haute définition.", "ar": "كتالوج منتجات بشكل أفقي، غلاف مقوى، طباعة عالية الدقة." },
@@ -65,7 +65,7 @@
       "width": 680, "height": 755
     },
     {
-      "file": "/portfolio/habillage-kiosque-grand-format.jpg",
+      "file": "/media/portfolio/habillage-kiosque-grand-format.jpg",
       "category": "grand-format",
       "title": { "fr": "Habillage d'un kiosque", "ar": "تغليف كشك" },
       "caption": { "fr": "Adhésifs grand format posés sur un kiosque modulaire.", "ar": "لاصقات كبيرة الحجم مركبة على كشك معياري." },
@@ -76,7 +76,7 @@
       "width": 747, "height": 609
     },
     {
-      "file": "/portfolio/menus-restaurant-simili-cuir.jpg",
+      "file": "/media/portfolio/menus-restaurant-simili-cuir.jpg",
       "category": "impression",
       "title": { "fr": "Menus de restaurant", "ar": "قوائم طعام لمطعم" },
       "caption": { "fr": "Couvertures de menus en simili-cuir avec marquage blanc et visserie.", "ar": "أغلفة قوائم من الجلد الصناعي مع طباعة بيضاء ومسامير." },
@@ -87,7 +87,7 @@
       "width": 506, "height": 864
     },
     {
-      "file": "/portfolio/packaging-boite-bouteille-poignee.jpg",
+      "file": "/media/portfolio/packaging-boite-bouteille-poignee.jpg",
       "category": "packaging",
       "title": { "fr": "Boîte bouteille avec poignée", "ar": "علبة قارورة بمقبض" },
       "caption": { "fr": "Boîte pliante blanche avec poignée intégrée, logo imprimé.", "ar": "علبة بيضاء قابلة للطي بمقبض مدمج وشعار مطبوع." },
@@ -98,7 +98,7 @@
       "width": 478, "height": 819
     },
     {
-      "file": "/portfolio/plv-habillage-gondole.jpg",
+      "file": "/media/portfolio/plv-habillage-gondole.jpg",
       "category": "plv",
       "title": { "fr": "Habillage de gondole", "ar": "تزيين رف عرض" },
       "caption": { "fr": "Fronton et joues imprimés pour un linéaire de produits de beauté.", "ar": "واجهة وجوانب مطبوعة لرف منتجات تجميل." },
@@ -109,7 +109,7 @@
       "width": 649, "height": 872
     },
     {
-      "file": "/portfolio/signaletique-logo-relief-accueil.jpg",
+      "file": "/media/portfolio/signaletique-logo-relief-accueil.jpg",
       "category": "signaletique",
       "title": { "fr": "Logo en relief pour un accueil", "ar": "شعار بارز لمكتب استقبال" },
       "caption": { "fr": "Lettres en relief fixées sur un mur d'accueil.", "ar": "حروف بارزة مثبتة على جدار الاستقبال." },
@@ -120,7 +120,7 @@
       "width": 508, "height": 295
     },
     {
-      "file": "/portfolio/atelier-decoupe-numerique.jpg",
+      "file": "/media/portfolio/atelier-decoupe-numerique.jpg",
       "category": "atelier",
       "title": { "fr": "Découpe numérique à l'atelier", "ar": "القص الرقمي في الورشة" },
       "caption": { "fr": "Table de découpe numérique en action sur une planche de packaging imprimée.", "ar": "طاولة قص رقمي أثناء العمل على لوح تغليف مطبوع." },

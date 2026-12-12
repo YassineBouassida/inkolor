@@ -793,5 +793,70 @@
     "invalidTitle": "Lien invalide",
     "invalidText": "Ce lien a expiré ou n'est pas valide. Contactez l'atelier pour en recevoir un nouveau.",
     "whatsapp": "Une question ? Écrivez-nous sur WhatsApp"
+  },
+  "ServerError": {
+    "title": "Une erreur est survenue",
+    "text": "La page n'a pas pu s'afficher. Réessayez dans un instant ; si le problème continue, appelez-nous ou écrivez-nous sur WhatsApp.",
+    "retry": "Réessayer",
+    "home": "Retour à l'accueil"
+  },
+  "Legal": {
+    "updated": "Dernière mise à jour : {date}",
+    "legalNotice": {
+      "metaTitle": "Mentions légales | INK'OLORS",
+      "title": "Mentions légales",
+      "sections": {
+        "publisher": {
+          "title": "Éditeur du site",
+          "body": "INK'OLORS, imprimerie à {city} ({postalCode}), Tunisie.\nAdresse : {street}.\nForme juridique et identifiant unique (matricule fiscal / RNE) : [À confirmer par l'atelier].\nResponsable de la publication : [À confirmer par l'atelier]."
+        },
+        "contact": {
+          "title": "Nous contacter",
+          "body": "Téléphone : {phones}.\nE-mail : {email}."
+        },
+        "hosting": {
+          "title": "Hébergement",
+          "body": "Hébergeur du site et adresse : [À confirmer par l'atelier]."
+        },
+        "content": {
+          "title": "Contenus et photos",
+          "body": "Les textes, logos et photos de ce site appartiennent à INK'OLORS ou à ses clients. Les réalisations ne sont montrées qu'avec l'accord du client concerné. Toute reproduction demande notre autorisation."
+        }
+      }
+    },
+    "privacy": {
+      "metaTitle": "Confidentialité | INK'OLORS",
+      "title": "Confidentialité",
+      "sections": {
+        "data": {
+          "title": "Ce que nous recueillons",
+          "body": "Quand vous envoyez une demande de devis ou un message : votre nom, votre téléphone, et si vous les donnez votre e-mail et votre société, la description de votre projet et les fichiers que vous joignez."
+        },
+        "purpose": {
+          "title": "Pourquoi",
+          "body": "Uniquement pour répondre à votre demande : étudier votre projet, vous rappeler, vous envoyer un devis puis suivre la commande. Nous n'envoyons pas de publicité et nous ne vendons ni ne cédons vos données."
+        },
+        "files": {
+          "title": "Vos fichiers",
+          "body": "Les fichiers que vous envoyez sont stockés dans un espace privé : seule l'équipe de l'atelier peut les ouvrir. Les fichiers envoyés sans que la demande soit finalisée sont supprimés après quelques jours."
+        },
+        "recipients": {
+          "title": "Qui y a accès",
+          "body": "L'équipe INK'OLORS. Les e-mails de confirmation passent par notre prestataire d'envoi d'e-mails, le site par notre hébergeur ([À confirmer par l'atelier])."
+        },
+        "retention": {
+          "title": "Combien de temps",
+          "body": "Durée de conservation des demandes et des fichiers : [À confirmer par l'atelier]."
+        },
+        "cookies": {
+          "title": "Cookies",
+          "body": "Ce site ne dépose aucun cookie publicitaire ni de mesure d'audience. Seul l'espace de l'équipe utilise un cookie de session, nécessaire à la connexion."
+        },
+        "rights": {
+          "title": "Vos droits",
+          "body": "Conformément à la loi organique n° 2004-63 du 27 juillet 2004 relative à la protection des données à caractère personnel, vous pouvez demander à consulter, corriger ou supprimer les données qui vous concernent, en nous contactant par téléphone ou par e-mail ({email}). Vous pouvez aussi vous adresser à l'Instance nationale de protection des données à caractère personnel (INPDP)."
+        }
+      }
+    }
   }
 }
