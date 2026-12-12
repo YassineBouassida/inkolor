@@ -82,6 +82,8 @@ Full spec: `docs/SUR-MESURE.md`. Stack additions: `three`, `@react-three/fiber`,
 - [x] **P2.1 3D warm-up.** A `/dev/3d` playground: one cardboard panel with a texture, one hinge animated by a slider, CameraControls presets, snapshot to PNG. Write down in `docs/NOTES-3D.md` what was learned (units, pivots, textures). *(The developer is new to Three.js: keep this small and explicit.)*
 - [ ] **P2.2 Box geometry + dieline.** `lib/box/`: panel-tree models for `mailer-0427`, `rsc-0201`, `etui-tuck`; `layoutFlat`, `dieline`, `toSVG`, `toPDF`.
   *Done when:* unit + SVG snapshot tests pass; the shop prints one dieline per model at 1:1 and confirms it folds.
+  Code done (2026-12-12), tests pass. Waiting for the shop: print `pnpm box:dieline` for one size per model at
+  100 %, fold it, and report what to change (allowances, flap and tuck sizes, glue flap width).
 - [ ] **P2.3 3D folding box.** R3F viewer built from the same model: fold slider (à plat → fermée → ouverte), kraft/white materials inside and outside, camera presets, "Plan de découpe" tab with SVG download, PNG snapshot.
 - [ ] **P2.4 Artwork on each face.** Upload per face (image or PDF via pdf.js), position/scale/rotation on a 2D face preview, `CanvasTexture` per face, highlight of selected print zones.
 - [ ] **P2.5 Box configurator `/sur-mesure/boites`.** 7 steps (dimensions with activity filters, search and "trouver ma boîte", quantity in packs, board, print zones, print type, artwork, contact), live unit price + total TTC/HT or "Sur devis", URL-shareable state, mobile layout.
