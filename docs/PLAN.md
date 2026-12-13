@@ -85,7 +85,7 @@ Full spec: `docs/SUR-MESURE.md`. Stack additions: `three`, `@react-three/fiber`,
   Code done (2026-12-12), tests pass. Waiting for the shop: print `pnpm box:dieline` for one size per model at
   100 %, fold it, and report what to change (allowances, flap and tuck sizes, glue flap width).
 - [x] **P2.3 3D folding box.** R3F viewer built from the same model: fold slider (à plat → fermée → ouverte), kraft/white materials inside and outside, camera presets, "Plan de découpe" tab with SVG download, PNG snapshot.
-- [ ] **P2.4 Artwork on each face.** Upload per face (image or PDF via pdf.js), position/scale/rotation on a 2D face preview, `CanvasTexture` per face, highlight of selected print zones.
+- [x] **P2.4 Artwork on each face.** Upload per face (image or PDF via pdf.js), position/scale/rotation on a 2D face preview, `CanvasTexture` per face, highlight of selected print zones.
 - [ ] **P2.5 Box configurator `/sur-mesure/boites`.** 7 steps (dimensions with activity filters, search and "trouver ma boîte", quantity in packs, board, print zones, print type, artwork, contact), live unit price + total TTC/HT or "Sur devis", URL-shareable state, mobile layout.
 - [ ] **P2.6 Floor display `/sur-mesure/presentoir`.** `lib/display/` geometry, R3F viewer (À plat ↔ Monté), 8 steps (dimensions, shelves, base, load advice, colour, artwork per face, quantity, contact), dimensioned SVG drawing for the quote.
 - [ ] **P2.7 Quotes from configurators.** Submit config + snapshot; server regenerates the dieline from `config`; emails + WhatsApp; appears in back office with source Boîte 3D / Présentoir 3D.

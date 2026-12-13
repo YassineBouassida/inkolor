@@ -32,12 +32,24 @@ export type PanelDef = {
   /** Degrees around the hinge when the box is closed, and open (a lid). For the 3D (P2.3). */
   foldClosed: number;
   foldOpen?: number;
+  /**
+   * 3D only: how far the panel slides inwards once closed. A tuck that goes down inside a double
+   * wall: real board rolls over the wall's top, rigid 3D boards can't, so it would hang outside.
+   */
+  sink?: Expr;
   /** The printable face it shows once folded. */
   face?: Face;
   /** The face on its reverse side, printed on the back of the board (inside of a lid). */
   faceInside?: Face;
   glue?: boolean;
 };
+
+/**
+ * Fold angle (3D only) of a panel that goes under another once closed: glue flaps, dust flaps,
+ * tucks, the short flaps of a caisse. Past 90° by a little, so it tucks inside instead of lying
+ * in the covering panel's plane (where it would show through the print).
+ */
+export const tucked = 93;
 
 export type BoxModel = {
   id: string;

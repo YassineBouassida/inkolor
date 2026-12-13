@@ -34,8 +34,9 @@ export function toSVG(dieline: Dieline, options: SvgOptions) {
   const { w, h } = dieline.flatSize;
   const width = w + 2 * margin;
   const height = h + 2 * margin + titleHeight;
-  // Flat layout is y-up; SVG is y-down.
-  const x = (value: number) => n(margin + value);
+  // Flat layout is y-up; SVG is y-down. The layout is seen from the inside of the board (z up
+  // while folding); a dieline is read from the printed side, so x is mirrored.
+  const x = (value: number) => n(margin + w - value);
   const y = (value: number) => n(margin + h - value);
   const points = (path: Path) => path.map((p) => `${x(p.x)},${y(p.y)}`).join(" ");
   const labels = { ...defaultFaceLabels, ...options.faceLabels };
@@ -51,18 +52,18 @@ export function toSVG(dieline: Dieline, options: SvgOptions) {
       return `<text x="${x(rect.x + rect.w / 2)}" y="${n(y(rect.y + rect.h / 2) + 6)}" class="label">${text(labels[face])} (verso)</text>`;
     }
     return [
-      `<rect x="${x(bleed.x)}" y="${y(bleed.y + bleed.h)}" width="${n(bleed.w)}" height="${n(bleed.h)}" class="bleed"/>`,
-      `<rect x="${x(rect.x)}" y="${y(rect.y + rect.h)}" width="${n(rect.w)}" height="${n(rect.h)}" class="face"/>`,
+      `<rect x="${x(bleed.x + bleed.w)}" y="${y(bleed.y + bleed.h)}" width="${n(bleed.w)}" height="${n(bleed.h)}" class="bleed"/>`,
+      `<rect x="${x(rect.x + rect.w)}" y="${y(rect.y + rect.h)}" width="${n(rect.w)}" height="${n(rect.h)}" class="face"/>`,
       `<text x="${x(rect.x + rect.w / 2)}" y="${y(rect.y + rect.h / 2)}" class="label">${text(labels[face])}</text>`,
     ].join("");
   });
 
   const dimension = [
-    // Overall width under the blank, overall height on its left.
+    // Overall width under the blank, overall height on its left (x(w + 10): mirrored).
     `<path d="M${x(0)},${y(-10)} H${x(w)} M${x(0)},${y(-6)} V${y(-14)} M${x(w)},${y(-6)} V${y(-14)}" class="dim"/>`,
     `<text x="${x(w / 2)}" y="${n(y(-10) + 5)}" class="dimtext">${mm(w)}</text>`,
-    `<path d="M${x(-10)},${y(0)} V${y(h)} M${x(-6)},${y(0)} H${x(-14)} M${x(-6)},${y(h)} H${x(-14)}" class="dim"/>`,
-    `<text x="${n(x(-10) - 3)}" y="${y(h / 2)}" class="dimtext" transform="rotate(-90 ${n(x(-10) - 3)} ${y(h / 2)})">${mm(h)}</text>`,
+    `<path d="M${x(w + 10)},${y(0)} V${y(h)} M${x(w + 6)},${y(0)} H${x(w + 14)} M${x(w + 6)},${y(h)} H${x(w + 14)}" class="dim"/>`,
+    `<text x="${n(x(w + 10) - 3)}" y="${y(h / 2)}" class="dimtext" transform="rotate(-90 ${n(x(w + 10) - 3)} ${y(h / 2)})">${mm(h)}</text>`,
   ];
 
   const day = new Intl.DateTimeFormat("fr-FR", {
@@ -73,7 +74,7 @@ export function toSVG(dieline: Dieline, options: SvgOptions) {
   const title = [
     `<text x="${margin}" y="${titleY}" class="title">${text(options.title)}</text>`,
     `<text x="${margin}" y="${n(titleY + 7)}" class="meta">Intérieur ${options.dims.L} × ${options.dims.W} × ${options.dims.H} mm · à plat ${mm(w)} × ${mm(h)} · ${text(day)}</text>`,
-    `<text x="${margin}" y="${n(titleY + 13)}" class="meta">Schéma indicatif : le tracé de production est validé par INK'OLORS.</text>`,
+    `<text x="${margin}" y="${n(titleY + 13)}" class="meta">Vu côté impression. Schéma indicatif : le tracé de production est validé par INK'OLORS.</text>`,
     `<text x="${margin}" y="${n(titleY + 19)}" class="meta">Rouge : découpe · Pointillés : rainage (pli) · Violet : zones imprimées et fond perdu.</text>`,
   ];
 

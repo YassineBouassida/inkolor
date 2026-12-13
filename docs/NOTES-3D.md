@@ -113,3 +113,28 @@ for someone new to Three.js. Read it before the box and display configurators (P
   re-frame: it also snaps the angle to the nearest side (a flat blank ends up seen edge-on).
 - Check every model at fold 0, 0.5, 1 (and 2 with a lid) and every preset in screenshots: a
   wrong axis sign looks fine in tests that only measure sizes.
+
+## Artwork on the faces (P2.4)
+
+- Placement is pure (`lib/box/artwork.ts`): centre in % of the face, width in % of the face's
+  width, quarter turns. The 2D editor (`components/box/box-artwork.tsx`) and the texture
+  (`components/box/face-texture.ts`) draw from the same numbers.
+- On `BoxGeometry` the texture's up is the panel's +y on both sides; its right is −x seen from
+  the outside (−z, index 5) and +x from the inside (+z, index 4). Nothing is mirrored as long as
+  the canvas is painted for that side.
+- A panel is not upright on the box (the RSC's walls lie sideways before the tube is stood up).
+  `faceViews()` measures, closed, which of the texture's four directions points up (walls: up;
+  top: towards the back, so it reads with the front at its foot; bottom: towards the front) and
+  the canvas is turned by that many quarter turns. `fold3d.test.ts` checks each face's outward
+  direction and size.
+- The canvas is sized **before** the `CanvasTexture` is made: WebGL keeps the size of the first
+  upload. Then each face is repainted only when its picture, placement, board or highlight
+  changes, with `needsUpdate` and `invalidate()`.
+- Panels that go under another once closed (glue flaps, dust flaps, tucks, a caisse's short
+  flaps) fold to `tucked` (93°), not 90°: at exactly 90° they lie in the covering panel's plane
+  and show through the print (z-fighting). A tuck that goes inside a double wall also `sink`s by
+  that wall's thickness, or it hangs in front of the printed wall. The test "has nothing in the
+  plane of a printed face" catches both.
+- The flat layout is seen from the inside of the board (z up while folding). Walls named in a row
+  "front, right, …" seen that way are mirrored on the box: the RSC had left and right swapped.
+  The dieline SVG/PDF is mirrored to be drawn from the printed side ("Vu côté impression").

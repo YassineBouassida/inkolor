@@ -21,15 +21,15 @@ export async function toPDF(dieline: Dieline, options: SvgOptions) {
   const { w, h } = dieline.flatSize;
   const footer = 22;
   const page = document.addPage([(w + 2 * margin) * point, (h + 2 * margin + footer) * point]);
-  // PDF is y-up like the flat layout: only a shift for the margins and the footer.
+  // PDF is y-up like the flat layout; x is mirrored to show the printed side, as svg.ts does.
   const at = (x: number, y: number) => ({
-    x: (margin + x) * point,
+    x: (margin + w - x) * point,
     y: (margin + footer + y) * point,
   });
 
   for (const rect of Object.values(dieline.faces)) {
     page.drawRectangle({
-      ...at(rect.x, rect.y),
+      ...at(rect.x + rect.w, rect.y),
       width: rect.w * point,
       height: rect.h * point,
       color: faceFill,
@@ -64,7 +64,7 @@ export async function toPDF(dieline: Dieline, options: SvgOptions) {
   const lines = [
     options.title,
     `Intérieur ${options.dims.L} × ${options.dims.W} × ${options.dims.H} mm · à plat ${Math.round(w)} × ${Math.round(h)} mm · ${day}`,
-    "Échelle 1:1, imprimer sans ajustement à la page. Schéma indicatif : le tracé de production est validé par INK'OLORS.",
+    "Vu côté impression. Échelle 1:1, imprimer sans ajustement à la page. Schéma indicatif : le tracé de production est validé par INK'OLORS.",
   ];
   lines.forEach((line, index) => {
     page.drawText(pdfSafe(line, font), {

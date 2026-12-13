@@ -1,4 +1,4 @@
-import type { BoxModel } from "../types.ts";
+import { tucked, type BoxModel } from "../types.ts";
 
 // FEFCO 0427, boîte d'expédition à rabat (e-commerce mailer). The bottom in the middle; front and
 // back walls below and above it, each folding over into a double wall; the side walls left and
@@ -19,7 +19,8 @@ const ear = (id: string, parent: string, edge: "left" | "right") => ({
   offset: "t",
   shape: "taper" as const,
   taper: "min(10, H / 4)",
-  foldClosed: 90,
+  // Inside the side wall.
+  foldClosed: tucked,
 });
 
 export const mailer0427: BoxModel = {
@@ -69,6 +70,8 @@ export const mailer0427: BoxModel = {
       shape: "tuck",
       taper: "min(12, H / 3)",
       foldClosed: 90,
+      // Inside the double front wall (2t) rather than over it.
+      sink: "3 * t",
     },
     {
       id: "lid-dust-left",
@@ -79,7 +82,8 @@ export const mailer0427: BoxModel = {
       offset: "t",
       shape: "taper",
       taper: "min(15, H / 3)",
-      foldClosed: 90,
+      // Inside the side wall once closed.
+      foldClosed: tucked,
     },
     {
       id: "lid-dust-right",
@@ -90,7 +94,7 @@ export const mailer0427: BoxModel = {
       offset: "t",
       shape: "taper",
       taper: "min(15, H / 3)",
-      foldClosed: 90,
+      foldClosed: tucked,
     },
     {
       id: "left",

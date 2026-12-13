@@ -1,4 +1,4 @@
-import type { BoxModel } from "../types.ts";
+import { tucked, type BoxModel } from "../types.ts";
 
 // Étui à rabats (reverse tuck end folding carton: bottles, flasks, cosmetics). Four walls in a
 // row (back, right, front, left) with a glue flap; the top closes on the back wall, the bottom on
@@ -19,7 +19,8 @@ const dust = (id: string, parent: string, edge: "top" | "bottom") => ({
   h: "min(W * 0.7, H * 0.4)",
   shape: "taper" as const,
   taper: "W * 0.25",
-  foldClosed: 90,
+  // Under the top (or bottom) panel.
+  foldClosed: tucked,
 });
 
 export const etuiTuck: BoxModel = {
@@ -61,7 +62,8 @@ export const etuiTuck: BoxModel = {
       h: "H",
       shape: "taper",
       taper: 5,
-      foldClosed: 90,
+      // Glued inside the left wall.
+      foldClosed: tucked,
       glue: true,
     },
     { id: "top", parent: "back", edge: "top", w: "L + t", h: "W + t", foldClosed: 90, face: "top" },
@@ -73,7 +75,8 @@ export const etuiTuck: BoxModel = {
       h: tuck,
       shape: "tuck",
       taper: "min(W * 0.3, 8)",
-      foldClosed: 90,
+      // Tucked inside the front wall.
+      foldClosed: tucked,
     },
     dust("right-top", "right", "top"),
     dust("left-top", "left", "top"),
@@ -94,7 +97,8 @@ export const etuiTuck: BoxModel = {
       h: tuck,
       shape: "tuck",
       taper: "min(W * 0.3, 8)",
-      foldClosed: 90,
+      // Tucked inside the back wall.
+      foldClosed: tucked,
     },
     dust("right-bottom", "right", "bottom"),
     dust("left-bottom", "left", "bottom"),

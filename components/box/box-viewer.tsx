@@ -12,8 +12,9 @@ import { Button } from "@/components/ui/button";
 import { dieline } from "@/lib/box/dieline";
 import { toSVG } from "@/lib/box/svg";
 import { foldedBounds } from "@/lib/box/fold3d";
-import type { BoxDims, BoxModel } from "@/lib/box/types";
+import type { BoxDims, BoxModel, Face } from "@/lib/box/types";
 import { BoxMesh, type BoardColors } from "./box-mesh";
+import type { FaceArtwork } from "./face-texture";
 
 // The box viewer (docs/SUR-MESURE.md §2–3): a 3D tab with the fold slider (à plat → fermée →
 // ouverte), camera presets and a PNG snapshot, and a "Plan de découpe" tab with the dieline and
@@ -57,17 +58,36 @@ function moveCamera(
   void controls?.setLookAt(x, y + frame.height, z, 0, frame.height, 0, animate);
 }
 
+// The view that shows a face, when one is being placed (the bottom keeps the current view).
+const faceViewPreset: Partial<Record<Face, Preset>> = {
+  top: "top",
+  front: "front",
+  back: "back",
+  left: "left",
+  right: "right",
+  "inside-top": "inside",
+};
+
 export function BoxViewer({
   model,
   dims,
   colors,
   title,
+  artworks,
+  highlighted,
+  focus,
 }: {
   model: BoxModel;
   dims: BoxDims;
   colors: BoardColors;
   /** For the dieline's title block: "Boîte d'expédition à rabat (FEFCO 0427)". */
   title: string;
+  /** The customer's pictures, per face (P2.4). */
+  artworks?: Partial<Record<Face, FaceArtwork>>;
+  /** The chosen print zones, tinted on the box. */
+  highlighted?: Face[];
+  /** The face being placed: the camera turns to it. */
+  focus?: Face | null;
 }) {
   const t = useTranslations("BoxViewer");
   const opens = model.panels.some((panel) => panel.foldOpen !== undefined);
@@ -90,6 +110,17 @@ export function BoxViewer({
   useEffect(() => {
     moveCamera(controls.current, frame, "threeQuarter", false);
   }, [frame]);
+  // A face chosen for placing: show it, the lid opened for its inside, closed for the top.
+  const [shownFocus, setShownFocus] = useState(focus);
+  if (focus !== shownFocus) {
+    setShownFocus(focus);
+    if (focus === "inside-top") setFold(2);
+    else if (focus === "top" && fold > 1) setFold(1);
+  }
+  useEffect(() => {
+    const preset = focus ? faceViewPreset[focus] : undefined;
+    if (preset) moveCamera(controls.current, frame, preset, true);
+  }, [focus, frame]);
   // Once the fold slider settles, fit the view to the box as it is now (a flat blank is much
   // wider than the closed box), keeping the viewing angle.
   // (camera-controls' fitToBox would also snap the angle to the nearest side: not wanted.)
@@ -180,7 +211,14 @@ export function BoxViewer({
               <Lightformer intensity={2} position={[0, 3, 3]} scale={[6, 2, 1]} />
               <Lightformer intensity={1} position={[-3, 2, -2]} scale={[3, 3, 1]} />
             </Environment>
-            <BoxMesh model={model} dims={dims} fold={fold} colors={colors} />
+            <BoxMesh
+              model={model}
+              dims={dims}
+              fold={fold}
+              colors={colors}
+              artworks={artworks}
+              highlighted={highlighted}
+            />
             <ContactShadows position={[0, 0, 0]} opacity={0.35} scale={3} blur={2.5} far={1.5} />
             <CameraControls
               ref={controls}
