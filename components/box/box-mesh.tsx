@@ -1,14 +1,19 @@
 "use client";
 
 import { useEffect, useMemo } from "react";
+import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import { assemblyMatrix, foldPanels, foldedBounds } from "@/lib/box/fold3d";
-import type { BoxDims, BoxModel } from "@/lib/box/types";
+import { assemblyMatrix, faceViews, foldPanels, foldedBounds } from "@/lib/box/fold3d";
+import type { BoxDims, BoxModel, Face } from "@/lib/box/types";
+import { canvasSize, loadImage, paintFace, type FaceArtwork } from "./face-texture";
 
 // The folded box (docs/SUR-MESURE.md §3, docs/NOTES-3D.md): one thin board per panel, placed by
 // the matrices of lib/box/fold3d.ts. Millimetres scaled to metres; centred on the floor.
 
 export type BoardColors = { outside: string; inside: string; edge: string };
+
+const noArtworks: Partial<Record<Face, FaceArtwork>> = {};
+const noFaces: Face[] = [];
 
 export const boards = {
   brun: { outside: "#c49a6c", inside: "#c9a272", edge: "#a5794a" },
@@ -47,16 +52,95 @@ function useGrain() {
   return texture;
 }
 
+/**
+ * One canvas texture per printable face (docs/PLAN.md P2.4), repainted when its picture, its
+ * placement, the board or the highlight changes. Keyed by panel: which material slot it takes.
+ */
+function useFaceMaterials(
+  model: BoxModel,
+  dims: BoxDims,
+  colors: BoardColors,
+  grain: THREE.Texture,
+  artworks: Partial<Record<Face, FaceArtwork>>,
+  highlighted: Face[],
+) {
+  const invalidate = useThree((state) => state.invalidate);
+  const faces = useMemo(
+    () =>
+      faceViews(model, dims).map((view) => {
+        const canvas = document.createElement("canvas");
+        // Sized before the texture exists: WebGL keeps the size of its first upload.
+        const { width, height } = canvasSize(view);
+        canvas.width = width;
+        canvas.height = height;
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        texture.anisotropy = 4;
+        const material = new THREE.MeshStandardMaterial({
+          map: texture,
+          roughness: view.side === "outside" ? 0.85 : 0.9,
+        });
+        return { view, canvas, texture, material, painted: "" };
+      }),
+    [model, dims],
+  );
+  useEffect(
+    () => () =>
+      faces.forEach((face) => {
+        face.texture.dispose();
+        face.material.dispose();
+      }),
+    [faces],
+  );
+
+  useEffect(() => {
+    let cancelled = false;
+    void Promise.all(
+      faces.map(async (face) => {
+        const artwork = artworks[face.view.face];
+        return { face, artwork, image: artwork ? await loadImage(artwork.url) : null };
+      }),
+    ).then((painted) => {
+      if (cancelled) return;
+      for (const { face, artwork, image } of painted) {
+        const color = face.view.side === "outside" ? colors.outside : colors.inside;
+        const lit = highlighted.includes(face.view.face);
+        const signature = JSON.stringify([color, lit, image && artwork]);
+        if (signature === face.painted) continue;
+        face.painted = signature;
+        paintFace(face.canvas, face.view, {
+          color,
+          grain: grain.image as HTMLCanvasElement,
+          artwork: image && artwork ? { image, placement: artwork.placement } : null,
+          highlighted: lit,
+        });
+        face.texture.needsUpdate = true;
+      }
+      invalidate();
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [faces, artworks, highlighted, colors, grain, invalidate]);
+
+  return faces;
+}
+
 export function BoxMesh({
   model,
   dims,
   fold,
   colors,
+  artworks = noArtworks,
+  highlighted = noFaces,
 }: {
   model: BoxModel;
   dims: BoxDims;
   fold: number;
   colors: BoardColors;
+  artworks?: Partial<Record<Face, FaceArtwork>>;
+  /** The print zones chosen: tinted and outlined. */
+  highlighted?: Face[];
 }) {
   const grain = useGrain();
   const materials = useMemo(() => {
@@ -69,6 +153,18 @@ export function BoxMesh({
     return [edge, edge, edge, edge, inside, outside];
   }, [colors, grain]);
   useEffect(() => () => materials.forEach((material) => material.dispose()), [materials]);
+
+  const faces = useFaceMaterials(model, dims, colors, grain, artworks, highlighted);
+  // A printed panel takes its face's material on that side.
+  const panelMaterials = useMemo(() => {
+    const byPanel = new Map<string, THREE.Material[]>();
+    for (const face of faces) {
+      const list = byPanel.get(face.view.panelId) ?? [...materials];
+      list[face.view.side === "outside" ? 5 : 4] = face.material;
+      byPanel.set(face.view.panelId, list);
+    }
+    return byPanel;
+  }, [faces, materials]);
 
   const panels = useMemo(() => foldPanels(model, dims, fold), [model, dims, fold]);
   // Turned upright, then moved so the box stands centred on the floor, in metres.
@@ -86,7 +182,7 @@ export function BoxMesh({
       {panels.map((panel) => (
         <group key={panel.id} matrix={panel.matrix} matrixAutoUpdate={false}>
           <mesh
-            material={materials}
+            material={panelMaterials.get(panel.id) ?? materials}
             position={[panel.rect.w / 2, panel.rect.h / 2, -dims.t / 2]}
             castShadow
             receiveShadow

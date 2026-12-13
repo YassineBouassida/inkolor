@@ -1,6 +1,6 @@
-import type { BoxModel, PanelDef } from "../types.ts";
+import { tucked, type BoxModel, type PanelDef } from "../types.ts";
 
-// FEFCO 0201, caisse américaine. Four walls in a row (front, right, back, left) with a glue flap,
+// FEFCO 0201, caisse américaine. Four walls in a row (front, left, back, right) with a glue flap,
 // four flaps on top and four underneath, each half the width deep so the long ones meet in the
 // middle. Flaps are narrower by t, which leaves the usual slot between them.
 //
@@ -22,7 +22,9 @@ const wall = (
   face,
 });
 
-const flaps = (wallId: string, length: string): PanelDef[] =>
+// The short flaps fold first, under the long ones: a little past 90° in the 3D (tucked), or they
+// would lie in the same plane and show through the print (docs/NOTES-3D.md).
+const flaps = (wallId: string, length: string, under = false): PanelDef[] =>
   (["top", "bottom"] as const).map((edge) => ({
     id: `${wallId}-${edge}`,
     parent: wallId,
@@ -30,16 +32,17 @@ const flaps = (wallId: string, length: string): PanelDef[] =>
     w: `${length} - t`,
     h: "(W + t) / 2",
     offset: "t / 2",
-    foldClosed: 90,
+    foldClosed: under ? tucked : 90,
   }));
 
 export const rsc0201: BoxModel = {
   id: "rsc-0201",
   panels: [
     wall("front", "L + t", undefined, "front"),
-    wall("right", "W + t", "front", "right"),
-    wall("back", "L + t", "right", "back"),
-    wall("left", "W + t", "back", "left"),
+    // The flat layout is seen from the inside: the wall after the front is the left one.
+    wall("left", "W + t", "front", "left"),
+    wall("back", "L + t", "left", "back"),
+    wall("right", "W + t", "back", "right"),
     {
       id: "glue",
       parent: "front",
@@ -48,15 +51,16 @@ export const rsc0201: BoxModel = {
       h: "H + t",
       shape: "taper",
       taper: 8,
-      foldClosed: 90,
+      // Glued inside the right wall.
+      foldClosed: tucked,
       glue: true,
     },
     // The top is two long flaps meeting in the middle: the front one carries the "top" print.
     ...flaps("front", "L + t").map((flap) =>
       flap.edge === "top" ? { ...flap, face: "top" as const } : flap,
     ),
-    ...flaps("right", "W + t"),
+    ...flaps("left", "W + t", true),
     ...flaps("back", "L + t"),
-    ...flaps("left", "W + t"),
+    ...flaps("right", "W + t", true),
   ],
 };

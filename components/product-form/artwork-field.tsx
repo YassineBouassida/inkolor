@@ -7,6 +7,7 @@ import { cn } from "cn";
 import type { ArtworkCheck, CheckLevel } from "@/lib/artwork/checks";
 import type { ArtworkFacts } from "@/lib/artwork/facts";
 import { releaseThumbnails, thumbnails } from "@/lib/artwork/thumbnails";
+import { uploadArtwork } from "@/lib/artwork/upload";
 import { fileExtension } from "@/lib/storage/files";
 import type { PreviewArtwork } from "./format-preview";
 
@@ -27,30 +28,6 @@ export type ArtworkFile = {
 
 export const defaultArtworkAccept = ["pdf", "ai", "eps", "jpg", "png", "tiff"];
 const maxFiles = 10;
-
-/** PUT with progress (fetch can't report it), for files up to 200 MB. */
-function put(url: string, file: File, onProgress: (percent: number) => void) {
-  return new Promise<{ facts?: ArtworkFacts }>((resolve, reject) => {
-    const request = new XMLHttpRequest();
-    request.open("PUT", url);
-    request.upload.onprogress = (event) => {
-      if (event.lengthComputable) onProgress(Math.floor((event.loaded / event.total) * 100));
-    };
-    request.onload = () => {
-      if (request.status < 200 || request.status >= 300) {
-        reject(new Error(String(request.status)));
-        return;
-      }
-      try {
-        resolve(request.responseText ? JSON.parse(request.responseText) : {});
-      } catch {
-        resolve({});
-      }
-    };
-    request.onerror = () => reject(new Error("network"));
-    request.send(file);
-  });
-}
 
 const levelStyles: Record<CheckLevel, { className: string; Icon: typeof CircleCheck }> = {
   ok: { className: "bg-emerald-50 text-emerald-800 ring-emerald-600/30", Icon: CircleCheck },
@@ -118,17 +95,9 @@ export function ArtworkField({
       ) {
         throw new Error("type");
       }
-      const created = await fetch("/api/uploads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: file.name, size: file.size, purpose: "artwork" }),
-      });
-      if (!created.ok) throw new Error(String(created.status));
-      const { id: uploadId, upload: target } = (await created.json()) as {
-        id: string;
-        upload: { url: string };
-      };
-      const { facts } = await put(target.url, file, (progress) => update(key, { progress }));
+      const { id: uploadId, facts } = await uploadArtwork(file, (progress) =>
+        update(key, { progress }),
+      );
       update(key, { id: uploadId, status: "done", progress: 100, facts });
       setStatus(t("uploaded", { name: file.name }));
     } catch (error) {

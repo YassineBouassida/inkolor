@@ -1,9 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { faceViews } from "@/lib/box/fold3d";
 import { boxModels } from "@/lib/box/models";
+import type { Face } from "@/lib/box/types";
+import { BoxArtwork, shownArtworks, type BoxArtworkState } from "./box-artwork";
 import { boards } from "./box-mesh";
 import { BoxViewerLoader } from "./box-viewer-loader";
 
@@ -23,7 +26,19 @@ export function BoxDev({ models }: { models: DevModel[] }) {
   const current = models.find((model) => model.id === modelId) ?? models[0];
   const [dims, setDims] = useState(() => ({ ...current.sizes[0], t: current.thickness }));
   const [board, setBoard] = useState<keyof typeof boards>("brun");
+  // Pictures are kept per face across models; zones only count where the model has the face.
+  const [artwork, setArtwork] = useState<BoxArtworkState>({ zones: ["front"], items: {} });
+  const [active, setActive] = useState<Face | null>(null);
   const model = boxModels[current.id];
+  const faces = useMemo(
+    () => new Set(model ? faceViews(model, dims).map((view) => view.face) : []),
+    [model, dims],
+  );
+  const shown = useMemo(
+    () => ({ ...artwork, zones: artwork.zones.filter((face) => faces.has(face)) }),
+    [artwork, faces],
+  );
+  const artworks = useMemo(() => shownArtworks(shown), [shown]);
 
   const number = (key: "L" | "W" | "H" | "t") => (
     <div className="space-y-1">
@@ -45,7 +60,7 @@ export function BoxDev({ models }: { models: DevModel[] }) {
   );
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
       {model && (
         <BoxViewerLoader
           key={current.id}
@@ -53,6 +68,9 @@ export function BoxDev({ models }: { models: DevModel[] }) {
           dims={dims}
           colors={boards[board]}
           title={`${current.name} (${current.standard})`}
+          artworks={artworks}
+          highlighted={shown.zones}
+          focus={active}
         />
       )}
       <div className="space-y-4">
@@ -108,6 +126,17 @@ export function BoxDev({ models }: { models: DevModel[] }) {
             ))}
           </div>
         </div>
+        {model && (
+          <BoxArtwork
+            model={model}
+            dims={dims}
+            colors={boards[board]}
+            value={shown}
+            onChange={(update) => setArtwork((current) => update(current))}
+            active={active}
+            onActiveChange={setActive}
+          />
+        )}
       </div>
     </div>
   );

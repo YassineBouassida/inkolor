@@ -1,15 +1,15 @@
 import type { PreviewArtwork } from "@/components/product-form/format-preview";
 
 // Browser only: the first pages of the customer's file as images for the format preview
-// (docs/PRODUCT-FORMS.md §4). PDFs and PDF-compatible .ai files go through pdf.js, loaded only
-// when one is chosen; JPG, PNG and WebP are shown as they are. Others (TIFF, EPS…) get none.
+// (docs/PRODUCT-FORMS.md §4) and the box faces (P2.4). PDFs and PDF-compatible .ai files go
+// through pdf.js, loaded only when one is chosen; JPG, PNG, WebP and SVG are shown as they are.
+// Others (TIFF, EPS…) get none.
 
 type Page = PreviewArtwork["pages"][number];
 
-const thumbnailWidth = 600;
-const shownImages = new Set(["jpg", "jpeg", "png", "webp"]);
+const shownImages = new Set(["jpg", "jpeg", "png", "webp", "svg"]);
 
-async function pdfPages(file: File, maxPages: number): Promise<Page[]> {
+async function pdfPages(file: File, maxPages: number, thumbnailWidth: number): Promise<Page[]> {
   const pdfjs = await import("pdfjs-dist");
   pdfjs.GlobalWorkerOptions.workerSrc = new URL(
     "pdfjs-dist/build/pdf.worker.min.mjs",
@@ -41,19 +41,32 @@ function imagePage(file: File): Promise<Page[]> {
   const url = URL.createObjectURL(file);
   return new Promise((resolve) => {
     const image = new Image();
-    image.onload = () => resolve([{ url, width: image.naturalWidth, height: image.naturalHeight }]);
-    image.onerror = () => {
+    const fail = () => {
       URL.revokeObjectURL(url);
       resolve([]);
     };
+    image.onload = () => {
+      // An SVG without a size of its own has none to give: nothing to place.
+      if (!image.naturalWidth || !image.naturalHeight) fail();
+      else resolve([{ url, width: image.naturalWidth, height: image.naturalHeight }]);
+    };
+    image.onerror = fail;
     image.src = url;
   });
 }
 
-/** Up to `maxPages` page images, or none when the file can't be shown. Never throws. */
-export async function thumbnails(file: File, extension: string, maxPages = 2): Promise<Page[]> {
+/**
+ * Up to `maxPages` page images, or none when the file can't be shown. Never throws. PDF pages
+ * are rendered `width` pixels wide (larger for a box face's texture).
+ */
+export async function thumbnails(
+  file: File,
+  extension: string,
+  maxPages = 2,
+  width = 600,
+): Promise<Page[]> {
   try {
-    if (extension === "pdf" || extension === "ai") return await pdfPages(file, maxPages);
+    if (extension === "pdf" || extension === "ai") return await pdfPages(file, maxPages, width);
     if (shownImages.has(extension)) return await imagePage(file);
   } catch {
     // Damaged, encrypted or not PDF-compatible: the badges say so, the preview stays empty.
