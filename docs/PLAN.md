@@ -86,11 +86,11 @@ Full spec: `docs/SUR-MESURE.md`. Stack additions: `three`, `@react-three/fiber`,
   100 %, fold it, and report what to change (allowances, flap and tuck sizes, glue flap width).
 - [x] **P2.3 3D folding box.** R3F viewer built from the same model: fold slider (à plat → fermée → ouverte), kraft/white materials inside and outside, camera presets, "Plan de découpe" tab with SVG download, PNG snapshot.
 - [x] **P2.4 Artwork on each face.** Upload per face (image or PDF via pdf.js), position/scale/rotation on a 2D face preview, `CanvasTexture` per face, highlight of selected print zones.
-- [ ] **P2.5 Box configurator `/sur-mesure/boites`.** 7 steps (dimensions with activity filters, search and "trouver ma boîte", quantity in packs, board, print zones, print type, artwork, contact), live unit price + total TTC/HT or "Sur devis", URL-shareable state, mobile layout.
+- [x] **P2.5 Box configurator `/sur-mesure/boites`.** 7 steps (dimensions with activity filters, search and "trouver ma boîte", quantity in packs, board, print zones, print type, artwork, contact), live unit price + total TTC/HT or "Sur devis", URL-shareable state, mobile layout.
 - [ ] **P2.6 Floor display `/sur-mesure/presentoir`.** `lib/display/` geometry, R3F viewer (À plat ↔ Monté), 8 steps (dimensions, shelves, base, load advice, colour, artwork per face, quantity, contact), dimensioned SVG drawing for the quote.
-- [ ] **P2.7 Quotes from configurators.** Submit config + snapshot; server regenerates the dieline from `config`; emails + WhatsApp; appears in back office with source Boîte 3D / Présentoir 3D.
+- [ ] **P2.7 Quotes from configurators.** Submit config + snapshot; server regenerates the dieline from `config`; emails + WhatsApp; appears in back office with source Boîte 3D / Présentoir 3D. (The box configurator's "Envoyer ma demande de devis" is disabled until then, with a note sending people to WhatsApp: enable it and drop that note.)
 - [ ] **P2.8 Back office: configurator.** `/admin/configurateur` (models on/off, sizes + prices brun/blanc, print and quantity settings, display ranges, info texts); read-only 3D viewer and dieline SVG/PDF downloads in the quote detail.
-- [ ] **P2.9 Validation with the shop.** One real job per model from configurator to cut sample; fix geometry and copy. Switch `/sur-mesure` chooser cards from "Bientôt" to live.
+- [ ] **P2.9 Validation with the shop.** One real job per model from configurator to cut sample; fix geometry and copy. Switch `/sur-mesure` chooser cards from "Bientôt" to live, remove `robots: noindex` from the configurator pages and add them to the sitemap.
 
 ## Phase 3: Online ordering
 
@@ -124,6 +124,10 @@ Blocking for launch are marked ⚠️.
     host must be a server with a persistent disk (not serverless) and a backup of that folder. Which database the host runs (MariaDB or MySQL, and
     the version): dev and CI use MariaDB 10.4, which is end-of-life; 10.6+ or MySQL 8 would be better.
 13. Sur mesure (Phase 2): the shop's **standard box sizes** and board grades per model, prices per size (brun/blanc), sérigraphie prices, plate fee, floor display size ranges and max load. The values in `seed/configurator.json` are placeholders.
+    How sérigraphie is priced is assumed, to confirm (`lib/box-config/price.ts`): a price per
+    piece **per colour and per printed face** (a higher one below the small-run quantity), and a
+    plate (cliché) fee per colour and per face, free from a set quantity. Until the shop enters
+    these prices, every printed box shows "Sur devis".
 14. Quote PDF: matricule fiscal, bank details text, validity period, general conditions.
 15. Footer colour (for the owner, not the shop): BRAND.md and LANDING.md say dark purple `#4A1052`; the mockups
     use `#6C1878` for the footer and `#4A1052` only for the top bar. Docs win until decided.

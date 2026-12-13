@@ -76,6 +76,7 @@ export function BoxViewer({
   artworks,
   highlighted,
   focus,
+  compact = false,
 }: {
   model: BoxModel;
   dims: BoxDims;
@@ -88,6 +89,11 @@ export function BoxViewer({
   highlighted?: Face[];
   /** The face being placed: the camera turns to it. */
   focus?: Face | null;
+  /**
+   * Phones (configurator): a shorter canvas and one row of presets, so the viewer can stay in
+   * sight above the steps. Unchanged from lg up.
+   */
+  compact?: boolean;
 }) {
   const t = useTranslations("BoxViewer");
   const opens = model.panels.some((panel) => panel.foldOpen !== undefined);
@@ -152,7 +158,8 @@ export function BoxViewer({
 
   const tabClass = (active: boolean) =>
     cn(
-      "h-9 rounded-md px-4 text-sm font-semibold",
+      "rounded-md px-4 text-sm font-semibold",
+      compact ? "h-8 lg:h-9" : "h-9",
       active ? "bg-white text-brand-purple shadow-sm" : "text-ink-soft hover:text-ink",
     );
 
@@ -180,8 +187,13 @@ export function BoxViewer({
       </div>
 
       {/* Hidden, not unmounted: the 3D keeps its camera when coming back. */}
-      <div hidden={tab !== "3d"} className="space-y-3">
-        <div className="aspect-[4/3] overflow-hidden rounded-2xl border bg-white">
+      <div hidden={tab !== "3d"} className={cn(compact ? "space-y-2 lg:space-y-3" : "space-y-3")}>
+        <div
+          className={cn(
+            "overflow-hidden rounded-2xl border bg-white",
+            compact ? "h-[26vh] min-h-40 lg:aspect-4/3 lg:h-auto" : "aspect-4/3",
+          )}
+        >
           <Canvas
             data-testid="box-canvas"
             frameloop="demand"
@@ -229,8 +241,10 @@ export function BoxViewer({
           </Canvas>
         </div>
 
-        <label className="block space-y-1.5">
-          <span className="text-sm font-semibold">{t("fold")}</span>
+        <label className={cn("block", compact ? "space-y-0.5 lg:space-y-1.5" : "space-y-1.5")}>
+          <span className={cn("text-sm font-semibold", compact && "sr-only lg:not-sr-only")}>
+            {t("fold")}
+          </span>
           <input
             type="range"
             min={0}
@@ -241,16 +255,31 @@ export function BoxViewer({
             aria-valuetext={fold < 0.5 ? t("flat") : fold <= 1 ? t("closed") : t("open")}
             className="w-full accent-brand-purple"
           />
-          <span className="flex justify-between text-xs text-ink-muted">
+          <span
+            className={cn(
+              "justify-between text-xs text-ink-muted",
+              compact ? "hidden lg:flex" : "flex",
+            )}
+          >
             <span>{t("flat")}</span>
             <span>{t("closed")}</span>
             {opens && <span>{t("open")}</span>}
           </span>
         </label>
 
-        <fieldset>
-          <legend className="mb-2 text-sm font-semibold">{t("presets.label")}</legend>
-          <div className="flex flex-wrap gap-2">
+        <fieldset className="min-w-0">
+          <legend className={cn("mb-2 text-sm font-semibold", compact && "sr-only lg:not-sr-only")}>
+            {t("presets.label")}
+          </legend>
+          {/* Compact: one row that scrolls sideways on phones. */}
+          <div
+            className={cn(
+              "flex gap-2",
+              compact
+                ? "-mx-1 overflow-x-auto px-1 pb-1 lg:flex-wrap lg:overflow-visible"
+                : "flex-wrap",
+            )}
+          >
             {(Object.keys(directions) as Preset[])
               // "Intérieur" opens the box: only for models with a lid.
               .filter((preset) => preset !== "inside" || opens)
@@ -259,7 +288,7 @@ export function BoxViewer({
                   key={preset}
                   type="button"
                   variant="outline"
-                  className="h-9 px-3 text-sm"
+                  className={cn("shrink-0 px-3 text-sm", compact ? "h-8 lg:h-9" : "h-9")}
                   onClick={() => look(preset)}
                 >
                   {t(`presets.${preset}`)}
@@ -268,7 +297,7 @@ export function BoxViewer({
           </div>
         </fieldset>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className={cn("flex-wrap items-center gap-3", compact ? "hidden lg:flex" : "flex")}>
           <Button type="button" variant="outline" className="h-10 px-4" onClick={takeSnapshot}>
             {t("snapshot")}
           </Button>
