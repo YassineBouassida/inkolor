@@ -9,6 +9,7 @@ import type {
   PrintType,
 } from "@/lib/box-config/config";
 import type { Face } from "@/lib/box/types";
+import type { DisplayCatalog } from "@/lib/display/config";
 
 // The box configurator's catalogue (seed/configurator.json, edited in the back office later):
 // enabled box models with their standard sizes and prices, and the configurator's settings.
@@ -59,6 +60,33 @@ export async function getBoxCatalog(): Promise<BoxCatalogModel[]> {
         })),
     };
   });
+}
+
+/** The floor display (seed `floorDisplay`), or null when switched off in the back office. */
+export async function getDisplayCatalog(): Promise<DisplayCatalog | null> {
+  "use cache";
+  cacheTag("configurator");
+  cacheLife("days");
+
+  const [model] = await db
+    .select()
+    .from(configModels)
+    .where(and(eq(configModels.type, "display"), eq(configModels.enabled, true)))
+    .orderBy(asc(configModels.sortOrder))
+    .limit(1);
+  if (!model) return null;
+  const options = model.options as Partial<DisplayCatalog>;
+  if (!options.ranges) return null;
+  return {
+    id: model.id,
+    name: model.name,
+    ranges: options.ranges,
+    headerShapes: options.headerShapes ?? ["droit"],
+    sideTops: options.sideTops ?? ["droit"],
+    bases: options.bases ?? ["aucun"],
+    colors: options.colors ?? ["brun"],
+    loadAdvice: options.loadAdvice ?? [],
+  };
 }
 
 const number = (value: unknown, fallback: number) =>

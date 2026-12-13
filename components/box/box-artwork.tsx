@@ -19,13 +19,13 @@ import {
   type Placement,
   type QuarterTurn,
 } from "@/lib/box/artwork";
-import { faceViews, type FaceView } from "@/lib/box/fold3d";
+import { faceViews } from "@/lib/box/fold3d";
 import type { BoxDims, BoxModel, Face } from "@/lib/box/types";
 import { fileExtension } from "@/lib/storage/files";
 import type { BoardColors } from "./box-mesh";
 import { forgetImage, type FaceArtwork } from "./face-texture";
 
-// Print zones and the customer's picture on each (docs/SUR-MESURE.md §3, docs/PLAN.md P2.4):
+// Print zones and the customer's picture on each (docs/SUR-MESURE.md §3–4, docs/PLAN.md P2.4):
 // tick the faces to print, add a file per face (image, or the first page of a PDF through
 // pdf.js), and place it on a 2D preview of the face: drag or arrow keys, size, quarter turns.
 // The 3D box shows the same placement (BoxViewer `artworks`). Each file goes to private storage
@@ -38,10 +38,24 @@ export type FaceItem = FaceArtwork & {
   uploadId?: string;
 };
 
-export type BoxArtworkState = {
-  zones: Face[];
-  items: Partial<Record<Face, FaceItem>>;
+/** A printable face, as the artwork panel shows it (box face, display face…). */
+export type ArtworkFace<K extends string = string> = {
+  face: K;
+  name: string;
+  side: "outside" | "inside";
+  /** Size as seen upright, mm. */
+  w: number;
+  h: number;
+  /** Its shape when not a rectangle (mm, y up, within w × h): the preview is cut to it. */
+  outline?: { x: number; y: number }[];
 };
+
+export type ArtworkState<K extends string = string> = {
+  zones: K[];
+  items: Partial<Record<K, FaceItem>>;
+};
+
+export type BoxArtworkState = ArtworkState<Face>;
 
 const accept = ["png", "jpg", "jpeg", "webp", "svg", "pdf"];
 /** Kept clear of the cut, in millimetres: the same as the bleed (lib/box/dieline.ts). */
@@ -50,50 +64,75 @@ const safeMm = 3;
 const pdfWidth = 2000;
 const faceOrder: Face[] = ["front", "back", "left", "right", "top", "bottom", "inside-top"];
 
-/** The pictures the 3D box shows: only on the zones still ticked. */
-export function shownArtworks(state: BoxArtworkState) {
-  return Object.fromEntries(
-    state.zones.flatMap((face) => {
-      const item = state.items[face];
-      return item ? [[face, item]] : [];
-    }),
-  ) as Partial<Record<Face, FaceArtwork>>;
+/** The pictures the 3D shows: only on the zones still ticked. */
+export function shownArtworks<K extends string>(state: ArtworkState<K>) {
+  const shown: Partial<Record<K, FaceArtwork>> = {};
+  for (const face of state.zones) {
+    const item = state.items[face];
+    if (item) shown[face] = item;
+  }
+  return shown;
 }
 
+type PanelProps<K extends string> = {
+  value: ArtworkState<K>;
+  onChange: (update: (state: ArtworkState<K>) => ArtworkState<K>) => void;
+  /** The face being placed. */
+  active: K | null;
+  onActiveChange: (face: K | null) => void;
+  /**
+   * "zones": tick the faces here too (dev page). "files": the ticked faces only, the zones being
+   * chosen in a step of their own (the configurators).
+   */
+  mode?: "zones" | "files";
+};
+
+/** The box's faces, named and in reading order, for the artwork panel. */
 export function BoxArtwork({
   model,
   dims,
+  colors,
+  ...props
+}: PanelProps<Face> & { model: BoxModel; dims: BoxDims; colors: BoardColors }) {
+  const t = useTranslations("BoxArtwork");
+  const faces = useMemo(
+    () =>
+      faceViews(model, dims)
+        .sort((a, b) => faceOrder.indexOf(a.face) - faceOrder.indexOf(b.face))
+        .map((view) => ({
+          face: view.face,
+          name: t(`faces.${view.face}`),
+          side: view.side,
+          w: view.w,
+          h: view.h,
+        })),
+    [model, dims, t],
+  );
+  return <ArtworkPanel faces={faces} colors={colors} {...props} />;
+}
+
+export function ArtworkPanel<K extends string>({
+  faces,
   colors,
   value,
   onChange,
   active,
   onActiveChange,
   mode = "zones",
-}: {
-  model: BoxModel;
-  dims: BoxDims;
-  colors: BoardColors;
-  value: BoxArtworkState;
-  onChange: (update: (state: BoxArtworkState) => BoxArtworkState) => void;
-  /** The face being placed. */
-  active: Face | null;
-  onActiveChange: (face: Face | null) => void;
-  /**
-   * "zones": tick the faces here too (dev page). "files": the ticked faces only, the zones being
-   * chosen in a step of their own (the configurator).
-   */
-  mode?: "zones" | "files";
+}: PanelProps<K> & {
+  faces: ArtworkFace<K>[];
+  /** The board behind the picture on each side. */
+  colors: { outside: string; inside: string };
 }) {
   const t = useTranslations("BoxArtwork");
-  const views = useMemo(() => faceViews(model, dims), [model, dims]);
   const [status, setStatus] = useState("");
-  const setItem = (face: Face, update: (item: FaceItem) => FaceItem) =>
+  const setItem = (face: K, update: (item: FaceItem) => FaceItem) =>
     onChange((state) => {
       const item = state.items[face];
       return item ? { ...state, items: { ...state.items, [face]: update(item) } } : state;
     });
 
-  function toggle(face: Face, on: boolean) {
+  function toggle(face: K, on: boolean) {
     onChange((state) => ({
       ...state,
       zones: on ? [...state.zones, face] : state.zones.filter((zone) => zone !== face),
@@ -101,7 +140,7 @@ export function BoxArtwork({
     if (!on && active === face) onActiveChange(null);
   }
 
-  function remove(face: Face) {
+  function remove(face: K) {
     const item = value.items[face];
     if (item) {
       URL.revokeObjectURL(item.url);
@@ -115,7 +154,7 @@ export function BoxArtwork({
     if (active === face) onActiveChange(null);
   }
 
-  async function add(view: FaceView, file: File) {
+  async function add(view: ArtworkFace<K>, file: File) {
     const extension = fileExtension(file.name) ?? "";
     if (!accept.includes(extension)) {
       setStatus(t("wrongType", { name: file.name }));
@@ -167,14 +206,12 @@ export function BoxArtwork({
   const groups = (["outside", "inside"] as const)
     .map((side) => ({
       side,
-      views: views
-        .filter(
-          (view) => view.side === side && (mode === "zones" || value.zones.includes(view.face)),
-        )
-        .sort((a, b) => faceOrder.indexOf(a.face) - faceOrder.indexOf(b.face)),
+      views: faces.filter(
+        (view) => view.side === side && (mode === "zones" || value.zones.includes(view.face)),
+      ),
     }))
     .filter((group) => group.views.length > 0);
-  const editing = views.find((view) => view.face === active && value.zones.includes(view.face));
+  const editing = faces.find((view) => view.face === active && value.zones.includes(view.face));
   const editingItem = editing ? value.items[editing.face] : undefined;
 
   return (
@@ -239,7 +276,7 @@ function FaceRow({
   onFile,
   onPlace,
 }: {
-  view: FaceView;
+  view: ArtworkFace;
   checked: boolean;
   item: FaceItem | undefined;
   active: boolean;
@@ -251,7 +288,7 @@ function FaceRow({
   const t = useTranslations("BoxArtwork");
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
-  const name = t(`faces.${view.face}`);
+  const { name } = view;
   const title = (
     <>
       {name}
@@ -363,7 +400,7 @@ function FaceEditor({
   onRemove,
   onDone,
 }: {
-  view: FaceView;
+  view: ArtworkFace;
   item: FaceItem;
   color: string;
   onChange: (placement: Placement) => void;
@@ -377,12 +414,18 @@ function FaceEditor({
     null,
   );
   const { placement } = item;
+  const { name } = view;
   const image = { w: item.width, h: item.height };
   const rect = placedRect(view, image, placement);
-  const name = t(`faces.${view.face}`);
-  // Tall faces (an étui's sides) stay within 320 px high.
+  // Tall faces (an étui's or a display's sides) stay within 320 px high.
   const width = `min(100%, ${Math.round((320 * view.w) / view.h)}px)`;
   const percent = (value: number, of: number) => `${(value / of) * 100}%`;
+  // A shaped face (arched header, side profile) is cut to its outline; y is up in the outline.
+  const clipPath = view.outline
+    ? `polygon(${view.outline
+        .map((p) => `${percent(p.x, view.w)} ${percent(view.h - p.y, view.h)}`)
+        .join(", ")})`
+    : undefined;
 
   function startDrag(event: PointerEvent<HTMLButtonElement>) {
     const box = frame.current?.getBoundingClientRect();
@@ -436,7 +479,12 @@ function FaceEditor({
           ref={frame}
           data-testid="face-preview"
           className="relative overflow-hidden shadow-sm ring-1 ring-line-strong"
-          style={{ aspectRatio: `${view.w} / ${view.h}`, width, backgroundColor: color }}
+          style={{
+            aspectRatio: `${view.w} / ${view.h}`,
+            width,
+            backgroundColor: color,
+            clipPath,
+          }}
         >
           <button
             type="button"

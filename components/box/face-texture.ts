@@ -1,6 +1,9 @@
 import { placedRect, type Placement } from "@/lib/box/artwork";
 import type { FaceView } from "@/lib/box/fold3d";
 
+/** What painting needs of a face: its size as seen and its quarter turns on the texture. */
+export type PaintedFace = Pick<FaceView, "w" | "h" | "turns">;
+
 // Browser only: one printed face of the box painted on a canvas, used as its CanvasTexture
 // (docs/PLAN.md P2.4). The canvas covers the panel as the texture sees it; the picture is drawn
 // in the face's upright frame, turned by the view's quarter turns (lib/box/fold3d.ts faceViews).
@@ -14,7 +17,7 @@ export type FaceArtwork = {
 };
 
 /** Texture pixels per millimetre, capped so a large face stays under 1024 px. */
-export function canvasSize(view: FaceView) {
+export function canvasSize(view: PaintedFace) {
   const panel = view.turns % 2 ? { w: view.h, h: view.w } : { w: view.w, h: view.h };
   const scale = Math.min(4, 1024 / Math.max(panel.w, panel.h));
   return {
@@ -48,7 +51,7 @@ export function forgetImage(url: string) {
 
 export function paintFace(
   canvas: HTMLCanvasElement,
-  view: FaceView,
+  view: PaintedFace,
   options: {
     color: string;
     /** The paper grain (box-mesh.tsx), repeated 4 × 4 like the plain board. */

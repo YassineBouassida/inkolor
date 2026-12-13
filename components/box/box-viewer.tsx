@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CameraControls, ContactShadows, Environment, Lightformer } from "@react-three/drei";
-import { Canvas, type RootState } from "@react-three/fiber";
+import type { CameraControls } from "@react-three/drei";
+import type { RootState } from "@react-three/fiber";
 import { Minus, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import * as THREE from "three";
 import { cn } from "cn";
+import { framing, moveCamera, Stage, withControls, type Frame } from "@/components/three/stage";
 import { Button } from "@/components/ui/button";
 // Not lib/box/index: that would bring the PDF code (pdf-lib) into the browser.
 import { dieline } from "@/lib/box/dieline";
@@ -33,29 +34,15 @@ const directions: Record<Preset, [number, number, number]> = {
   inside: [0, 1.8, 1.2],
 };
 
-const fov = 35;
-
-/**
- * Where to aim and how far to stand to see the whole box at this fold (metres): the distance at
- * which its bounding sphere fills the view, with a margin. BoxMesh stands it centred on the floor.
- */
-function framing(model: BoxModel, dims: BoxDims, fold: number) {
-  const size = foldedBounds(model, dims, fold).getSize(new THREE.Vector3()).multiplyScalar(0.001);
-  const radius = size.length() / 2;
-  return { distance: (radius / Math.sin(((fov / 2) * Math.PI) / 180)) * 1.1, height: size.y / 2 };
+/** The camera's distance and aim for the box at this fold (BoxMesh stands it on the floor). */
+function boxFraming(model: BoxModel, dims: BoxDims, fold: number) {
+  return framing(
+    foldedBounds(model, dims, fold).getSize(new THREE.Vector3()).multiplyScalar(0.001),
+  );
 }
 
-function moveCamera(
-  controls: CameraControls | null,
-  frame: { distance: number; height: number },
-  preset: Preset,
-  animate: boolean,
-) {
-  const [x, y, z] = new THREE.Vector3(...directions[preset])
-    .normalize()
-    .multiplyScalar(frame.distance)
-    .toArray();
-  void controls?.setLookAt(x, y + frame.height, z, 0, frame.height, 0, animate);
+function lookFrom(controls: CameraControls | null, frame: Frame, preset: Preset, animate: boolean) {
+  moveCamera(controls, frame, directions[preset], animate);
 }
 
 // The view that shows a face, when one is being placed (the bottom keeps the current view).
@@ -105,17 +92,18 @@ export function BoxViewer({
   const state = useRef<RootState | null>(null);
 
   // Camera distance and target from the closed box (metres).
-  const frame = useMemo(() => framing(model, dims, 1), [model, dims]);
+  const frame = useMemo(() => boxFraming(model, dims, 1), [model, dims]);
 
   function look(preset: Preset) {
     // "Intérieur" opens the box (when it has a lid) to look inside.
     if (preset === "inside" && opens) setFold(2);
-    moveCamera(controls.current, frame, preset, true);
+    lookFrom(controls.current, frame, preset, true);
   }
   // New box or new size: frame it.
-  useEffect(() => {
-    moveCamera(controls.current, frame, "threeQuarter", false);
-  }, [frame]);
+  useEffect(
+    () => withControls(controls, (current) => lookFrom(current, frame, "threeQuarter", false)),
+    [frame],
+  );
   // A face chosen for placing: show it, the lid opened for its inside, closed for the top.
   const [shownFocus, setShownFocus] = useState(focus);
   if (focus !== shownFocus) {
@@ -125,14 +113,14 @@ export function BoxViewer({
   }
   useEffect(() => {
     const preset = focus ? faceViewPreset[focus] : undefined;
-    if (preset) moveCamera(controls.current, frame, preset, true);
+    if (preset) lookFrom(controls.current, frame, preset, true);
   }, [focus, frame]);
   // Once the fold slider settles, fit the view to the box as it is now (a flat blank is much
   // wider than the closed box), keeping the viewing angle.
   // (camera-controls' fitToBox would also snap the angle to the nearest side: not wanted.)
   useEffect(() => {
     const timer = setTimeout(() => {
-      const current = framing(model, dims, fold);
+      const current = boxFraming(model, dims, fold);
       void controls.current?.setTarget(0, current.height, 0, true);
       void controls.current?.dollyTo(current.distance, true);
     }, 300);
@@ -188,58 +176,24 @@ export function BoxViewer({
 
       {/* Hidden, not unmounted: the 3D keeps its camera when coming back. */}
       <div hidden={tab !== "3d"} className={cn(compact ? "space-y-2 lg:space-y-3" : "space-y-3")}>
-        <div
-          className={cn(
-            "overflow-hidden rounded-2xl border bg-white",
-            compact ? "h-[26vh] min-h-40 lg:aspect-4/3 lg:h-auto" : "aspect-4/3",
-          )}
+        <Stage
+          controls={controls}
+          onCreated={(created) => {
+            state.current = created;
+          }}
+          frame={frame}
+          compact={compact}
+          onStart={() => setSnapshot(null)}
         >
-          <Canvas
-            data-testid="box-canvas"
-            frameloop="demand"
-            dpr={[1, 2]}
-            shadows
-            gl={{ preserveDrawingBuffer: true, antialias: true }}
-            camera={{ position: [0.5, 0.4, 0.6], fov, near: 0.01, far: 20 }}
-            onCreated={(created) => {
-              state.current = created;
-            }}
-          >
-            <color attach="background" args={["#faf7f4"]} />
-            <ambientLight intensity={0.45} />
-            <directionalLight
-              position={[1, 2, 1.4]}
-              intensity={1.1}
-              castShadow
-              shadow-mapSize={[1024, 1024]}
-              shadow-camera-left={-1}
-              shadow-camera-right={1}
-              shadow-camera-top={1}
-              shadow-camera-bottom={-1}
-              shadow-bias={-0.0005}
-              shadow-normalBias={0.002}
-            />
-            <Environment resolution={128}>
-              <Lightformer intensity={2} position={[0, 3, 3]} scale={[6, 2, 1]} />
-              <Lightformer intensity={1} position={[-3, 2, -2]} scale={[3, 3, 1]} />
-            </Environment>
-            <BoxMesh
-              model={model}
-              dims={dims}
-              fold={fold}
-              colors={colors}
-              artworks={artworks}
-              highlighted={highlighted}
-            />
-            <ContactShadows position={[0, 0, 0]} opacity={0.35} scale={3} blur={2.5} far={1.5} />
-            <CameraControls
-              ref={controls}
-              minDistance={frame.distance * 0.3}
-              maxDistance={frame.distance * 3}
-              onStart={() => setSnapshot(null)}
-            />
-          </Canvas>
-        </div>
+          <BoxMesh
+            model={model}
+            dims={dims}
+            fold={fold}
+            colors={colors}
+            artworks={artworks}
+            highlighted={highlighted}
+          />
+        </Stage>
 
         <label className={cn("block", compact ? "space-y-0.5 lg:space-y-1.5" : "space-y-1.5")}>
           <span className={cn("text-sm font-semibold", compact && "sr-only lg:not-sr-only")}>

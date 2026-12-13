@@ -7,7 +7,7 @@ import { isCustomSize } from "@/lib/box-config/config";
 import { boxPrice, type BoxPrice } from "@/lib/box-config/price";
 import { localized } from "@/lib/localized";
 import { dimsText, priceText } from "./format";
-import { scrollToStep } from "./step";
+import { scrollToStep } from "@/components/configurator/step";
 import { stepCount, useConfigurator, useModel } from "./store";
 
 // The live price (docs/SUR-MESURE.md §2–3): unit price TTC and total at the top of the steps,

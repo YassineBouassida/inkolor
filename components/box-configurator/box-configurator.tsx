@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef } from "react";
+import { useMemo, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { cn } from "cn";
 import { shownArtworks } from "@/components/box/box-artwork";
 import { boards } from "@/components/box/box-mesh";
 import { BoxViewerLoader } from "@/components/box/box-viewer-loader";
+import { StepsContext } from "@/components/configurator/step";
+import { StickyViewer } from "@/components/configurator/sticky-viewer";
 import {
   thickness,
   type BoxCatalogModel,
@@ -18,15 +20,12 @@ import { dimsText } from "./format";
 import { PriceBar, StatusCard } from "./price";
 import { SizeStep } from "./size-step";
 import { ArtworkStep, BoardStep, ContactStep, PrintStep, QuantityStep, ZonesStep } from "./steps";
-import { ConfiguratorProvider, useConfigurator, useModel } from "./store";
+import { ConfiguratorProvider, stepCount, useConfigurator, useModel } from "./store";
 
 // The box configurator (docs/SUR-MESURE.md §2–3, mockup docs/design/configurateur-boites.png):
 // the models on top; the 3D viewer on the left (sticky); the seven steps on the right with the
 // live price. Phones: the viewer stays under the header, the steps are an accordion and the
 // price sits in a bar at the bottom.
-
-/** The site header's height on phones (components/site/site-header.tsx). */
-const headerHeight = 76;
 
 export function BoxConfigurator({
   models,
@@ -50,13 +49,15 @@ export function BoxConfigurator({
           <div className="hidden lg:block">
             <StatusCard />
           </div>
-          <SizeStep />
-          <QuantityStep />
-          <BoardStep />
-          <ZonesStep />
-          <PrintStep />
-          <ArtworkStep />
-          <ContactStep whatsapp={whatsapp} />
+          <BoxSteps>
+            <SizeStep />
+            <QuantityStep />
+            <BoardStep />
+            <ZonesStep />
+            <PrintStep />
+            <ArtworkStep />
+            <ContactStep whatsapp={whatsapp} />
+          </BoxSteps>
           <PriceBar />
         </div>
       </div>
@@ -111,40 +112,9 @@ function Viewer() {
     [config.zones, items],
   );
   const name = localized(model.name, locale);
-  const sticky = useRef<HTMLDivElement>(null);
-
-  // What covers the page (header, and the viewer on phones; the price and action bars below)
-  // becomes its scroll padding: a field focused or scrolled to is never hidden under them.
-  useEffect(() => {
-    const element = sticky.current;
-    if (!element) return;
-    const root = document.documentElement;
-    const desktop = window.matchMedia("(min-width: 1024px)");
-    const measure = () => {
-      root.style.scrollPaddingTop = desktop.matches
-        ? "120px"
-        : `${headerHeight + element.offsetHeight + 8}px`;
-      root.style.scrollPaddingBottom = desktop.matches ? "" : "136px";
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    desktop.addEventListener("change", measure);
-    return () => {
-      observer.disconnect();
-      desktop.removeEventListener("change", measure);
-      root.style.scrollPaddingTop = "";
-      root.style.scrollPaddingBottom = "";
-    };
-  }, []);
 
   return (
-    // Phones: under the sticky site header (76 px); large screens: beside the steps.
-    <div
-      ref={sticky}
-      data-sticky-viewer
-      className="sticky top-[76px] z-20 -mx-4 bg-paper px-4 pt-2 pb-1 lg:top-28 lg:mx-0 lg:bg-transparent lg:p-0"
-    >
+    <StickyViewer>
       {geometry && (
         <BoxViewerLoader
           key={config.model}
@@ -161,6 +131,14 @@ function Viewer() {
       <p className="mt-2 hidden text-sm text-ink-soft lg:block">
         {name} · {dimsText(config.size)} · {tb(`colors.${config.board}`)}
       </p>
-    </div>
+    </StickyViewer>
   );
+}
+
+/** The step shell (components/configurator/step.tsx) reads the current step from the store. */
+function BoxSteps({ children }: { children: ReactNode }) {
+  const step = useConfigurator((state) => state.step);
+  const setStep = useConfigurator((state) => state.setStep);
+  const value = useMemo(() => ({ step, setStep, total: stepCount }), [step, setStep]);
+  return <StepsContext.Provider value={value}>{children}</StepsContext.Provider>;
 }
