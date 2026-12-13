@@ -930,6 +930,156 @@
     "centre": "Centrer",
     "fill": "Remplir la face",
     "remove": "Retirer le visuel",
-    "done": "Terminé"
+    "done": "Terminé",
+    "files": "Visuels par face",
+    "noZoneFiles": "Cochez d'abord une zone d'impression."
+  },
+  "BoxConfigurator": {
+    "metaTitle": "Configurateur de boîtes sur mesure | INK'OLORS",
+    "metaDescription": "Choisissez un modèle et une taille, ajoutez votre visuel et voyez votre boîte en 3D. Plan de découpe téléchargeable, prix indicatif ou devis rapide.",
+    "breadcrumb": "Boîtes",
+    "eyebrow": "Configurateur sur mesure",
+    "title": "Configurez votre boîte",
+    "line": "Choisissez un modèle et une taille, ajoutez votre visuel : l'aperçu 3D se met à jour en direct.",
+    "models": {
+      "label": "Modèle de boîte",
+      "sizes": "{count, plural, one {# taille} other {# tailles}}"
+    },
+    "stepsLabel": "Étapes de la configuration",
+    "progress": "Étape {n} / {total}",
+    "chips": {
+      "faces": "{count, plural, =0 {Sans impression} one {# face imprimée} other {# faces imprimées}}",
+      "pieces": "{count} pièces",
+      "custom": "Taille personnalisée"
+    },
+    "unitPrice": "Prix unitaire",
+    "unitPriceNote": "TTC, par pièce",
+    "total": "Total TTC",
+    "onQuote": "Sur devis",
+    "continue": "Continuer",
+    "toQuote": "Demander un devis",
+    "open": "Ouvrir l'étape",
+    "steps": {
+      "size": {
+        "title": "Dimensions",
+        "intro": "Tailles standard, intérieures (longueur × largeur × hauteur, en mm). Prix par pièce TTC, sans impression.",
+        "filters": "Filtrer par activité",
+        "all": "Toutes",
+        "search": "Rechercher une taille ou un usage",
+        "searchPlaceholder": "Ex. 200 ou bougies",
+        "sizes": "Tailles standard",
+        "perPiece": "{price} / pièce",
+        "advice": "Conseillé : {hint}",
+        "white": "Existe en blanc",
+        "none": "Aucune taille ne correspond : essayez une autre recherche ou une taille personnalisée.",
+        "custom": {
+          "open": "Taille personnalisée (sur devis)",
+          "L": "Longueur",
+          "W": "Largeur",
+          "H": "Hauteur",
+          "range": "{min} à {max} mm",
+          "apply": "Appliquer cette taille",
+          "outOfRange": "{label} : entre {min} et {max} mm.",
+          "current": "Taille personnalisée : le prix est établi sur devis."
+        },
+        "find": {
+          "open": "Trouver la boîte pour mon produit",
+          "intro": "Les mesures de votre produit, en mm. Il peut être posé dans n'importe quel sens.",
+          "L": "Longueur",
+          "W": "Largeur",
+          "H": "Hauteur",
+          "margin": "Marge de chaque côté",
+          "search": "Chercher",
+          "results": "Tailles qui conviennent",
+          "choose": "Choisir {size}",
+          "chosen": "Choisie",
+          "noneFits": "Aucune taille standard ne convient.",
+          "useCustom": "Demander {size} sur mesure",
+          "invalid": "Indiquez les trois mesures en millimètres."
+        }
+      },
+      "quantity": {
+        "title": "Quantité",
+        "label": "Nombre de pièces",
+        "less": "Retirer un pack",
+        "more": "Ajouter un pack",
+        "packs": "{packs, plural, one {# pack} other {# packs}} de {step} pièces",
+        "recommended": "Conseillé : à partir de {count} pièces."
+      },
+      "board": {
+        "title": "Carton",
+        "colour": "Couleur",
+        "grade": "Qualité",
+        "colors": {
+          "brun": "Brun kraft",
+          "blanc": "Blanc"
+        },
+        "notWhite": "Pas en blanc dans cette taille",
+        "grades": {
+          "simple-cannelure": "Simple cannelure",
+          "double-cannelure": "Double cannelure",
+          "micro-cannelure": "Micro-cannelure",
+          "carton-compact-350": "Carton compact 350 g",
+          "carton-compact-400": "Carton compact 400 g"
+        },
+        "thickness": "{mm} mm d'épaisseur"
+      },
+      "zones": {
+        "title": "Zones d'impression",
+        "intro": "Cochez les faces à personnaliser : elles s'affichent en violet sur la boîte."
+      },
+      "print": {
+        "title": "Type d'impression",
+        "needZone": "Cochez d'abord une zone d'impression.",
+        "perPiece": "{price} / pièce"
+      },
+      "artwork": {
+        "title": "Création",
+        "intro": "Une image par face (PNG, JPG, SVG ou PDF). Placez-la sur l'aperçu de la face.",
+        "design": "Je n'ai pas de visuel : création graphique par votre équipe",
+        "designNote": "La création graphique est chiffrée dans le devis.",
+        "local": "Vos fichiers ne sont pas inclus dans le lien de cette page."
+      },
+      "contact": {
+        "title": "Vos coordonnées",
+        "city": "Ville",
+        "message": "Message",
+        "messagePlaceholder": "Qu'est-ce que vous vendez ? Vos délais ?",
+        "send": "Envoyer ma demande de devis",
+        "sendSoon": "L'envoi en ligne arrive très bientôt. En attendant, envoyez votre configuration sur WhatsApp.",
+        "whatsapp": "Continuer sur WhatsApp",
+        "info": {
+          "delais": "Délais",
+          "livraison": "Livraison ou retrait",
+          "paiement": "Paiement"
+        },
+        "check": "Notre équipe vérifie votre configuration et vous envoie un devis."
+      }
+    },
+    "summary": {
+      "title": "Récapitulatif",
+      "box": "Boîte {size} · {board}",
+      "boardLine": "Carton, par pièce HT",
+      "printLine": "{print}, par pièce HT",
+      "noPrint": "Sans impression",
+      "printPending": "Type d'impression à choisir",
+      "quantity": "Quantité",
+      "plates": "Clichés (une fois) HT",
+      "platesFree": "Clichés offerts",
+      "totalHt": "Total HT",
+      "vat": "TVA {rate} %",
+      "totalTtc": "Total TTC",
+      "reasons": {
+        "hidden": "Prix établi sur devis.",
+        "customSize": "Taille personnalisée : prix sur devis.",
+        "boardPrice": "Prix de cette taille sur devis.",
+        "printType": "Ce type d'impression est chiffré sur devis.",
+        "printPrice": "Prix de l'impression sur devis.",
+        "platePrice": "Clichés chiffrés sur devis."
+      },
+      "design": "Création graphique : chiffrée dans le devis."
+    },
+    "whatsapp": "Bonjour, je souhaite un devis pour une boîte : {model}, {size}, {board}, {qty} pièces, impression : {print}. Ma configuration : {url}",
+    "priceBar": "Prix de votre boîte"
   }
 }

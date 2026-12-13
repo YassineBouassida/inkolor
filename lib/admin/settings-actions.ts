@@ -113,6 +113,8 @@ export async function saveVatRate(percent: string): Promise<SettingsResult> {
     return { ok: false, errors: [bt("settings.errors.vat")] };
   }
   await save("vatRateBasisPoints", basisPoints, user.id);
+  // The box configurator shows prices TTC from its cached catalogue.
+  updateTag("configurator");
   return { ok: true };
 }
 

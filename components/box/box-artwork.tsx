@@ -68,6 +68,7 @@ export function BoxArtwork({
   onChange,
   active,
   onActiveChange,
+  mode = "zones",
 }: {
   model: BoxModel;
   dims: BoxDims;
@@ -77,6 +78,11 @@ export function BoxArtwork({
   /** The face being placed. */
   active: Face | null;
   onActiveChange: (face: Face | null) => void;
+  /**
+   * "zones": tick the faces here too (dev page). "files": the ticked faces only, the zones being
+   * chosen in a step of their own (the configurator).
+   */
+  mode?: "zones" | "files";
 }) {
   const t = useTranslations("BoxArtwork");
   const views = useMemo(() => faceViews(model, dims), [model, dims]);
@@ -162,7 +168,9 @@ export function BoxArtwork({
     .map((side) => ({
       side,
       views: views
-        .filter((view) => view.side === side)
+        .filter(
+          (view) => view.side === side && (mode === "zones" || value.zones.includes(view.face)),
+        )
         .sort((a, b) => faceOrder.indexOf(a.face) - faceOrder.indexOf(b.face)),
     }))
     .filter((group) => group.views.length > 0);
@@ -170,13 +178,19 @@ export function BoxArtwork({
   const editingItem = editing ? value.items[editing.face] : undefined;
 
   return (
-    <section aria-labelledby="box-artwork-title" className="space-y-4">
-      <div>
-        <h2 id="box-artwork-title" className="text-base font-semibold">
-          {t("zones")}
-        </h2>
-        <p className="mt-1 text-[13px] text-ink-muted">{t("zonesHint")}</p>
-      </div>
+    <section
+      aria-labelledby={mode === "zones" ? "box-artwork-title" : undefined}
+      aria-label={mode === "files" ? t("files") : undefined}
+      className="space-y-4"
+    >
+      {mode === "zones" && (
+        <div>
+          <h2 id="box-artwork-title" className="text-base font-semibold">
+            {t("zones")}
+          </h2>
+          <p className="mt-1 text-[13px] text-ink-muted">{t("zonesHint")}</p>
+        </div>
+      )}
 
       {groups.map((group) => (
         <fieldset key={group.side} className="space-y-2">
@@ -188,14 +202,16 @@ export function BoxArtwork({
               checked={value.zones.includes(view.face)}
               item={value.items[view.face]}
               active={active === view.face}
-              onToggle={(on) => toggle(view.face, on)}
+              onToggle={mode === "zones" ? (on) => toggle(view.face, on) : undefined}
               onFile={(file) => void add(view, file)}
               onPlace={() => onActiveChange(active === view.face ? null : view.face)}
             />
           ))}
         </fieldset>
       ))}
-      {value.zones.length === 0 && <p className="text-sm text-ink-muted">{t("noZone")}</p>}
+      {value.zones.length === 0 && (
+        <p className="text-sm text-ink-muted">{t(mode === "zones" ? "noZone" : "noZoneFiles")}</p>
+      )}
       <p role="status" className="sr-only">
         {status}
       </p>
@@ -227,7 +243,8 @@ function FaceRow({
   checked: boolean;
   item: FaceItem | undefined;
   active: boolean;
-  onToggle: (on: boolean) => void;
+  /** Without it, the face is shown as ticked, by its name only. */
+  onToggle?: (on: boolean) => void;
   onFile: (file: File) => void;
   onPlace: () => void;
 }) {
@@ -235,6 +252,15 @@ function FaceRow({
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
   const name = t(`faces.${view.face}`);
+  const title = (
+    <>
+      {name}
+      {/* Isolated (FSI … PDI): the numbers keep their order in Arabic. */}
+      <span className="ms-1.5 text-xs font-normal text-ink-muted">
+        ⁨{Math.round(view.w)} × {Math.round(view.h)} mm⁩
+      </span>
+    </>
+  );
 
   return (
     <div
@@ -252,23 +278,26 @@ function FaceRow({
       }}
     >
       <div className="flex items-center gap-2.5">
-        <input
-          id={`${id}-zone`}
-          type="checkbox"
-          checked={checked}
-          onChange={(event) => onToggle(event.target.checked)}
-          className="size-4 accent-brand-purple"
-        />
-        <label htmlFor={`${id}-zone`} className="flex-1 text-sm font-medium">
-          {name}
-          {/* Isolated (FSI … PDI): the numbers keep their order in Arabic. */}
-          <span className="ms-1.5 text-xs font-normal text-ink-muted">
-            ⁨{Math.round(view.w)} × {Math.round(view.h)} mm⁩
-          </span>
-        </label>
+        {onToggle && (
+          <input
+            id={`${id}-zone`}
+            type="checkbox"
+            checked={checked}
+            onChange={(event) => onToggle(event.target.checked)}
+            className="size-4 accent-brand-purple"
+          />
+        )}
+        {/* A label only with a checkbox to name. */}
+        {onToggle ? (
+          <label htmlFor={`${id}-zone`} className="flex-1 text-sm font-medium">
+            {title}
+          </label>
+        ) : (
+          <p className="flex-1 text-sm font-medium">{title}</p>
+        )}
       </div>
       {checked && (
-        <div className="mt-2 flex flex-wrap items-center gap-2 ps-6.5">
+        <div className={cn("mt-2 flex flex-wrap items-center gap-2", onToggle && "ps-6.5")}>
           <input
             ref={input}
             type="file"
