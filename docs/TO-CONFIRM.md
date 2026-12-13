@@ -42,8 +42,12 @@ Give the developer the answer; the Arabic needs the same change.
   home page share image (Open Graph) uses the packaging photo once its client agrees; until then
   it is a plain brand card.
 - Sur mesure sizes and prices: `seed/configurator.json` (open question 13, Phase 2).
-- Box artwork: the dashed safe zone on each face is 3 mm from its edges (the same as the bleed,
-  `components/box/box-artwork.tsx`); the shop may want more on corrugated board.
+- Box and floor display artwork: the dashed safe zone on each face is 3 mm from its edges (the
+  same as the bleed: `components/box/box-artwork.tsx`, and the display's PDF templates in
+  `lib/display/template.ts`); the shop may want more on corrugated board.
+- Floor display (P2.6): the ranges in `seed/configurator.json`, the load advice per shelf, and the
+  shapes drawn in 3D (arched header, side tops, tilted shelves at 10°, a 6 cm recessed plinth,
+  boards 5 mm thick) are indicative: the shop draws the production plan.
 - Analytics: which tool, if any (open question 17). The privacy page says there is none today.
 - Data protection: whether the shop must declare its customer data to the INPDP (open question 18).
 - Arabic copy review by a native speaker (open question 10), legal pages included.

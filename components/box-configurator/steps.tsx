@@ -17,7 +17,7 @@ import { localized } from "@/lib/localized";
 import { whatsappHref } from "@/lib/shop";
 import { dimsText, priceText } from "./format";
 import { Summary } from "./price";
-import { Step } from "./step";
+import { Step } from "@/components/configurator/step";
 import { useConfigurator, useModel } from "./store";
 
 // Steps 2–7 of the box configurator (docs/SUR-MESURE.md §3). Step 1 is in size-step.tsx.

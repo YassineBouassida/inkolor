@@ -956,9 +956,7 @@
     "unitPriceNote": "TTC, par pièce",
     "total": "Total TTC",
     "onQuote": "Sur devis",
-    "continue": "Continuer",
     "toQuote": "Demander un devis",
-    "open": "Ouvrir l'étape",
     "steps": {
       "size": {
         "title": "Dimensions",
@@ -1081,5 +1079,176 @@
     },
     "whatsapp": "Bonjour, je souhaite un devis pour une boîte : {model}, {size}, {board}, {qty} pièces, impression : {print}. Ma configuration : {url}",
     "priceBar": "Prix de votre boîte"
+  },
+  "Configurator": {
+    "continue": "Continuer"
+  },
+  "DisplayViewer": {
+    "label": "Aperçu du présentoir",
+    "tabs": {
+      "3d": "3D",
+      "plan": "Plan coté"
+    },
+    "assembly": "Montage",
+    "flat": "À plat",
+    "assembled": "Monté",
+    "presets": {
+      "label": "Vues",
+      "threeQuarter": "Vue 3/4",
+      "front": "Face",
+      "left": "Gauche",
+      "right": "Droite",
+      "back": "Arrière",
+      "top": "Dessus"
+    },
+    "hintMouse": "Glissez pour tourner · molette pour zoomer",
+    "hintTouch": "Glissez pour tourner · pincez pour zoomer",
+    "snapshot": "Capture PNG",
+    "snapshotAlt": "Capture du présentoir",
+    "snapshotDownload": "Télécharger la capture",
+    "planAlt": "Plan coté du présentoir, vue de face et vue de côté",
+    "planDownload": "Télécharger le plan (SVG)",
+    "zoomIn": "Agrandir le plan",
+    "zoomOut": "Réduire le plan",
+    "planNote": "Schéma indicatif : le plan de production est établi par l'atelier."
+  },
+  "DisplayConfigurator": {
+    "metaTitle": "Configurateur de présentoir de sol | INK'OLORS",
+    "metaDescription": "Dimensions, étages, socle, couleur et visuels : composez votre présentoir de sol en carton et voyez-le en 3D. Plan coté et gabarits à télécharger, devis rapide.",
+    "breadcrumb": "Présentoir de sol",
+    "eyebrow": "Configurateur sur mesure",
+    "title": "Configurez votre présentoir",
+    "line": "Réglez les dimensions et les étages, ajoutez vos visuels : l'aperçu 3D se met à jour en direct.",
+    "stepsLabel": "Étapes de la configuration",
+    "progress": "Étape {n} / {total}",
+    "chips": {
+      "shelves": "{count, plural, one {# étage} other {# étages}}",
+      "pieces": "{count, plural, one {# exemplaire} other {# exemplaires}}"
+    },
+    "price": "Prix",
+    "onQuote": "Sur devis",
+    "priceNote": "Chaque présentoir est chiffré par l'atelier selon vos choix.",
+    "toQuote": "Demander un devis",
+    "priceBar": "Prix de votre présentoir",
+    "steps": {
+      "size": {
+        "title": "Dimensions",
+        "intro": "Dimensions extérieures, en centimètres.",
+        "height": "Hauteur totale",
+        "width": "Largeur",
+        "depth": "Profondeur",
+        "headerShape": "Forme du fronton",
+        "headerShapes": {
+          "arrondi": "Arrondi",
+          "droit": "Droit"
+        },
+        "headerHeight": "Hauteur du fronton",
+        "sideTop": "Haut des côtés",
+        "sideTops": {
+          "droit": "Droit",
+          "arrondi": "Arrondi",
+          "descendant-avant": "Descendant vers l'avant"
+        },
+        "band": "Bandeau bas"
+      },
+      "shelves": {
+        "title": "Étages",
+        "count": "Nombre d'étages",
+        "spacing": "Espacement",
+        "auto": "Répartis sur la hauteur",
+        "manual": "Espacement fixe",
+        "spacingValue": "Espace entre deux étages",
+        "heights": "Étages à {list} cm du sol.",
+        "lip": "Rebord avant",
+        "tilt": "Inclinaison",
+        "flat": "Plats",
+        "tilted": "Inclinés vers l'avant"
+      },
+      "base": {
+        "title": "Socle",
+        "options": {
+          "aucun": {
+            "label": "Sans socle",
+            "hint": "Les côtés posent au sol."
+          },
+          "renforce": {
+            "label": "Socle renforcé",
+            "hint": "Plateau et renfort sous l'étage du bas, pour les charges lourdes."
+          },
+          "avec-plinthe": {
+            "label": "Avec plinthe",
+            "hint": "Une plinthe en retrait protège le bas des chocs."
+          }
+        }
+      },
+      "load": {
+        "title": "Charge",
+        "intro": "Combien pèsent les produits posés sur un étage ? Nous vous conseillons le carton.",
+        "label": "Poids prévu par étage",
+        "unit": "kg",
+        "none": "Indiquez un poids pour recevoir un conseil.",
+        "advice": {
+          "simple-cannelure": "Carton simple cannelure : il suffit pour cette charge.",
+          "double-cannelure": "Carton double cannelure conseillé pour cette charge.",
+          "sur-devis": "Charge élevée : notre équipe vous conseillera (renforts, carton plus épais)."
+        }
+      },
+      "color": {
+        "title": "Couleur",
+        "options": {
+          "brun": "Brun kraft",
+          "blanc": "Blanc",
+          "quadri": "Impression quadri totale"
+        },
+        "hints": {
+          "brun": "Le carton naturel, vos visuels par-dessus.",
+          "blanc": "Un fond blanc pour des couleurs plus vives.",
+          "quadri": "Toutes les faces imprimées en couleurs."
+        }
+      },
+      "artwork": {
+        "title": "Visuels",
+        "intro": "Une image par face (PNG, JPG, SVG ou PDF). Placez-la sur l'aperçu de la face ; le visuel des rebords se répète sur chaque étage.",
+        "templates": "Gabarits à télécharger (PDF à l'échelle, avec fond perdu)",
+        "template": "Gabarit {face}",
+        "local": "Vos fichiers ne sont pas inclus dans le lien de cette page."
+      },
+      "quantity": {
+        "title": "Quantité",
+        "label": "Nombre de présentoirs",
+        "less": "Retirer un présentoir",
+        "more": "Ajouter un présentoir"
+      },
+      "contact": {
+        "title": "Vos coordonnées",
+        "city": "Ville",
+        "address": "Adresse de livraison",
+        "message": "Message",
+        "messagePlaceholder": "Qu'allez-vous y présenter ? Vos délais ?",
+        "send": "Envoyer ma demande de devis",
+        "sendSoon": "L'envoi en ligne arrive très bientôt. En attendant, envoyez votre configuration sur WhatsApp.",
+        "whatsapp": "Continuer sur WhatsApp",
+        "check": "Notre équipe vérifie votre {name} et vous envoie un devis, puis un prototype ou un BAT."
+      }
+    },
+    "faces": {
+      "fronton": "Fronton",
+      "cote-gauche": "Côté gauche",
+      "cote-droit": "Côté droit",
+      "bandeau-bas": "Bandeau bas",
+      "rebords": "Rebords d'étages"
+    },
+    "summary": {
+      "title": "Récapitulatif",
+      "size": "Dimensions",
+      "shelves": "Étages",
+      "base": "Socle",
+      "color": "Couleur",
+      "artwork": "Visuels",
+      "quantity": "Quantité",
+      "price": "Prix"
+    },
+    "whatsapp": "Bonjour, je souhaite un devis pour un présentoir de sol : {size}, {shelves} étages, {color}, {qty} exemplaire(s). Ma configuration : {url}",
+    "cm": "cm"
   }
 }

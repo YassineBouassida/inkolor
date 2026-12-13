@@ -21,7 +21,7 @@ export const boards = {
 } satisfies Record<string, BoardColors>;
 
 /** A faint paper grain, shared by every material (made once). */
-function useGrain() {
+export function useGrain() {
   const texture = useMemo(() => {
     const size = 128;
     const canvas = document.createElement("canvas");

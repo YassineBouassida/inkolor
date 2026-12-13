@@ -11,7 +11,7 @@ import { sizesThatFit } from "@/lib/box-config/find";
 import { boardPrice, withVat } from "@/lib/box-config/price";
 import { localized } from "@/lib/localized";
 import { dimsText, priceText } from "./format";
-import { Step } from "./step";
+import { Step } from "@/components/configurator/step";
 import { useConfigurator, useModel } from "./store";
 
 // Step 1 (docs/SUR-MESURE.md §3): the model's standard sizes with activity filters and a search,

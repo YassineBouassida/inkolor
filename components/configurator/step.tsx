@@ -1,14 +1,26 @@
 "use client";
 
-import { useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useContext, useSyncExternalStore, type ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
-import { stepCount, useConfigurator } from "./store";
 
-// One step of the configurator (docs/SUR-MESURE.md §2): every step open on a large screen, as in
-// the mockup; an accordion on phones, where "Continuer" opens the next one.
+// One step of a configurator (docs/SUR-MESURE.md §2): every step open on a large screen, as in
+// the mockup; an accordion on phones, where "Continuer" opens the next one. Each configurator
+// gives its current step through StepsContext (from its own store).
+
+export const StepsContext = createContext<{
+  step: number;
+  setStep: (step: number) => void;
+  total: number;
+} | null>(null);
+
+function useSteps() {
+  const steps = useContext(StepsContext);
+  if (!steps) throw new Error("Step outside StepsContext");
+  return steps;
+}
 
 const desktopQuery = "(min-width: 1024px)";
 
@@ -50,9 +62,8 @@ export function Step({
   summary?: ReactNode;
   children: ReactNode;
 }) {
-  const t = useTranslations("BoxConfigurator");
-  const current = useConfigurator((state) => state.step);
-  const setStep = useConfigurator((state) => state.setStep);
+  const t = useTranslations("Configurator");
+  const { step: current, setStep, total } = useSteps();
   const desktop = useIsDesktop();
   const open = desktop || current === n;
   const number = (
@@ -107,7 +118,7 @@ export function Step({
       </h2>
       <div id={`step-${n}-body`} hidden={!open} className="px-4 pb-5 lg:px-5">
         {children}
-        {!desktop && n < stepCount && (
+        {!desktop && n < total && (
           <Button
             type="button"
             className="mt-5 h-11 w-full text-base font-semibold"

@@ -138,3 +138,23 @@ for someone new to Three.js. Read it before the box and display configurators (P
 - The flat layout is seen from the inside of the board (z up while folding). Walls named in a row
   "front, right, …" seen that way are mirrored on the box: the RSC had left and right swapped.
   The dieline SVG/PDF is mirrored to be drawn from the printed side ("Vu côté impression").
+
+## Floor display (P2.6)
+
+- `lib/display/geometry.ts` describes each part as a flat outline in its own plane (printed side
+  towards its +z) with two matrices: assembled, and laid flat in a kit on the floor. Tested like
+  the box: outer size once assembled, faces turned outwards, the kit flat with nothing on top of
+  anything, tilted shelves turning around their front edge.
+- In 3D a part is an `ExtrudeGeometry` of its outline (the board) plus, when printed, a
+  `ShapeGeometry` on top with the face's canvas texture. Both lie at the same depth: the printed
+  one has `polygonOffset` (factor −1, units −4) so it always wins. Shape UVs come in millimetres:
+  divide them by the part's size (face) or by 30 cm (paper grain), or the texture tiles per mm.
+- "À plat ↔ Monté" blends the two matrices: positions lerped, rotations slerped (decompose /
+  compose), eased, and lifted in the middle by a third of the height so parts don't cross.
+- Both viewers share `components/three/stage.tsx` (canvas, lights, shadows, controls, framing).
+  The shadow camera and the light scale with the object (a 2 m display needs more than ±1 m).
+- The camera controls mount inside the canvas after the viewer's first effects: the first
+  "Vue 3/4" goes through `withControls`, which waits for them, or the page opens on the default
+  camera.
+- Once assembled the display is exactly its height × width × depth: the framing comes from those
+  three numbers, so changing a shelf or a colour doesn't move the camera.
