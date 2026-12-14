@@ -3,6 +3,11 @@ import { notFound } from "next/navigation";
 import { QuoteFollowUp } from "@/components/admin/quote-follow-up";
 import { QuoteLinesEditor } from "@/components/admin/quote-lines-editor";
 import { QuoteSend } from "@/components/admin/quote-send";
+import {
+  BoxQuoteViewer,
+  DisplayQuoteViewer,
+  type QuotePicture,
+} from "@/components/admin/quote-viewer";
 import { Card, StatusBadge } from "@/components/admin/ui";
 import { CheckBadge } from "@/components/product-form/artwork-field";
 import { Button } from "@/components/ui/button";
@@ -24,7 +29,10 @@ import { formatDinars, quoteTotals } from "@/lib/money";
 import { quoteLink } from "@/lib/quotes/link";
 import { summaryWords } from "@/lib/quotes/words";
 import { formatPhone, telHref, whatsappHref } from "@/lib/shop";
-import { signedFileUrl } from "@/lib/storage";
+import { fileExtension, signedFileUrl } from "@/lib/storage";
+import type { BoxConfig } from "@/lib/box-config/config";
+import type { Placement } from "@/lib/box/artwork";
+import type { DisplayConfig } from "@/lib/display/config";
 
 // One quote request (docs/BACK-OFFICE.md): customer, the request in plain words, files with
 // their check badges, price lines, follow-up and timeline. From the 3D configurators: the
@@ -87,6 +95,25 @@ export default async function QuotePage({ params }: PageProps<"/[locale]/admin/d
     const key = `quote.faces.${face}` as "quote.faces.front";
     return bt.has(key) ? bt(key) : face;
   };
+  // The 3D, read only: the configuration as sent, each picture where the customer placed it.
+  const placements = (quote.config?.placements ?? {}) as Record<string, Placement>;
+  const pictures: QuotePicture[] = quote.files.flatMap((file) =>
+    file.purpose === "artwork" && file.status === "uploaded" && file.face && placements[file.face]
+      ? [
+          {
+            face: file.face,
+            url: signedFileUrl(file.id),
+            extension: fileExtension(file.name) ?? "",
+            placement: placements[file.face],
+          },
+        ]
+      : [],
+  );
+  const stored = quote.config?.config;
+  const sent = configurator && stored && typeof stored === "object" ? stored : null;
+  const thickness = (grade: string) =>
+    (quote.modelOptions as { thicknessMm?: Record<string, number> } | null)?.thicknessMm?.[grade] ??
+    3;
   const changed =
     product && quote.modelVersion !== null && quote.productVersion !== quote.modelVersion;
   const model = product && values ? previewModel(product, values) : null;
@@ -245,6 +272,25 @@ export default async function QuotePage({ params }: PageProps<"/[locale]/admin/d
               {quote.message ?? bt("quote.noMessage")}
             </p>
           </Card>
+
+          {sent && (
+            <Card title={bt("quote.viewer")}>
+              {quote.source === "box" ? (
+                <BoxQuoteViewer
+                  config={sent as BoxConfig}
+                  thickness={thickness((sent as BoxConfig).grade)}
+                  title={quote.subject ?? ""}
+                  pictures={pictures}
+                />
+              ) : (
+                <DisplayQuoteViewer
+                  config={sent as DisplayConfig}
+                  title={quote.subject ?? ""}
+                  pictures={pictures}
+                />
+              )}
+            </Card>
+          )}
 
           <Card title={bt("quote.files")}>
             {customerFiles.length === 0 ? (

@@ -14,6 +14,8 @@ say *why* each one is missing; this list says *where* it shows.
 | Social links (Facebook, Instagram…) | Footer (hidden while empty) | none |
 | Who gets the "new request" emails | Emails | every active admin |
 | Quote PDF: validity, delays, payment, conditions, legal footer (matricule fiscal, RIB) | Every quote PDF | "[À confirmer par l'atelier]" (validity: 30 days) |
+| Sur mesure (back office → Configurateur): standard box sizes, their prices brun/blanc, sérigraphie and plate prices, pack sizes, accepted custom sizes, the floor display's ranges | Box and display configurators | placeholder sizes, every price "Sur devis" |
+| Sur mesure info texts: délais, livraison, paiement (Configurateur) | Under the configurators' summary | "[À confirmer par l'atelier]" |
 
 ## 2. Texts to change in the code (messages/fr.json and messages/ar.json)
 
@@ -41,7 +43,8 @@ Give the developer the answer; the Arabic needs the same change.
 - Client approval for each portfolio photo: back office → Réalisations (open question 3). The
   home page share image (Open Graph) uses the packaging photo once its client agrees; until then
   it is a plain brand card.
-- Sur mesure sizes and prices: `seed/configurator.json` (open question 13, Phase 2).
+- Sur mesure: whether sérigraphie is priced per colour **and per printed face**, as assumed
+  (open question 13); the sizes and prices themselves go in back office → Configurateur.
 - Box and floor display artwork: the dashed safe zone on each face is 3 mm from its edges (the
   same as the bleed: `components/box/box-artwork.tsx`, and the display's PDF templates in
   `lib/display/template.ts`); the shop may want more on corrugated board.

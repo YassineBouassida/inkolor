@@ -19,7 +19,8 @@ import {
 const areaClass =
   "w-full resize-y rounded-lg border border-line-strong bg-white px-3 py-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
 
-function useSave() {
+/** Runs a save action, refreshes the page when it worked, and shows "Enregistré" or the errors. */
+export function useSave() {
   const router = useRouter();
   const [result, setResult] = useState<SettingsResult | null>(null);
   const [pending, startTransition] = useTransition();
@@ -50,7 +51,7 @@ function useSave() {
   return { run, pending, feedback };
 }
 
-function Field({
+export function Field({
   id,
   label,
   hint,

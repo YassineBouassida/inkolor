@@ -57,7 +57,8 @@ test("a box request goes with its pictures, 3D view and dieline", async ({ page 
   await page.getByLabel("Nom et prénom").fill("E2E Boîte 3D");
   await page.getByLabel("Téléphone", { exact: false }).first().fill("12");
   await page.getByRole("button", { name: "Envoyer ma demande de devis" }).click();
-  await expect(page.getByText("Ce numéro n'est pas valide.")).toBeVisible();
+  // The first send also uploads the 3D view: longer on a cold dev server.
+  await expect(page.getByText("Ce numéro n'est pas valide.")).toBeVisible({ timeout: 15_000 });
 
   await contact(page, "E2E Boîte 3D");
   await page.getByRole("button", { name: "Envoyer ma demande de devis" }).click();
@@ -89,6 +90,10 @@ test("a box request goes with its pictures, 3D view and dieline", async ({ page 
   await expect(page.getByRole("img", { name: "Aperçu 3D envoyé par le client" })).toBeVisible();
   await expect(page.getByText("Face : Face avant")).toBeVisible();
   await expect(page.getByText("Plan de découpe ·").first()).toBeVisible();
+  // The box in 3D as sent, read only.
+  await expect(
+    page.getByRole("region", { name: "Configuration en 3D" }).locator("canvas"),
+  ).toBeVisible(canvasTimeout);
 });
 
 test("a floor display request goes with its address and plan", async ({ page }) => {
@@ -113,4 +118,7 @@ test("a floor display request goes with its address and plan", async ({ page }) 
   await expect(page.getByText("Présentoir 3D").first()).toBeVisible();
   await expect(page.getByText("Route de Tunis, km 4")).toBeVisible();
   await expect(page.getByText("Plan coté ·")).toBeVisible();
+  await expect(
+    page.getByRole("region", { name: "Configuration en 3D" }).locator("canvas"),
+  ).toBeVisible(canvasTimeout);
 });

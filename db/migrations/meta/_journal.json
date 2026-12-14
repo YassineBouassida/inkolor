@@ -36,6 +36,13 @@
       "when": 1797014825846,
       "tag": "0004_portfolio_edits",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1797279329386,
+      "tag": "0005_configurator_edits",
+      "breakpoints": true
     }
   ]
 }

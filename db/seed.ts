@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { isDeepStrictEqual } from "node:util";
-import { eq, sql } from "drizzle-orm";
+import { eq, isNotNull, sql } from "drizzle-orm";
 import { db, pool } from "./index.ts";
 import {
   configModels,
@@ -102,7 +102,12 @@ await db.transaction(async (tx) => {
       counts.models++;
       continue;
     }
-    const { type, name, sortOrder, options } = row;
+    const { type, name, sortOrder } = row;
+    // Options edited in the back office (Configurateur) stay as the shop set them.
+    const options = existing.optionsEditedAt ? existing.options : row.options;
+    if (existing.optionsEditedAt && !isDeepStrictEqual(existing.options, row.options)) {
+      counts.keptEdits.push(`configurator model ${row.id}`);
+    }
     const changed = !isDeepStrictEqual(
       { type: existing.type, name: existing.name, options: existing.options },
       { type, name, options },
@@ -114,7 +119,15 @@ await db.transaction(async (tx) => {
       .where(eq(configModels.id, row.id));
   }
 
+  // Sizes edited in the back office stay as the shop set them; the others follow the seed.
+  const editedSizes = new Set(
+    (await tx.select().from(configSizes).where(isNotNull(configSizes.editedAt))).map(
+      (size) => `${size.modelId} ${size.lengthMm}×${size.widthMm}×${size.heightMm}`,
+    ),
+  );
   for (const size of configurator.sizes) {
+    const key = `${size.modelId} ${size.lengthMm}×${size.widthMm}×${size.heightMm}`;
+    if (editedSizes.has(key)) continue;
     const { activities, hint, whiteAvailable, sortOrder } = size;
     await tx
       .insert(configSizes)

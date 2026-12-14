@@ -89,7 +89,7 @@ Full spec: `docs/SUR-MESURE.md`. Stack additions: `three`, `@react-three/fiber`,
 - [x] **P2.5 Box configurator `/sur-mesure/boites`.** 7 steps (dimensions with activity filters, search and "trouver ma boîte", quantity in packs, board, print zones, print type, artwork, contact), live unit price + total TTC/HT or "Sur devis", URL-shareable state, mobile layout.
 - [x] **P2.6 Floor display `/sur-mesure/presentoir`.** `lib/display/` geometry, R3F viewer (À plat ↔ Monté), 8 steps (dimensions, shelves, base, load advice, colour, artwork per face, quantity, contact), dimensioned SVG drawing for the quote.
 - [x] **P2.7 Quotes from configurators.** Submit config + snapshot; server regenerates the dieline from `config`; emails + WhatsApp; appears in back office with source Boîte 3D / Présentoir 3D.
-- [ ] **P2.8 Back office: configurator.** `/admin/configurateur` (models on/off, sizes + prices brun/blanc, print and quantity settings, display ranges, info texts); read-only 3D viewer and dieline SVG/PDF downloads in the quote detail.
+- [x] **P2.8 Back office: configurator.** `/admin/configurateur` (models on/off, sizes + prices brun/blanc, print and quantity settings, display ranges, info texts); read-only 3D viewer and dieline SVG/PDF downloads in the quote detail.
 - [ ] **P2.9 Validation with the shop.** One real job per model from configurator to cut sample; fix geometry and copy. Switch `/sur-mesure` chooser cards from "Bientôt" to live, remove `robots: noindex` from the configurator pages and add them to the sitemap.
 
 ## Phase 3: Online ordering

@@ -14,7 +14,8 @@
     "journal": "Journal",
     "settings": "Paramètres",
     "users": "Utilisateurs",
-    "site": "Voir le site"
+    "site": "Voir le site",
+    "configurator": "Configurateur"
   },
   "signedInAs": "Connecté : <b>{name}</b>",
   "role": {
@@ -199,7 +200,8 @@
       "cote-droit": "Côté droit",
       "bandeau-bas": "Bandeau bas",
       "rebords": "Rebords d'étages"
-    }
+    },
+    "viewer": "Configuration en 3D"
   },
   "settings": {
     "title": "Paramètres",
@@ -379,7 +381,16 @@
       "portfolio_unfeatured": "Retirée de la une",
       "portfolio_archived": "Archivée",
       "portfolio_unarchived": "Sortie des archives",
-      "portfolio_moved": "Ordre modifié"
+      "portfolio_moved": "Ordre modifié",
+      "configurator_model_enabled": "Configurateur : {model} activé",
+      "configurator_model_disabled": "Configurateur : {model} désactivé",
+      "configurator_options_changed": "Configurateur : options de {model} modifiées (version {version})",
+      "configurator_size_created": "Configurateur : taille {size} ajoutée ({model})",
+      "configurator_size_changed": "Configurateur : taille {size} modifiée ({model})",
+      "configurator_size_archived": "Configurateur : taille {size} retirée de la vente ({model})",
+      "configurator_size_restored": "Configurateur : taille {size} remise en vente ({model})",
+      "configurator_print_changed": "Configurateur : prix d'impression modifiés",
+      "configurator_texts_changed": "Configurateur : textes d'information modifiés"
     },
     "entity": {
       "quote": "Demande {reference}",
@@ -428,6 +439,108 @@
     "errors": {
       "required": "Le titre et la description en français sont obligatoires.",
       "failed": "L'enregistrement a échoué. Réessayez."
+    }
+  },
+  "configurator": {
+    "title": "Configurateur",
+    "intro": "Les modèles, tailles et prix des configurateurs 3D. Chaque changement est visible tout de suite sur le site.",
+    "openBoxes": "Voir le configurateur de boîtes",
+    "openDisplay": "Voir le configurateur de présentoir",
+    "boxes": "Boîtes",
+    "toggleOn": "Activer {name}",
+    "toggleOff": "Désactiver {name}",
+    "off": "Désactivé : ce modèle n'apparaît plus dans le configurateur.",
+    "version": "Version {version}",
+    "limits": {
+      "title": "Tailles sur mesure acceptées (mm)",
+      "L": "Longueur",
+      "W": "Largeur",
+      "H": "Hauteur",
+      "min": "{dim} min",
+      "max": "{dim} max"
+    },
+    "qty": {
+      "title": "Quantités",
+      "step": "Pièces par pack",
+      "default": "Quantité proposée",
+      "recommended": "Conseillé à partir de"
+    },
+    "saveOptions": "Enregistrer les limites et quantités",
+    "sizes": {
+      "title": "Tailles standard",
+      "hint": "Dimensions intérieures en mm. Prix par pièce HT, en dinars : vide = « Sur devis ».",
+      "L": "L",
+      "W": "l",
+      "H": "h",
+      "priceBrown": "Prix brun",
+      "priceWhite": "Prix blanc",
+      "white": "Existe en blanc",
+      "hintFr": "Conseillé pour (français)",
+      "hintAr": "Conseillé pour (arabe)",
+      "activities": "Activités",
+      "archived": "Hors vente",
+      "archive": "Retirer de la vente",
+      "restore": "Remettre en vente",
+      "add": "Ajouter une taille",
+      "new": "Nouvelle taille",
+      "save": "Enregistrer la taille",
+      "none": "Aucune taille pour ce modèle.",
+      "label": "Taille {size}",
+      "more": "Conseil et activités"
+    },
+    "print": {
+      "title": "Impression et prix",
+      "showPrices": "Afficher les prix sur le site",
+      "showPricesHint": "Désactivé : tout est « Sur devis ».",
+      "hint": "Prix HT en dinars, par couleur et par face imprimée. Vide = « Sur devis ».",
+      "perColourFace": "Sérigraphie, par pièce",
+      "smallRunPerColourFace": "Sérigraphie en petite série, par pièce",
+      "smallRunThreshold": "Petite série en dessous de (pièces)",
+      "platePerColourFace": "Cliché (une fois par commande)",
+      "plateFreeFromQty": "Clichés offerts à partir de (pièces)",
+      "save": "Enregistrer les prix d'impression"
+    },
+    "display": {
+      "title": "Présentoir de sol",
+      "ranges": {
+        "title": "Plages proposées",
+        "height": "Hauteur totale (cm)",
+        "width": "Largeur (cm)",
+        "depth": "Profondeur (cm)",
+        "headerHeight": "Hauteur du fronton (cm)",
+        "bottomBand": "Bandeau bas (cm)",
+        "shelves": "Nombre d'étages",
+        "lip": "Rebord avant (cm)"
+      },
+      "min": "Min",
+      "max": "Max",
+      "default": "Par défaut",
+      "save": "Enregistrer les plages"
+    },
+    "texts": {
+      "title": "Textes d'information",
+      "hint": "Sous le récapitulatif des configurateurs. Vide : rien n'est affiché.",
+      "delais": "Délais",
+      "livraison": "Livraison ou retrait",
+      "paiement": "Paiement",
+      "fr": "{label} (français)",
+      "ar": "{label} (arabe)",
+      "save": "Enregistrer les textes"
+    },
+    "errors": {
+      "limits": "{dim} : nombres entiers de 10 à 3000 mm, le minimum sous le maximum.",
+      "qty": {
+        "step": "Pièces par pack : un nombre entier de 1 à 10 000.",
+        "default": "Quantité proposée : un nombre entier de packs.",
+        "recommended": "Conseillé à partir de : au moins un pack."
+      },
+      "sizeOutside": "La taille {size} sort des nouvelles limites : retirez-la de la vente ou changez-la d'abord.",
+      "size": "{dim} : entre {min} et {max} mm.",
+      "price": "Un prix n'est pas lisible : en dinars, par exemple 1,250.",
+      "duplicate": "La taille {size} existe déjà pour ce modèle.",
+      "smallRunThreshold": "Petite série : un nombre entier de pièces.",
+      "plateFreeFromQty": "Clichés offerts : un nombre entier de pièces.",
+      "range": "{range} : le minimum, la valeur par défaut puis le maximum, en nombres entiers."
     }
   }
 }
