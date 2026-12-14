@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { cn } from "cn";
 import { Breadcrumb } from "@/components/category/category-sections";
+import { ConfiguratorUnavailable } from "@/components/configurator/unavailable";
 import { DisplayConfigurator } from "@/components/display-configurator/display-configurator";
 import { containerClass, Eyebrow } from "@/components/home/section";
 import type { Locale } from "@/i18n/routing";
@@ -65,7 +65,7 @@ async function Configurator({
     getDisplayCatalog(),
     getSiteData(),
   ]);
-  if (!catalog) notFound();
+  if (!catalog) return <ConfiguratorUnavailable />;
   const initial = decodeDisplay(typeof query.c === "string" ? query.c : null, catalog);
 
   return <DisplayConfigurator catalog={catalog} initial={initial} whatsapp={contact.whatsapp} />;

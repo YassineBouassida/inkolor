@@ -177,6 +177,9 @@ export const configModels = mysqlTable("config_models", {
   // The rest of the model from seed/configurator.json: board colours and grades, faces, limits and
   // pack step for boxes; ranges and shapes for the display. Panel geometry lives in lib/box/.
   options: json<Record<string, unknown>>("options").notNull(),
+  // Set when the back office edits the options (quantities, limits, ranges): from then on
+  // `pnpm db:seed` leaves them alone.
+  optionsEditedAt: datetime("options_edited_at", { mode: "date", fsp: 3 }),
   createdAt: createdAt(),
   updatedAt: updatedAt(),
 });
@@ -199,6 +202,8 @@ export const configSizes = mysqlTable(
     priceWhiteMillimes: int("price_white_millimes", { unsigned: true }),
     archived: boolean("archived").notNull().default(false),
     sortOrder: int("sort_order").notNull().default(0),
+    // Set when the back office edits the size: from then on `pnpm db:seed` leaves it alone.
+    editedAt: datetime("edited_at", { mode: "date", fsp: 3 }),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },

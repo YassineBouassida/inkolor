@@ -72,6 +72,24 @@ export function actionText(
         return bt(`journal.actions.portfolio_${action}`);
     }
   }
+  if (entityType === "configurator") {
+    switch (action) {
+      case "model_enabled":
+      case "model_disabled":
+      case "options_changed":
+      case "size_created":
+      case "size_changed":
+      case "size_archived":
+      case "size_restored":
+      case "print_changed":
+      case "texts_changed":
+        return bt(`journal.actions.configurator_${action}`, {
+          model: value("model"),
+          size: value("size"),
+          version: value("version"),
+        });
+    }
+  }
   if (entityType === "customers" && action === "exported") {
     return bt("journal.actions.customers_exported", { count: value("count") });
   }

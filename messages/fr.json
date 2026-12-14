@@ -1099,7 +1099,9 @@
     "continue": "Continuer",
     "sending": "Envoi…",
     "waitUploads": "Un fichier est encore en cours d'envoi : attendez qu'il soit reçu.",
-    "changed": "Le catalogue a changé depuis l'ouverture de la page : rechargez-la et vérifiez vos choix."
+    "changed": "Le catalogue a changé depuis l'ouverture de la page : rechargez-la et vérifiez vos choix.",
+    "unavailable": "Ce configurateur n’est pas disponible pour le moment. Décrivez votre projet : nous vous répondons rapidement.",
+    "unavailableLink": "Décrire mon projet"
   },
   "DisplayViewer": {
     "label": "Aperçu du présentoir",

@@ -32,7 +32,7 @@ export type NewQuoteRequest = {
   uploadIds: string[];
 };
 
-function isDuplicateKey(error: unknown) {
+export function isDuplicateKey(error: unknown) {
   // Drizzle wraps the driver's error: look down the causes.
   for (let current = error; current && typeof current === "object";) {
     if ((current as { code?: string }).code === "ER_DUP_ENTRY") return true;

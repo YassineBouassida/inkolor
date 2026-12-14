@@ -1,6 +1,7 @@
 import { and, asc, count, desc, eq, gte, inArray, like, lt, or, type SQL } from "drizzle-orm";
 import { db } from "@/db";
 import {
+  configModels,
   products,
   quoteLines,
   quoteRequests,
@@ -144,9 +145,11 @@ export async function getQuote(id: number) {
       productSchema: products.schema,
       productSlug: products.slug,
       productVersion: products.version,
+      modelOptions: configModels.options,
     })
     .from(quoteRequests)
     .leftJoin(products, eq(products.id, quoteRequests.productId))
+    .leftJoin(configModels, eq(configModels.id, quoteRequests.modelId))
     .where(eq(quoteRequests.id, id));
   if (!row) return null;
   const [files, lines] = await Promise.all([
@@ -177,6 +180,8 @@ export async function getQuote(id: number) {
     productVersion: row.productVersion,
     /** The product as stored now (the request keeps the version it was made with). */
     productDefinition: row.productSchema,
+    /** A configurator's model as stored now (board thicknesses for the 3D). */
+    modelOptions: row.modelOptions,
     files,
     lines,
   };

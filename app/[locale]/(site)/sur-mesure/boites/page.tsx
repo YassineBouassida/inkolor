@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { cn } from "cn";
 import { BoxConfigurator } from "@/components/box-configurator/box-configurator";
 import { Breadcrumb } from "@/components/category/category-sections";
+import { ConfiguratorUnavailable } from "@/components/configurator/unavailable";
 import { containerClass, Eyebrow } from "@/components/home/section";
 import type { Locale } from "@/i18n/routing";
 import { decodeConfig } from "@/lib/box-config/config";
@@ -69,7 +69,7 @@ async function Configurator({
   ]);
   // Models with a geometry in code and at least one size.
   const models = catalog.filter((model) => boxModels[model.id] && model.sizes.length > 0);
-  if (models.length === 0) notFound();
+  if (models.length === 0) return <ConfiguratorUnavailable />;
   const initial = decodeConfig(
     typeof query.c === "string" ? query.c : null,
     models,
