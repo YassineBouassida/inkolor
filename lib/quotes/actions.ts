@@ -7,6 +7,8 @@ import type { Catalog, Product } from "@/lib/forms/definition";
 import { buildZodSchema, formFields, type FormValues } from "@/lib/forms/engine";
 import { configurationSummary } from "@/lib/forms/summary";
 import { localized } from "@/lib/localized";
+import { price } from "@/lib/pricing/price";
+import { getPriceTable } from "@/lib/pricing/tables";
 import {
   checkContact,
   messages,
@@ -43,6 +45,9 @@ export async function submitProductQuote(input: {
   const artwork = uploadIds.safeParse(input.artwork);
   if (!parsed.success || !artwork.success) return { ok: false, error: "configuration" };
   const values = parsed.data as FormValues;
+  // The indicative total, from the shop's prices as they are now (null: "Sur devis").
+  const table = await getPriceTable(found.id);
+  const priced = price(product, catalog, values, table.rows, table.vatBasisPoints);
 
   const fields = formFields(product, catalog);
   const attached = fields.flatMap((field) =>
@@ -65,6 +70,7 @@ export async function submitProductQuote(input: {
     modelVersion: found.version,
     config: { product: product.slug, values },
     quantity: typeof quantity === "number" ? quantity : null,
+    indicativeTotalMillimes: priced.kind === "price" ? priced.totalTtc : null,
     message: notes || null,
     uploadIds: [...artwork.data, ...attached],
     subject: { fr: localized(product.name, "fr"), ar: localized(product.name, "ar") },

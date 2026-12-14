@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocale, useTranslations } from "next-intl";
 import {
@@ -33,6 +33,7 @@ import { expectedPages, expectedSizeMm, fileChecks, pagesCheck } from "@/lib/art
 import { localized } from "@/lib/localized";
 import { previewModel } from "@/lib/forms/preview";
 import { formatDinars } from "@/lib/money";
+import { productPrice } from "@/lib/pricing/actions";
 import { ArtworkField, defaultArtworkAccept, type ArtworkFile } from "./artwork-field";
 import { FormatPreview } from "./format-preview";
 import {
@@ -51,7 +52,8 @@ import {
 } from "./controls";
 
 // <ProductForm>: any product of seed/products.json as a form (docs/PRODUCT-FORMS.md §2).
-// Prices are computed on the server and passed in; without one (Phase 1) the product is "Sur devis".
+// Prices are computed on the server (lib/pricing/actions.ts) as the choices change; without one
+// the configuration is "Sur devis".
 
 export type ProductPrice = { unitMillimes: number; totalMillimes: number } | null;
 
@@ -91,7 +93,28 @@ export function ProductForm({
   const values = useWatch({ control: form.control }) as FormValues;
   const shown = visibleFieldKeys(fields, values);
   const reasons = quoteReasons(product, catalog, values);
-  const quote = price === null || reasons.length > 0;
+  // The live price (P3.1): asked of the server once the choices settle, never computed here.
+  const [livePrice, setLivePrice] = useState<ProductPrice>(price);
+  const choices = JSON.stringify(values);
+  const priced = product.pricing.mode !== "quote" && reasons.length === 0;
+  useEffect(() => {
+    if (!priced) return;
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      let next: ProductPrice = null;
+      try {
+        next = await productPrice(product.slug, JSON.parse(choices));
+      } catch {
+        // Offline or refused: "Sur devis" until the next change.
+      }
+      if (!cancelled) setLivePrice(next);
+    }, 300);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [choices, priced, product.slug]);
+  const quote = !priced || livePrice === null;
   const preview = previewModel(product, values);
   const [failedSubmit, setFailedSubmit] = useState(false);
 
@@ -368,7 +391,7 @@ export function ProductForm({
             fields={fields}
             values={values}
             catalog={catalog}
-            price={price}
+            price={livePrice}
             reasons={reasons}
             quote={quote}
             busy={busy}
@@ -377,7 +400,7 @@ export function ProductForm({
           {/* Phones: a compact bar that stays above the Appeler / WhatsApp / Devis bar. */}
           <div className="sticky bottom-14 z-30 -mx-4 flex items-center justify-between gap-3 border-t bg-white px-4 py-3 shadow-[0_-2px_8px_rgb(0_0_0/.06)] lg:hidden">
             <p className="text-sm font-semibold text-brand-purple">
-              {quote ? t("box.onQuote") : price && formatDinars(price.totalMillimes)}
+              {quote ? t("box.onQuote") : livePrice && formatDinars(livePrice.totalMillimes)}
             </p>
             <Button type="submit" disabled={busy} className="h-11 px-5 font-semibold">
               {submitLabel}
