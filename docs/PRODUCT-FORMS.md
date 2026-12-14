@@ -132,6 +132,19 @@ from the same numbers. Phase 1 nice-to-have, required for `templateRequired` pro
 - Express delay = admin-set percentage surcharge.
 - **If any needed cell is empty, return `{ quote: true }`.** That's how the site starts on day one: everything is "Sur devis" until the shop fills prices.
 
+As built (P3.1, `lib/pricing/price.ts`, rows of `product_prices`):
+- A row's `combo` is `key=value;key=value` in the order of `pricing.keys` (grid), `material=<value>`
+  (area) or `field=option` (add-on). A hidden field is empty (`lamination=`), a toggle is `oui`,
+  a size is its preset. Custom sizes on a grid product are always on quote.
+- Grid cells have `unit: "tier"` and the tier in `quantity`; a quantity between tiers is on quote.
+- Add-on units: `piece` (× quantity), `order` (once), `m2` and `linear_m` (area products, per
+  piece's billed area or edge), `percent` (of the base, in hundredths of a percent).
+- Express is the add-on row `turnaround=express`, unit `percent`, applied to base + add-ons.
+- A chosen add-on option without a row is on quote, even a plain one: the shop enters 0 for an
+  option that costs nothing extra. Nothing is ever guessed.
+- Delays are not returned yet: they wait for the shop's standard and express delays (PLAN.md,
+  open question 6).
+
 ## 7. Products in the seed
 
 | Slug | Kind | Pricing | Notes |

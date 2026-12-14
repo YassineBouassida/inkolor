@@ -78,7 +78,8 @@ test("a picture per face: zones, upload, placement and the 3D box", async ({ pag
     buffer: await onePagePdf(),
   });
   const top = page.getByRole("region", { name: "Placement : Dessus" });
-  await expect(top.locator("img")).toHaveAttribute("src", /^blob:/);
+  // pdf.js loads its worker and renders the page first: slower on a busy run.
+  await expect(top.locator("img")).toHaveAttribute("src", /^blob:/, { timeout: 15_000 });
   await top.getByRole("button", { name: "Retirer le visuel" }).click();
   await expect(page.getByRole("button", { name: "Ajouter un visuel : Dessus" })).toBeVisible();
 
