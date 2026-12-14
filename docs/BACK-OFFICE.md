@@ -34,6 +34,21 @@ Kanban + list: Nouvelle → Fichier à vérifier → BAT envoyé → BAT validé
 ### Catalogue
 - **Produits** `/admin/produits`: list from `products`; enable/disable; edit names, summary, options through a form generated from the schema (advanced: JSON editor with validation and live form preview). Saving creates a new schema version.
 - **Prix** `/admin/prix` (Phase 3 for 2D products): grid editor per product (rows = option combinations, columns = quantity tiers), CSV export/import so prices can be filled in Excel.
+  As built (P3.2, `lib/admin/price-layout.ts`, `price-csv.ts`, `price-actions.ts`):
+  - The table comes from the product itself: grid keys and their options (a field hidden by
+    `showIf` gives an empty value, a toggle `oui`/`non`, a size its preset, the stickers' size
+    band), the quantity tiers, the add-ons with their unit, express. Area products: a price per m²
+    per material.
+  - Every combination is listed when there are at most 1000 and no number among the keys;
+    otherwise (brochures: page count) the shop adds the rows it prices. Filters per key, 100 rows
+    at a time, the combination kept in view while the tiers scroll.
+  - CSV (grid or materials only): `;` and decimal commas, UTF-8 with BOM, as a French-language
+    Excel opens and saves it; reading also takes `,` or tabs. The import fills the editor (cells
+    in yellow) and nothing is saved before "Enregistrer les prix". Lines missing from the file
+    change nothing, an empty cell removes a price; a file with any wrong line is refused whole.
+  - Saving sends the whole table; the server checks every row against the product, replaces the
+    table in one transaction, logs the counts in the Journal and refreshes the "prices" cache.
+    Rows that no longer fit the product (an option removed) are flagged and dropped on save.
 - **Configurateur** `/admin/configurateur` (Phase 2):
   - Models: enable/disable each box model and the floor display.
   - Sizes per model: add/edit/archive (L, l, h, activities, hint, white available) + **price per piece brun / blanc**.

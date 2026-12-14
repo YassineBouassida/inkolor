@@ -69,6 +69,9 @@ export function comboOf(keys: string[], values: FormValues) {
   return keys.map((key) => `${key}=${comboValue(values[key])}`).join(";");
 }
 
+/** The stickers' size bands (the derived key "sizeBand"), smallest first. */
+export const sizeBands = ["<=50", "<=100", "<=200", ">200"] as const;
+
 // Derived keys (docs/PRODUCT-FORMS.md §6): computed from the values before the lookup.
 const derivations: Record<string, (values: FormValues) => string | null> = {
   // Stickers: the largest side (or the diameter), in bands.
@@ -81,10 +84,10 @@ const derivations: Record<string, (values: FormValues) => string | null> = {
           ? Math.max(dimensions.w, dimensions.h)
           : null;
     if (size === null) return null;
-    if (size <= 50) return "<=50";
-    if (size <= 100) return "<=100";
-    if (size <= 200) return "<=200";
-    return ">200";
+    if (size <= 50) return sizeBands[0];
+    if (size <= 100) return sizeBands[1];
+    if (size <= 200) return sizeBands[2];
+    return sizeBands[3];
   },
 };
 
