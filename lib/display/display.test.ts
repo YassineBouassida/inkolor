@@ -24,6 +24,7 @@ import { faceTemplate, inset } from "./template";
 // The ranges of seed/configurator.json (placeholders until the shop confirms them).
 const catalog: DisplayCatalog = {
   id: "presentoir-sol",
+  version: 1,
   name: { fr: "Présentoir de sol en carton" },
   ranges: {
     height: { min: 120, max: 200, default: 160 },

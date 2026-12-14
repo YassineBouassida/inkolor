@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 import * as THREE from "three";
 import { cn } from "cn";
 import { framing, moveCamera, Stage, withControls, type Frame } from "@/components/three/stage";
+import type { Snapshotter } from "@/components/configurator/request-form";
 import { Button } from "@/components/ui/button";
 // Not lib/box/index: that would bring the PDF code (pdf-lib) into the browser.
 import { dieline } from "@/lib/box/dieline";
@@ -64,6 +65,7 @@ export function BoxViewer({
   highlighted,
   focus,
   compact = false,
+  onSnapshotter,
 }: {
   model: BoxModel;
   dims: BoxDims;
@@ -81,6 +83,8 @@ export function BoxViewer({
    * sight above the steps. Unchanged from lg up.
    */
   compact?: boolean;
+  /** Receives what renders the view as a PNG, once the canvas exists (quote requests). */
+  onSnapshotter?: (take: Snapshotter) => void;
 }) {
   const t = useTranslations("BoxViewer");
   const opens = model.panels.some((panel) => panel.foldOpen !== undefined);
@@ -180,6 +184,10 @@ export function BoxViewer({
           controls={controls}
           onCreated={(created) => {
             state.current = created;
+            onSnapshotter?.(() => {
+              created.gl.render(created.scene, created.camera);
+              return created.gl.domElement.toDataURL("image/png");
+            });
           }}
           frame={frame}
           compact={compact}

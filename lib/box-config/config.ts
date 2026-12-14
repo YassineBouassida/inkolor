@@ -19,6 +19,8 @@ export type BoxCatalogSize = Dims & {
 
 export type BoxCatalogModel = {
   id: string;
+  /** Kept with a quote request: the configuration was made with this version of the model. */
+  version: number;
   name: Localized;
   standard: string;
   boardColors: BoardColor[];

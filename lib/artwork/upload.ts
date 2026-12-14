@@ -28,15 +28,20 @@ function put(url: string, file: File, onProgress: (percent: number) => void) {
 }
 
 /** The upload's id (what a form sends back to attach it) and the server's facts about it. */
-export async function uploadArtwork(
+export function uploadArtwork(file: File, onProgress: (percent: number) => void, face?: string) {
+  return uploadFile(file, { purpose: "artwork", face }, onProgress);
+}
+
+/** Any file a visitor sends: artwork, or the configurators' 3D snapshot. */
+export async function uploadFile(
   file: File,
-  onProgress: (percent: number) => void,
-  face?: string,
+  { purpose, face }: { purpose: "artwork" | "snapshot"; face?: string },
+  onProgress: (percent: number) => void = () => {},
 ): Promise<{ id: string; facts?: ArtworkFacts }> {
   const created = await fetch("/api/uploads", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name: file.name, size: file.size, purpose: "artwork", face }),
+    body: JSON.stringify({ name: file.name, size: file.size, purpose, face }),
   });
   if (!created.ok) throw new Error(String(created.status));
   const { id, upload } = (await created.json()) as { id: string; upload: { url: string } };

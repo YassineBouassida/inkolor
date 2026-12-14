@@ -102,6 +102,7 @@ function Viewer() {
   const config = useConfigurator((state) => state.config);
   const items = useConfigurator((state) => state.items);
   const active = useConfigurator((state) => state.active);
+  const setSnapshotter = useConfigurator((state) => state.setSnapshotter);
   const geometry = boxModels[config.model];
   const dims = useMemo(
     () => ({ ...config.size, t: thickness(model, config.grade) }),
@@ -126,6 +127,7 @@ function Viewer() {
           highlighted={config.zones}
           focus={active}
           compact
+          onSnapshotter={setSnapshotter}
         />
       )}
       <p className="mt-2 hidden text-sm text-ink-soft lg:block">

@@ -38,6 +38,7 @@ export async function getBoxCatalog(): Promise<BoxCatalogModel[]> {
     const options = model.options as Partial<BoxCatalogModel>;
     return {
       id: model.id,
+      version: model.version,
       name: model.name,
       standard: options.standard ?? "",
       boardColors: (options.boardColors ?? ["brun"]) as BoardColor[],
@@ -79,6 +80,7 @@ export async function getDisplayCatalog(): Promise<DisplayCatalog | null> {
   if (!options.ranges) return null;
   return {
     id: model.id,
+    version: model.version,
     name: model.name,
     ranges: options.ranges,
     headerShapes: options.headerShapes ?? ["droit"],

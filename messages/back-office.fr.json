@@ -180,6 +180,25 @@
       "pdfName": "Devis du {date}",
       "whatsappText": "Bonjour {name}, voici votre devis {reference} de l'atelier INK'OLORS : {total} TTC. Pour le voir et l'accepter : {link}",
       "hint": "Le lien envoyé permet au client de voir le devis et de l'accepter en ligne pendant 90 jours."
+    },
+    "address": "Adresse",
+    "configuration": "Configuration",
+    "snapshot": "Aperçu 3D envoyé par le client",
+    "face": "Face : {face}",
+    "plan": "Plan coté",
+    "faces": {
+      "top": "Dessus",
+      "front": "Face avant",
+      "back": "Arrière",
+      "left": "Côté gauche",
+      "right": "Côté droit",
+      "bottom": "Dessous",
+      "inside-top": "Intérieur du couvercle",
+      "fronton": "Fronton",
+      "cote-gauche": "Côté gauche",
+      "cote-droit": "Côté droit",
+      "bandeau-bas": "Bandeau bas",
+      "rebords": "Rebords d'étages"
     }
   },
   "settings": {

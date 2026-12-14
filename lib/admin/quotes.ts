@@ -93,6 +93,8 @@ function where(filters: QuoteFilters) {
 /** What was asked for, in a few words: the product, or what the contact form said. */
 function subjectOf(row: { productName: unknown; config: Record<string, unknown> | null }) {
   if (row.productName) return localized(row.productName as { fr: string }, "fr");
+  // The configurators store their subject with the request (lib/quotes/configurator-actions.ts).
+  if (typeof row.config?.subject === "string") return row.config.subject;
   return row.config?.product === "autre" ? "Autre projet" : null;
 }
 
@@ -156,6 +158,7 @@ export async function getQuote(id: number) {
         status: uploads.status,
         sizeBytes: uploads.sizeBytes,
         checks: uploads.checks,
+        face: uploads.face,
         createdAt: uploads.createdAt,
       })
       .from(uploads)

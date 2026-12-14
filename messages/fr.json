@@ -1044,7 +1044,6 @@
         "message": "Message",
         "messagePlaceholder": "Qu'est-ce que vous vendez ? Vos délais ?",
         "send": "Envoyer ma demande de devis",
-        "sendSoon": "L'envoi en ligne arrive très bientôt. En attendant, envoyez votre configuration sur WhatsApp.",
         "whatsapp": "Continuer sur WhatsApp",
         "info": {
           "delais": "Délais",
@@ -1078,10 +1077,29 @@
       "design": "Création graphique : chiffrée dans le devis."
     },
     "whatsapp": "Bonjour, je souhaite un devis pour une boîte : {model}, {size}, {board}, {qty} pièces, impression : {print}. Ma configuration : {url}",
-    "priceBar": "Prix de votre boîte"
+    "priceBar": "Prix de votre boîte",
+    "request": {
+      "model": "Modèle",
+      "size": "Dimensions intérieures",
+      "customSize": "taille sur mesure",
+      "quantity": "Quantité",
+      "board": "Carton",
+      "zones": "Faces imprimées",
+      "noPrint": "Sans impression",
+      "print": "Impression",
+      "printPending": "à choisir avec l'atelier",
+      "design": "Création graphique",
+      "designAsked": "demandée à l'atelier",
+      "price": "Prix indicatif",
+      "priceValue": "{ttc} TTC ({ht} HT)",
+      "onQuote": "Sur devis"
+    }
   },
   "Configurator": {
-    "continue": "Continuer"
+    "continue": "Continuer",
+    "sending": "Envoi…",
+    "waitUploads": "Un fichier est encore en cours d'envoi : attendez qu'il soit reçu.",
+    "changed": "Le catalogue a changé depuis l'ouverture de la page : rechargez-la et vérifiez vos choix."
   },
   "DisplayViewer": {
     "label": "Aperçu du présentoir",
@@ -1226,7 +1244,6 @@
         "message": "Message",
         "messagePlaceholder": "Qu'allez-vous y présenter ? Vos délais ?",
         "send": "Envoyer ma demande de devis",
-        "sendSoon": "L'envoi en ligne arrive très bientôt. En attendant, envoyez votre configuration sur WhatsApp.",
         "whatsapp": "Continuer sur WhatsApp",
         "check": "Notre équipe vérifie votre {name} et vous envoie un devis, puis un prototype ou un BAT."
       }
@@ -1249,6 +1266,22 @@
       "price": "Prix"
     },
     "whatsapp": "Bonjour, je souhaite un devis pour un présentoir de sol : {size}, {shelves} étages, {color}, {qty} exemplaire(s). Ma configuration : {url}",
-    "cm": "cm"
+    "cm": "cm",
+    "request": {
+      "size": "Dimensions",
+      "header": "Fronton",
+      "headerValue": "{shape}, {height} cm",
+      "sideTop": "Haut des côtés",
+      "band": "Bandeau bas",
+      "shelves": "Étages",
+      "shelvesValue": "{count} · {spacing} · rebord {lip} cm · {tilt}",
+      "spacingAuto": "répartis",
+      "spacingFixed": "tous les {spacing} cm",
+      "base": "Socle",
+      "load": "Charge par étage",
+      "loadValue": "{kg} kg · {advice}",
+      "color": "Couleur",
+      "quantity": "Quantité"
+    }
   }
 }
