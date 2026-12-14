@@ -6,18 +6,18 @@ import { useLocale, useTranslations } from "next-intl";
 import { cn } from "cn";
 import { BoxArtwork, type BoxArtworkState } from "@/components/box/box-artwork";
 import { boards } from "@/components/box/box-mesh";
-import { ContactFields } from "@/components/quote/contact-fields";
+import { RequestForm } from "@/components/configurator/request-form";
+import { Step } from "@/components/configurator/step";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { thickness, whiteAvailable, type BoardColor } from "@/lib/box-config/config";
+import { encodeConfig, thickness, whiteAvailable, type BoardColor } from "@/lib/box-config/config";
 import { boardPrice, printPrice, withVat } from "@/lib/box-config/price";
 import { boxModels } from "@/lib/box/models";
 import type { Face } from "@/lib/box/types";
 import { localized } from "@/lib/localized";
-import { whatsappHref } from "@/lib/shop";
+import { submitBoxQuote } from "@/lib/quotes/configurator-actions";
 import { dimsText, priceText } from "./format";
 import { Summary } from "./price";
-import { Step } from "@/components/configurator/step";
 import { useConfigurator, useModel } from "./store";
 
 // Steps 2–7 of the box configurator (docs/SUR-MESURE.md §3). Step 1 is in size-step.tsx.
@@ -351,10 +351,11 @@ export function ContactStep({ whatsapp }: { whatsapp: string }) {
   const tc = useTranslations("BoxConfigurator");
   const tb = useTranslations("BoxConfigurator.steps.board");
   const locale = useLocale();
-  const id = useId();
   const model = useModel();
   const config = useConfigurator((state) => state.config);
   const settings = useConfigurator((state) => state.settings);
+  const items = useConfigurator((state) => state.items);
+  const snapshotter = useConfigurator((state) => state.snapshotter);
   const print = settings.printTypes.find((type) => type.id === config.print);
 
   // The configuration as a message, with the link that reopens it.
@@ -370,51 +371,23 @@ export function ContactStep({ whatsapp }: { whatsapp: string }) {
 
   return (
     <Step n={7} title={t("title")}>
-      {/* Sent to the shop in P2.7 (docs/PLAN.md): until then, WhatsApp carries the configuration. */}
-      <form className="relative space-y-4" onSubmit={(event) => event.preventDefault()}>
-        <ContactFields idPrefix={`${id}-contact`} errors={[]} company />
-        <div className="space-y-1.5">
-          <label htmlFor={`${id}-city`} className="block text-sm font-semibold">
-            {t("city")}
-          </label>
-          <Input
-            id={`${id}-city`}
-            name="city"
-            autoComplete="address-level2"
-            maxLength={100}
-            className="h-11 border-line-strong bg-white px-3 text-base"
-          />
-        </div>
-        <div className="space-y-1.5">
-          <label htmlFor={`${id}-message`} className="block text-sm font-semibold">
-            {t("message")}
-          </label>
-          <textarea
-            id={`${id}-message`}
-            name="message"
-            rows={4}
-            maxLength={5000}
-            placeholder={t("messagePlaceholder")}
-            className="w-full resize-y rounded-lg border border-line-strong bg-white px-3 py-2.5 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-          />
-        </div>
-
-        <Summary />
-
-        <Button type="submit" disabled className="h-12 w-full text-base font-semibold">
-          {t("send")}
-        </Button>
-        <p className="text-[13px] text-ink-soft">{t("sendSoon")}</p>
-        <a
-          href={whatsappHref(whatsapp)}
-          onClick={(event) => {
-            event.currentTarget.href = whatsappHref(whatsapp, message());
-          }}
-          className="block text-center text-[15px] font-semibold text-brand-purple underline"
-        >
-          {t("whatsapp")}
-        </a>
-      </form>
+      <RequestForm
+        labels={{
+          city: t("city"),
+          message: t("message"),
+          messagePlaceholder: t("messagePlaceholder"),
+          send: t("send"),
+          whatsapp: t("whatsapp"),
+        }}
+        summary={<Summary />}
+        items={items}
+        faces={config.zones}
+        encode={() => encodeConfig(config)}
+        snapshotter={snapshotter}
+        submit={submitBoxQuote}
+        whatsapp={whatsapp}
+        whatsappMessage={message}
+      />
 
       <dl className="mt-5 space-y-1.5 border-t pt-4 text-[13px] text-ink-soft">
         {(["delais", "livraison", "paiement"] as const).map((key) => {

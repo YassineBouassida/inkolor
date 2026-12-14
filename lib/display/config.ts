@@ -23,6 +23,8 @@ export type Range = { min: number; max: number; default: number };
 
 export type DisplayCatalog = {
   id: string;
+  /** Kept with a quote request, like the box models'. */
+  version: number;
   name: Localized;
   ranges: Record<
     "height" | "width" | "depth" | "headerHeight" | "bottomBand" | "shelves" | "lip",

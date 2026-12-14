@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { createStore, useStore, type StoreApi } from "zustand";
 import type { FaceItem } from "@/components/box/box-artwork";
+import type { Snapshotter } from "@/components/configurator/request-form";
 import {
   encodeDisplay,
   normalizeDisplay,
@@ -22,6 +23,9 @@ export type DisplayState = {
   config: DisplayConfig;
   items: Partial<Record<DisplayFace, FaceItem>>;
   active: DisplayFace | null;
+  /** The 3D view as a PNG, once the viewer is up: sent with the request. */
+  snapshotter: Snapshotter | null;
+  setSnapshotter: (snapshotter: Snapshotter) => void;
   step: number;
   update: (change: Partial<DisplayConfig>) => void;
   setItems: (
@@ -44,6 +48,8 @@ function createDisplayStore(catalog: DisplayCatalog, initial: DisplayConfig) {
       set(({ config }) => ({ config: normalizeDisplay({ ...config, ...change }, catalog) })),
     setItems: (update) => set(({ items }) => ({ items: update(items) })),
     setActive: (active) => set({ active }),
+    snapshotter: null,
+    setSnapshotter: (snapshotter) => set({ snapshotter }),
     setStep: (step) => set({ step: Math.min(stepCount, Math.max(1, step)) }),
   }));
 }

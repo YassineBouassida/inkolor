@@ -6,13 +6,14 @@ import { useLocale, useTranslations } from "next-intl";
 import { cn } from "cn";
 import { ArtworkPanel, type ArtworkFace, type ArtworkState } from "@/components/box/box-artwork";
 import { boards } from "@/components/box/box-mesh";
+import { RequestForm } from "@/components/configurator/request-form";
 import { Step } from "@/components/configurator/step";
-import { ContactFields } from "@/components/quote/contact-fields";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
   adviceFor,
   displayFaces,
+  encodeDisplay,
   maxQuantity,
   maxSpacing,
   minShelfGap,
@@ -21,7 +22,7 @@ import {
 } from "@/lib/display/config";
 import { faceOutlines, shelfHeights } from "@/lib/display/geometry";
 import { localized } from "@/lib/localized";
-import { whatsappHref } from "@/lib/shop";
+import { submitDisplayQuote } from "@/lib/quotes/configurator-actions";
 import { useDisplay } from "./store";
 
 // The floor display's eight steps (docs/SUR-MESURE.md §4). Sizes in cm, as the customer
@@ -532,9 +533,10 @@ export function ContactStep({ whatsapp }: { whatsapp: string }) {
   const tc = useTranslations("DisplayConfigurator");
   const tcolor = useTranslations("DisplayConfigurator.steps.color");
   const locale = useLocale();
-  const id = useId();
   const catalog = useDisplay((state) => state.catalog);
   const config = useDisplay((state) => state.config);
+  const items = useDisplay((state) => state.items);
+  const snapshotter = useDisplay((state) => state.snapshotter);
   const message = () =>
     tc("whatsapp", {
       size: sizeText(config),
@@ -543,69 +545,28 @@ export function ContactStep({ whatsapp }: { whatsapp: string }) {
       qty: config.qty,
       url: window.location.href,
     });
-  const fieldClass = "h-11 border-line-strong bg-white px-3 text-base";
 
   return (
     <Step n={8} title={t("title")}>
-      {/* Sent to the shop in P2.7 (docs/PLAN.md): until then, WhatsApp carries the configuration. */}
-      <form className="relative space-y-4" onSubmit={(event) => event.preventDefault()}>
-        <ContactFields idPrefix={`${id}-contact`} errors={[]} company />
-        <div className="flex flex-wrap gap-4">
-          <div className="min-w-0 flex-[1_1_200px] space-y-1.5">
-            <label htmlFor={`${id}-city`} className="block text-sm font-semibold">
-              {t("city")}
-            </label>
-            <Input
-              id={`${id}-city`}
-              name="city"
-              autoComplete="address-level2"
-              maxLength={100}
-              className={fieldClass}
-            />
-          </div>
-          <div className="min-w-0 flex-[1_1_200px] space-y-1.5">
-            <label htmlFor={`${id}-address`} className="block text-sm font-semibold">
-              {t("address")}
-            </label>
-            <Input
-              id={`${id}-address`}
-              name="address"
-              autoComplete="street-address"
-              maxLength={300}
-              className={fieldClass}
-            />
-          </div>
-        </div>
-        <div className="space-y-1.5">
-          <label htmlFor={`${id}-message`} className="block text-sm font-semibold">
-            {t("message")}
-          </label>
-          <textarea
-            id={`${id}-message`}
-            name="message"
-            rows={4}
-            maxLength={5000}
-            placeholder={t("messagePlaceholder")}
-            className="w-full resize-y rounded-lg border border-line-strong bg-white px-3 py-2.5 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-          />
-        </div>
-
-        <Summary />
-
-        <Button type="submit" disabled className="h-12 w-full text-base font-semibold">
-          {t("send")}
-        </Button>
-        <p className="text-[13px] text-ink-soft">{t("sendSoon")}</p>
-        <a
-          href={whatsappHref(whatsapp)}
-          onClick={(event) => {
-            event.currentTarget.href = whatsappHref(whatsapp, message());
-          }}
-          className="block text-center text-[15px] font-semibold text-brand-purple underline"
-        >
-          {t("whatsapp")}
-        </a>
-      </form>
+      <RequestForm
+        labels={{
+          city: t("city"),
+          address: t("address"),
+          message: t("message"),
+          messagePlaceholder: t("messagePlaceholder"),
+          send: t("send"),
+          whatsapp: t("whatsapp"),
+        }}
+        address
+        summary={<Summary />}
+        items={items}
+        faces={displayFaces}
+        encode={() => encodeDisplay(config)}
+        snapshotter={snapshotter}
+        submit={submitDisplayQuote}
+        whatsapp={whatsapp}
+        whatsappMessage={message}
+      />
       <p className="mt-5 border-t pt-4 text-[13px] text-ink-soft">
         {t("check", { name: localized(catalog.name, locale) })}
       </p>

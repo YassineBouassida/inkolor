@@ -27,8 +27,20 @@ import { formatPhone, telHref, whatsappHref } from "@/lib/shop";
 import { signedFileUrl } from "@/lib/storage";
 
 // One quote request (docs/BACK-OFFICE.md): customer, the request in plain words, files with
-// their check badges, price lines, follow-up and timeline. 3D sources (viewer, dieline) come with
-// the configurators in Phase 2.
+// their check badges, price lines, follow-up and timeline. From the 3D configurators: the
+// configuration as summarised when it was sent, the customer's 3D view, each picture's face and
+// the dieline or plan made by the server (P2.7). The read-only 3D viewer comes with P2.8.
+
+/** A configurator request's summary rows, as stored with it. */
+function configuratorLines(config: Record<string, unknown> | null) {
+  const lines = config?.lines;
+  if (!Array.isArray(lines)) return [];
+  return lines.flatMap((line, index) =>
+    line && typeof line.label === "string" && typeof line.value === "string"
+      ? [{ key: `config-${index}`, label: line.label, value: line.value }]
+      : [],
+  );
+}
 
 function megabytes(bytes: number) {
   return `${(bytes / 1024 / 1024).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} Mo`;
@@ -62,6 +74,19 @@ export default async function QuotePage({ params }: PageProps<"/[locale]/admin/d
   } catch {
     summary = [];
   }
+  const configurator = quote.source === "box" || quote.source === "display";
+  if (configurator) summary = configuratorLines(quote.config);
+  const snapshot = quote.files.find(
+    (file) => file.purpose === "snapshot" && file.status === "uploaded",
+  );
+  const purposeLabel = (purpose: string) =>
+    purpose === "dieline" && quote.source === "display"
+      ? bt("quote.plan")
+      : bt(`quote.purpose.${purpose as "artwork"}`);
+  const faceLabel = (face: string) => {
+    const key = `quote.faces.${face}` as "quote.faces.front";
+    return bt.has(key) ? bt(key) : face;
+  };
   const changed =
     product && quote.modelVersion !== null && quote.productVersion !== quote.modelVersion;
   const model = product && values ? previewModel(product, values) : null;
@@ -150,6 +175,12 @@ export default async function QuotePage({ params }: PageProps<"/[locale]/admin/d
                   <dd>{quote.city}</dd>
                 </>
               )}
+              {quote.address && (
+                <>
+                  <dt className="text-ink-muted">{bt("quote.address")}</dt>
+                  <dd className="whitespace-pre-line">{quote.address}</dd>
+                </>
+              )}
             </dl>
             <div className="mt-4 flex flex-wrap gap-2">
               <Button asChild className="h-10 px-4">
@@ -196,6 +227,19 @@ export default async function QuotePage({ params }: PageProps<"/[locale]/admin/d
               ))}
             </dl>
             {changed && <p className="mt-3 text-xs text-ink-muted">{bt("quote.productChanged")}</p>}
+            {snapshot && (
+              <figure className="mt-5">
+                {/* eslint-disable-next-line @next/next/no-img-element -- a signed private file */}
+                <img
+                  src={signedFileUrl(snapshot.id)}
+                  alt={bt("quote.snapshot")}
+                  className="max-h-80 w-full rounded-lg border bg-paper object-contain"
+                />
+                <figcaption className="mt-1.5 text-xs text-ink-muted">
+                  {bt("quote.snapshot")}
+                </figcaption>
+              </figure>
+            )}
             <h3 className="mt-5 mb-1.5 text-sm font-semibold">{bt("quote.message")}</h3>
             <p className="text-[15px] whitespace-pre-line text-ink-soft">
               {quote.message ?? bt("quote.noMessage")}
@@ -218,7 +262,10 @@ export default async function QuotePage({ params }: PageProps<"/[locale]/admin/d
                         <span className="min-w-0">
                           <span className="block truncate font-medium">{file.name}</span>
                           <span className="text-xs text-ink-muted">
-                            {bt(`quote.purpose.${file.purpose}`)} · {megabytes(file.sizeBytes)}
+                            {purposeLabel(file.purpose)}
+                            {file.face && ` · ${bt("quote.face", { face: faceLabel(file.face) })}`}
+                            {" · "}
+                            {megabytes(file.sizeBytes)}
                             {file.status !== "uploaded" && ` · ${bt("quote.notUploaded")}`}
                           </span>
                         </span>

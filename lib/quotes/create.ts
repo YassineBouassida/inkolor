@@ -16,6 +16,10 @@ export type NewQuoteRequest = {
   modelVersion?: number | null;
   config: Record<string, unknown> | null;
   quantity: number | null;
+  /** Computed on the server, TTC; null = "Sur devis". */
+  indicativeTotalMillimes?: number | null;
+  city?: string | null;
+  address?: string | null;
   name: string;
   company: string | null;
   /** E.164. */

@@ -13,6 +13,7 @@ import { boxPrice } from "./price";
 // Test fixtures only: the real prices are entered by the shop in the back office.
 const mailer: BoxCatalogModel = {
   id: "mailer-0427",
+  version: 1,
   name: { fr: "Boîte d'expédition à rabat" },
   standard: "FEFCO 0427",
   boardColors: ["brun", "blanc"],

@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { createStore, useStore, type StoreApi } from "zustand";
 import type { FaceItem } from "@/components/box/box-artwork";
+import type { Snapshotter } from "@/components/configurator/request-form";
 import {
   defaultConfig,
   encodeConfig,
@@ -28,6 +29,9 @@ export type ConfiguratorState = {
   items: Partial<Record<Face, FaceItem>>;
   /** The face being placed on its 2D preview. */
   active: Face | null;
+  /** The 3D view as a PNG, once the viewer is up: sent with the request. */
+  snapshotter: Snapshotter | null;
+  setSnapshotter: (snapshotter: Snapshotter) => void;
   /** The step being worked on (1–7): progress, and the open step on phones. */
   step: number;
   update: (change: Partial<BoxConfig>) => void;
@@ -72,6 +76,8 @@ export function createConfiguratorStore(
     },
     setItems: (update) => set(({ items }) => ({ items: update(items) })),
     setActive: (active) => set({ active }),
+    snapshotter: null,
+    setSnapshotter: (snapshotter) => set({ snapshotter }),
     setStep: (step) => set({ step: Math.min(stepCount, Math.max(1, step)) }),
   }));
 }

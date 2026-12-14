@@ -88,6 +88,7 @@ function Viewer() {
   const config = useDisplay((state) => state.config);
   const items = useDisplay((state) => state.items);
   const active = useDisplay((state) => state.active);
+  const setSnapshotter = useDisplay((state) => state.setSnapshotter);
   const artworks = useMemo(() => shownArtworks({ zones: displayFaces, items }), [items]);
   const name = localized(catalog.name, locale);
 
@@ -99,6 +100,7 @@ function Viewer() {
         artworks={artworks}
         focus={active}
         compact
+        onSnapshotter={setSnapshotter}
       />
       <p className="mt-2 hidden text-sm text-ink-soft lg:block">
         {name} · {sizeText(config)} · {t("chips.shelves", { count: config.shelves.count })}

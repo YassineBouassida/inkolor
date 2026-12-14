@@ -9,6 +9,7 @@ import * as THREE from "three";
 import { cn } from "cn";
 import type { FaceArtwork } from "@/components/box/face-texture";
 import { framing, moveCamera, Stage, withControls, type Frame } from "@/components/three/stage";
+import type { Snapshotter } from "@/components/configurator/request-form";
 import { Button } from "@/components/ui/button";
 import type { DisplayConfig, DisplayFace } from "@/lib/display/config";
 import { displaySVG } from "@/lib/display/drawing";
@@ -58,6 +59,7 @@ export function DisplayViewer({
   artworks,
   focus,
   compact = false,
+  onSnapshotter,
 }: {
   config: DisplayConfig;
   /** For the drawing's title block: "Présentoir de sol en carton". */
@@ -66,6 +68,8 @@ export function DisplayViewer({
   /** The face being placed: the camera turns to it, and it is outlined. */
   focus?: DisplayFace | null;
   compact?: boolean;
+  /** Receives what renders the view as a PNG, once the canvas exists (quote requests). */
+  onSnapshotter?: (take: Snapshotter) => void;
 }) {
   const t = useTranslations("DisplayViewer");
   const [tab, setTab] = useState<"3d" | "plan">("3d");
@@ -153,6 +157,10 @@ export function DisplayViewer({
           controls={controls}
           onCreated={(created) => {
             state.current = created;
+            onSnapshotter?.(() => {
+              created.gl.render(created.scene, created.camera);
+              return created.gl.domElement.toDataURL("image/png");
+            });
           }}
           frame={frame}
           compact={compact}
