@@ -43,6 +43,13 @@
       "when": 1797279329386,
       "tag": "0005_configurator_edits",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1797314627510,
+      "tag": "0006_orders",
+      "breakpoints": true
     }
   ]
 }

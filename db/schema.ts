@@ -320,6 +320,119 @@ export const quoteLines = mysqlTable(
   (t) => [index("quote_lines_quote_request_idx").on(t.quoteRequestId)],
 );
 
+// Online ordering (docs/PLAN.md P3.3). The cart lives on the server, keyed by a random id in an
+// httpOnly cookie: what it holds are choices, never prices (recomputed every time it's shown).
+export const cartItems = mysqlTable(
+  "cart_items",
+  {
+    id: id(),
+    cartId: varchar("cart_id", { length: 36 }).notNull(),
+    productId: intRef("product_id")
+      .notNull()
+      .references(() => products.id, { onDelete: "cascade" }),
+    // The product's version when added: checked again against the product as it is now.
+    productVersion: int("product_version", { unsigned: true }).notNull(),
+    values: json<Record<string, unknown>>("values").notNull(),
+    // Print files (`uploads` ids), attached to the order when it's placed.
+    artwork: json<string[]>("artwork").notNull(),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index("cart_items_cart_idx").on(t.cartId)],
+);
+
+// Order statuses follow the production board (P3.5): new → files to check → BAT sent → BAT
+// approved → in production → ready / shipped → delivered.
+export const orderStatuses = [
+  "new",
+  "file_check",
+  "proof_sent",
+  "proof_approved",
+  "production",
+  "ready",
+  "shipped",
+  "delivered",
+  "cancelled",
+] as const;
+export const paymentMethods = ["cash", "transfer", "d17"] as const;
+export const paymentStatuses = ["pending", "proof_received", "deposit_paid", "paid"] as const;
+export const fulfilments = ["pickup", "delivery"] as const;
+export type PaymentMethod = (typeof paymentMethods)[number];
+export type Fulfilment = (typeof fulfilments)[number];
+
+export type OrderLine = { label: string; value: string };
+
+export const orders = mysqlTable(
+  "orders",
+  {
+    id: id(),
+    // "CMD-2026-0001"
+    reference: varchar("reference", { length: 20 }).notNull().unique(),
+    status: mysqlEnum("status", orderStatuses).notNull().default("new"),
+    // An order made from an accepted quote: one order per quote.
+    quoteRequestId: intRef("quote_request_id")
+      .unique()
+      .references(() => quoteRequests.id, { onDelete: "set null" }),
+    name: varchar("name", { length: 150 }).notNull(),
+    company: varchar("company", { length: 150 }),
+    // Matricule fiscal, optional (companies want it on the invoice).
+    taxId: varchar("tax_id", { length: 30 }),
+    phone: varchar("phone", { length: 16 }).notNull(),
+    email: varchar("email", { length: 255 }).notNull(),
+    fulfilment: mysqlEnum("fulfilment", fulfilments).notNull(),
+    city: varchar("city", { length: 100 }),
+    address: text("address"),
+    paymentMethod: mysqlEnum("payment_method", paymentMethods).notNull(),
+    paymentStatus: mysqlEnum("payment_status", paymentStatuses).notNull().default("pending"),
+    // Computed on the server when the order is placed. Delivery isn't included: its fee is
+    // confirmed by the shop (docs/PLAN.md, open question 7).
+    totalHtMillimes: int("total_ht_millimes", { unsigned: true }).notNull(),
+    vatMillimes: int("vat_millimes", { unsigned: true }).notNull(),
+    totalTtcMillimes: int("total_ttc_millimes", { unsigned: true }).notNull(),
+    vatBasisPoints: smallint("vat_basis_points", { unsigned: true }).notNull(),
+    // The deposit asked for when the order was placed (setting), if any.
+    depositBasisPoints: smallint("deposit_basis_points", { unsigned: true }),
+    depositMillimes: int("deposit_millimes", { unsigned: true }),
+    message: text("message"),
+    locale: mysqlEnum("locale", ["fr", "ar"]).notNull().default("fr"),
+    customerId: userRef("customer_id").references(() => users.id, { onDelete: "set null" }),
+    // Never shown to the customer.
+    internalNotes: text("internal_notes"),
+    archived: boolean("archived").notNull().default(false),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    index("orders_status_idx").on(t.status),
+    index("orders_created_at_idx").on(t.createdAt),
+    index("orders_email_idx").on(t.email),
+  ],
+);
+
+export const orderItems = mysqlTable(
+  "order_items",
+  {
+    id: id(),
+    orderId: intRef("order_id")
+      .notNull()
+      .references(() => orders.id, { onDelete: "cascade" }),
+    position: smallint("position", { unsigned: true }).notNull().default(0),
+    productId: intRef("product_id").references(() => products.id, { onDelete: "set null" }),
+    productVersion: int("product_version", { unsigned: true }),
+    // The choices and a copy of the product as it was ordered (docs/PRODUCT-FORMS.md §1), or
+    // the quote line it comes from.
+    config: json<Record<string, unknown>>("config"),
+    designation: varchar("designation", { length: 500 }).notNull(),
+    // The options in plain words, in both languages, as shown when ordering.
+    summary: json<{ fr: OrderLine[]; ar: OrderLine[] }>("summary").notNull(),
+    quantity: int("quantity", { unsigned: true }).notNull(),
+    // HT for the whole line (a grid price is a total per tier, not always a whole unit price).
+    totalHtMillimes: int("total_ht_millimes").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [index("order_items_order_idx").on(t.orderId)],
+);
+
 export const uploadPurposes = [
   "artwork",
   "photo",
@@ -327,6 +440,7 @@ export const uploadPurposes = [
   "dieline",
   "quote_pdf",
   "bat",
+  "payment_proof",
 ] as const;
 
 // Files in the private bucket (P0.6). Read only through signed URLs, by an admin or the owner.
@@ -348,6 +462,8 @@ export const uploads = mysqlTable(
     quoteRequestId: intRef("quote_request_id").references(() => quoteRequests.id, {
       onDelete: "set null",
     }),
+    // Print files and payment proofs of an order.
+    orderId: intRef("order_id").references(() => orders.id, { onDelete: "set null" }),
     // Box or display face the artwork is placed on (3D configurators).
     face: varchar("face", { length: 30 }),
     // Results of the automatic file checks, shown as badges.
@@ -355,7 +471,10 @@ export const uploads = mysqlTable(
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },
-  (t) => [index("uploads_quote_request_idx").on(t.quoteRequestId)],
+  (t) => [
+    index("uploads_quote_request_idx").on(t.quoteRequestId),
+    index("uploads_order_idx").on(t.orderId),
+  ],
 );
 
 export const settings = mysqlTable("settings", {

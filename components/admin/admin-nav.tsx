@@ -11,6 +11,7 @@ import {
   Package,
   ScrollText,
   Settings,
+  ShoppingBag,
   Tags,
   UserCog,
   Users,
@@ -35,6 +36,7 @@ import { bt } from "@/lib/admin/i18n";
 const items = [
   { key: "dashboard", href: "/admin", Icon: LayoutDashboard, adminOnly: false },
   { key: "quotes", href: "/admin/devis", Icon: FileText, adminOnly: false },
+  { key: "orders", href: "/admin/commandes", Icon: ShoppingBag, adminOnly: false },
   { key: "customers", href: "/admin/clients", Icon: Users, adminOnly: false },
   { key: "portfolio", href: "/admin/realisations", Icon: Images, adminOnly: false },
   { key: "products", href: "/admin/produits", Icon: Package, adminOnly: true },

@@ -11,7 +11,7 @@ import { localized } from "@/lib/localized";
 // Journal (docs/BACK-OFFICE.md), admin only: the audit log, newest first, 50 at a time
 // ("Plus anciens" continues from the last entry shown).
 
-const types = ["quote", "portfolio", "setting", "user", "product", "customers"] as const;
+const types = ["quote", "order", "portfolio", "setting", "user", "product", "customers"] as const;
 const perPage = 50;
 
 export default async function JournalPage({ searchParams }: PageProps<"/[locale]/admin/journal">) {
@@ -96,6 +96,17 @@ export default async function JournalPage({ searchParams }: PageProps<"/[locale]
           </Link>
         );
       }
+      case "order":
+        return (
+          <Link
+            href={`/admin/commandes/${entry.entityId}`}
+            className="text-brand-purple hover:underline"
+          >
+            {bt("journal.entity.order", {
+              reference: String(entry.data?.reference ?? `#${entry.entityId}`),
+            })}
+          </Link>
+        );
       case "product":
         return (
           <Link

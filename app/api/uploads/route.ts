@@ -18,7 +18,7 @@ const createUpload = z.object({
   name: z.string().min(1).max(500),
   size: z.number().int().positive(),
   // Files the server makes itself (dieline, quote PDF, BAT) never come through here.
-  purpose: z.enum(["artwork", "photo", "snapshot"]),
+  purpose: z.enum(["artwork", "photo", "snapshot", "payment_proof"]),
   face: z.string().max(30).optional(),
 });
 
