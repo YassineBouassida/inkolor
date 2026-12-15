@@ -18,14 +18,15 @@ import {
 import { ProductOrder } from "@/components/product-form/product-order";
 import { BoxDrawing, DisplayDrawing, ProjectDrawing } from "@/components/sur-mesure/illustrations";
 import { Button } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { getFormCatalog, getProduct } from "@/lib/catalog";
 import { getPortfolio } from "@/lib/portfolio";
 import { formatPhone, telHref, whatsappHref } from "@/lib/shop";
 import { getSiteData } from "@/lib/site-data";
 
-// docs/SUR-MESURE.md §1, mockup docs/design/sur-mesure.png. Until the configurators ship
-// (P2.5, P2.6) their cards say "Bientôt" and lead to the custom-job form below.
+// docs/SUR-MESURE.md §1, mockup docs/design/sur-mesure.png. The chooser leads to the box and
+// display configurators; any other project goes through the custom-job form below.
 
 const projectProduct = "projet-sur-mesure";
 
@@ -52,7 +53,7 @@ export default async function SurMesurePage({ params }: PageProps<"/[locale]/sur
     getProduct(projectProduct),
     getFormCatalog(),
   ]);
-  // The custom-job form is the page's way in until the configurators exist.
+  // The custom-job form: for every project the configurators don't cover.
   if (!project) notFound();
   const { gallery, categories } = portfolioGallery(portfolio, ["packaging", "plv"], locale);
   const [first, second = first] = contact.phones;
@@ -65,9 +66,9 @@ export default async function SurMesurePage({ params }: PageProps<"/[locale]/sur
     "bg-cmyk-key text-white",
   ];
   const cards = [
-    { key: "boxes", Drawing: BoxDrawing, soon: true },
-    { key: "display", Drawing: DisplayDrawing, soon: true },
-    { key: "other", Drawing: ProjectDrawing, soon: false },
+    { key: "boxes", Drawing: BoxDrawing, href: "/sur-mesure/boites" },
+    { key: "display", Drawing: DisplayDrawing, href: "/sur-mesure/presentoir" },
+    { key: "other", Drawing: ProjectDrawing, href: "#projet" },
   ] as const;
   const features = [
     { key: "preview", Icon: Box },
@@ -169,32 +170,44 @@ export default async function SurMesurePage({ params }: PageProps<"/[locale]/sur
           <h2 className={h2Class}>{t("chooser.title")}</h2>
           <p className={cn(introClass, "mb-9")}>{t("chooser.text")}</p>
           <ul className="grid gap-4 md:grid-cols-3">
-            {cards.map(({ key, Drawing, soon }) => (
-              <li key={key}>
-                <a
-                  href="#projet"
-                  className="flex h-full flex-col overflow-hidden rounded-xl border bg-white text-ink transition-shadow hover:shadow-lg"
-                >
+            {cards.map(({ key, Drawing, href }) => {
+              const className =
+                "flex h-full flex-col overflow-hidden rounded-xl border bg-white text-ink transition-shadow hover:shadow-lg";
+              const content = (
+                <>
                   <div className="flex h-44 items-center justify-center bg-purple-tint">
                     <Drawing />
                   </div>
                   <div className="flex flex-1 flex-col p-5">
                     <div className="mb-2.5 flex flex-wrap gap-1.5">
                       <Chip className="tracking-wider uppercase">{t(`chooser.${key}.tag`)}</Chip>
-                      {soon && <Chip className="bg-cmyk-yellow text-ink">{t("chooser.soon")}</Chip>}
                     </div>
                     <h3 className="text-lg font-semibold">{t(`chooser.${key}.title`)}</h3>
                     <p className="mt-1.5 text-[15px] leading-relaxed text-ink-soft">
                       {t(`chooser.${key}.text`)}
                     </p>
                     <span className="mt-auto inline-flex items-center gap-1 pt-4 text-[15px] font-semibold text-brand-purple">
-                      {soon ? t("chooser.waiting") : t("chooser.other.cta")}
+                      {t(`chooser.${key}.cta`)}
                       <ArrowRight className="size-4 rtl:rotate-180" aria-hidden />
                     </span>
                   </div>
-                </a>
-              </li>
-            ))}
+                </>
+              );
+              return (
+                <li key={key}>
+                  {/* The configurators are pages of their own; "Un autre projet" is the form below. */}
+                  {href.startsWith("#") ? (
+                    <a href={href} className={className}>
+                      {content}
+                    </a>
+                  ) : (
+                    <Link href={href} className={className}>
+                      {content}
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
           </ul>
           <p className="mt-8 text-[13px] font-semibold tracking-widest text-brand-purple-mid uppercase">
             {t("chooser.featuresLabel")}

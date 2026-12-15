@@ -4,14 +4,19 @@ import { cn } from "cn";
 import { Link } from "@/i18n/navigation";
 import { Chip, containerClass } from "./section";
 
-// Business priority (docs/LANDING.md §3b). Until the configurators ship (Phase 2) the cards say
-// "Bientôt" and lead to /sur-mesure, and the preview is a still illustration, not the 3D viewer.
+// Business priority (docs/LANDING.md §3b). The cards open the box and display configurators; the
+// preview stays a still illustration (the 3D viewer is only loaded on the configurators' pages).
 
 export async function SurMesureBand() {
   const t = await getTranslations("Home.surMesure");
   const cards = [
-    { key: "boxes", title: t("boxes.title"), text: t("boxes.text") },
-    { key: "display", title: t("display.title"), text: t("display.text") },
+    { key: "boxes", title: t("boxes.title"), text: t("boxes.text"), href: "/sur-mesure/boites" },
+    {
+      key: "display",
+      title: t("display.title"),
+      text: t("display.text"),
+      href: "/sur-mesure/presentoir",
+    },
   ];
 
   return (
@@ -27,12 +32,15 @@ export async function SurMesureBand() {
             {cards.map((card) => (
               <Link
                 key={card.key}
-                href="/sur-mesure"
+                href={card.href}
                 className="flex flex-[1_1_200px] flex-col gap-1 rounded-xl bg-white px-[18px] py-4 text-ink hover:shadow-lg"
               >
                 <strong className="text-[17px]">{card.title}</strong>
                 <span className="text-[13px] text-ink-muted">{card.text}</span>
-                <Chip className="mt-1.5 self-start">{t("soon")}</Chip>
+                <span className="mt-1.5 inline-flex items-center gap-1 text-[13px] font-semibold text-brand-purple">
+                  {t("open")}
+                  <ArrowRight className="size-3.5 rtl:rotate-180" aria-hidden />
+                </span>
               </Link>
             ))}
           </div>
@@ -49,7 +57,6 @@ export async function SurMesureBand() {
         <div className="min-w-0 flex-[1_1_480px] overflow-hidden rounded-[20px] bg-white text-ink">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3">
             <span className="text-sm font-semibold">{t("previewTitle")}</span>
-            <Chip>{t("soon")}</Chip>
           </div>
           <BoxIllustration label={t("previewLabel")} logo={t("logo")} />
           <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3.5 text-sm">

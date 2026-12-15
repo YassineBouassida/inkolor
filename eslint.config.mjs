@@ -43,6 +43,11 @@ const eslintConfig = defineConfig([
       ],
     },
   },
+  {
+    // CommonJS files (server.cjs, the startup file for Plesk): require() is how they import.
+    files: ["**/*.cjs"],
+    rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:
