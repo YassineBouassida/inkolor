@@ -98,8 +98,30 @@ export function actionText(
         });
     }
   }
-  if (entityType === "order" && action === "created") {
-    return bt("journal.actions.order_created", { reference: value("reference") });
+  if (entityType === "order") {
+    const orderStatus = (key: string) => bt(`orders.status.${value(key) as "new"}`);
+    switch (action) {
+      case "created":
+        return bt("journal.actions.order_created", { reference: value("reference") });
+      case "status_changed":
+        return bt("journal.actions.order_status_changed", {
+          from: orderStatus("from"),
+          to: orderStatus("to"),
+        });
+      case "proof_sent":
+      case "proof_approved":
+        return bt(`journal.actions.order_${action}`, { version: value("version") });
+      case "proof_rejected":
+        return bt("journal.actions.order_proof_rejected", {
+          version: value("version"),
+          comment: value("comment"),
+        });
+      case "files_added":
+      case "file_replaced":
+        return bt(`journal.actions.order_${action}`, { files: value("files") });
+      case "payment_proof_added":
+        return bt("journal.actions.order_payment_proof_added", { file: value("file") });
+    }
   }
   if (entityType === "customers" && action === "exported") {
     return bt("journal.actions.customers_exported", { count: value("count") });

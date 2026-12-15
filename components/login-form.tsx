@@ -22,7 +22,8 @@ export function LoginForm() {
 
   // Better Auth sends people back here with ?error=… when a link is expired or already used.
   const linkFailed = searchParams.has("error") && status === "idle";
-  const next = safeNextPath(searchParams.get("next"), localizedPath(locale, "/admin"));
+  // Without ?next= (the site's "Mon compte"): the account, which links to the back office for the team.
+  const next = safeNextPath(searchParams.get("next"), localizedPath(locale, "/compte"));
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

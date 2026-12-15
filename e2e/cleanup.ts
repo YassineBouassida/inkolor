@@ -1,6 +1,13 @@
 import { and, eq, inArray, like } from "drizzle-orm";
 import { db } from "../db/index.ts";
-import { auditLog, orders, portfolioItems, quoteRequests, uploads } from "../db/schema.ts";
+import {
+  auditLog,
+  orderProofs,
+  orders,
+  portfolioItems,
+  quoteRequests,
+  uploads,
+} from "../db/schema.ts";
 import { deleteFile } from "../lib/storage/local.ts";
 
 /**
@@ -52,6 +59,8 @@ export async function removeE2eOrders() {
   const rows = await db.select({ id: orders.id }).from(orders).where(like(orders.name, "E2E %"));
   const ids = rows.map((row) => row.id);
   if (ids.length === 0) return;
+  // The BATs point at their files: they go first.
+  await db.delete(orderProofs).where(inArray(orderProofs.orderId, ids));
   const files = await db.select().from(uploads).where(inArray(uploads.orderId, ids));
   for (const file of files) {
     await deleteFile(file.storageKey);

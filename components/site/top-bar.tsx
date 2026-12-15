@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { LocaleSwitcher } from "@/components/locale-switcher";
+import { Link } from "@/i18n/navigation";
 import { localized } from "@/lib/localized";
 import { formatPhone, telHref, whatsappHref, type ShopContact } from "@/lib/shop";
 
@@ -30,6 +31,9 @@ export async function TopBar({ contact }: { contact: ShopContact }) {
           </span>
         </div>
         <div className="flex items-center gap-4">
+          <Link href="/compte" className="underline-offset-4 hover:underline">
+            {t("account")}
+          </Link>
           <a href={whatsappHref(contact.whatsapp)} className="underline underline-offset-4">
             {t("whatsapp")}
           </a>

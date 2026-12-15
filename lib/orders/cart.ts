@@ -64,6 +64,8 @@ export type CartLine = {
   values: FormValues;
   summary: { fr: SummaryLine[]; ar: SummaryLine[] };
   files: { id: string; name: string }[];
+  /** Ordered again: the shop reuses this order's files. */
+  reorderOf: string | null;
   quantity: number;
   /** Null when the line can't be ordered (see `problem`). */
   price: { totalHt: number; vat: number; totalTtc: number; unitTtc: number } | null;
@@ -108,6 +110,7 @@ export async function loadCart(cartId: string | null): Promise<Cart> {
       productVersion: cartItems.productVersion,
       values: cartItems.values,
       artwork: cartItems.artwork,
+      reorderOf: cartItems.reorderOf,
       slug: products.slug,
       enabled: products.enabled,
       version: products.version,
@@ -149,6 +152,7 @@ export async function loadCart(cartId: string | null): Promise<Cart> {
       product,
       version: row.version,
       files: row.artwork.flatMap((id) => files.filter((file) => file.id === id)),
+      reorderOf: row.reorderOf,
     };
     if (!product || !row.enabled) {
       lines.push({

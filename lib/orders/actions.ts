@@ -6,6 +6,7 @@ import { after } from "next/server";
 import { createTranslator } from "next-intl";
 import { db } from "@/db";
 import { uploads, type PaymentMethod } from "@/db/schema";
+import { orderLink } from "@/lib/account/access";
 import { orderSettings } from "@/lib/admin/settings";
 import { auth } from "@/lib/auth";
 import { sendEmail } from "@/lib/email";
@@ -34,6 +35,8 @@ export type OrderResult =
       reference: string;
       email: string;
       whatsappUrl: string;
+      /** The customer's page for this order (its signed link). */
+      orderUrl: string;
       totalTtc: number;
       deposit: number | null;
       payment: PaymentMethod;
@@ -64,6 +67,7 @@ export async function placeOrder(input: {
         reference: "",
         email: "",
         whatsappUrl: "",
+        orderUrl: "",
         totalTtc: 0,
         deposit: null,
         payment: parsed.data.payment,
@@ -146,6 +150,7 @@ export async function placeOrder(input: {
   const { reference, id } = created;
   const t = createTranslator({ locale, messages: messages[locale], namespace: "Checkout" });
   const { contact: shop } = await getSiteData();
+  const orderUrl = orderLink(id, locale);
   const whatsappUrl = whatsappHref(
     shop.whatsapp,
     t("whatsappText", { reference, total: formatDinars(totals.ttc) }),
@@ -192,7 +197,7 @@ export async function placeOrder(input: {
       await sendEmail(
         customerOrderEmail(
           { ...data, lines: lineRows(locale), to: data.email, locale, paymentText },
-          { phones: shop.phones, whatsappUrl },
+          { phones: shop.phones, whatsappUrl, orderUrl },
         ),
       );
     } catch (error) {
@@ -219,6 +224,7 @@ export async function placeOrder(input: {
     reference,
     email: contact.email!,
     whatsappUrl,
+    orderUrl,
     totalTtc: totals.ttc,
     deposit,
     payment,

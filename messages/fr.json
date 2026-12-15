@@ -245,7 +245,8 @@
       "whatsapp": "WhatsApp",
       "quote": "Devis"
     },
-    "cart": "{count, plural, one {Panier : # article} other {Panier : # articles}}"
+    "cart": "{count, plural, one {Panier : # article} other {Panier : # articles}}",
+    "account": "Mon compte"
   },
   "NotFound": {
     "title": "Page introuvable",
@@ -612,7 +613,29 @@
         "proof": "preuve reçue",
         "noProof": "preuve pas encore reçue",
         "open": "Ouvrir la commande"
-      }
+      },
+      "follow": "Suivre ma commande"
+    },
+    "proof": {
+      "subject": "Votre BAT pour la commande {reference}",
+      "greeting": "Bonjour {name},",
+      "body": "Le BAT (version {version}) de votre commande {reference} est prêt. Vérifiez-le, puis validez-le ou demandez une correction : l'impression commence une fois le BAT validé.",
+      "note": "Mot de l'atelier :",
+      "button": "Voir et valider le BAT",
+      "signature": "L'équipe INK'OLORS"
+    },
+    "orderNotice": {
+      "subject": {
+        "files": "Nouveau fichier : commande {reference}",
+        "paymentProof": "Preuve de paiement : commande {reference}",
+        "proofApproved": "BAT validé : commande {reference}",
+        "proofRejected": "Correction demandée : commande {reference}"
+      },
+      "files": "{name} a envoyé un fichier pour la commande {reference} : {files}.",
+      "paymentProof": "{name} a envoyé la preuve de paiement de la commande {reference}.",
+      "proofApproved": "{name} a validé le BAT (version {version}) de la commande {reference} : la production peut commencer.",
+      "proofRejected": "{name} demande une correction du BAT (version {version}) de la commande {reference} :",
+      "open": "Ouvrir la commande"
     }
   },
   "Styleguide": {
@@ -1372,7 +1395,8 @@
       "full": "Votre panier est plein (20 lignes) : passez commande ou retirez une ligne.",
       "configuration": "Ce produit a changé depuis l'ouverture de la page : rechargez-la et vérifiez vos choix.",
       "server": "L'ajout au panier a échoué. Réessayez."
-    }
+    },
+    "reorderOf": "Fichiers : ceux de la commande <ref>{reference}</ref>, repris par l'atelier."
   },
   "Checkout": {
     "metaTitle": "Commande | INK'OLORS",
@@ -1452,7 +1476,126 @@
       "deposit": "Acompte à régler",
       "next": "L'atelier vérifie vos fichiers et vous envoie un BAT à valider avant l'impression. La production commence une fois le BAT validé.",
       "whatsapp": "Continuer sur WhatsApp",
-      "home": "Retour à l'accueil"
+      "home": "Retour à l'accueil",
+      "follow": "Suivre ma commande"
+    }
+  },
+  "Account": {
+    "metaTitle": "Mon compte | INK'OLORS",
+    "orderMetaTitle": "Ma commande | INK'OLORS",
+    "title": "Mon compte",
+    "signedInAs": "Connecté avec <b>{email}</b>.",
+    "backOffice": "Ouvrir le back office",
+    "signOut": "Se déconnecter",
+    "orders": "Mes commandes",
+    "noOrders": "Pas encore de commande avec cette adresse e-mail.",
+    "quotes": "Mes demandes de devis",
+    "noQuotes": "Pas encore de demande de devis avec cette adresse e-mail.",
+    "viewQuote": "Voir le devis",
+    "quoteSource": {
+      "product": "Produit",
+      "box": "Boîte sur mesure",
+      "display": "Présentoir sur mesure",
+      "custom": "Projet sur mesure",
+      "contact": "Message"
+    },
+    "orderStatus": {
+      "new": "Reçue",
+      "file_check": "Fichiers en vérification",
+      "proof_sent": "BAT à valider",
+      "proof_approved": "BAT validé",
+      "production": "En production",
+      "ready": "Prête",
+      "shipped": "Expédiée",
+      "delivered": "Livrée",
+      "cancelled": "Annulée"
+    },
+    "quoteStatus": {
+      "new": "Reçue",
+      "studying": "En étude",
+      "quote_sent": "Devis envoyé",
+      "accepted": "Accepté",
+      "proof": "BAT en cours",
+      "production": "En production",
+      "delivered": "Livrée",
+      "refused": "Refusée",
+      "dropped": "Sans suite"
+    },
+    "back": "Mon compte",
+    "orderTitle": "Commande <ref>{reference}</ref>",
+    "placedOn": "Passée le {date}",
+    "quantity": "{count, plural, one {# exemplaire} other {# exemplaires}}",
+    "lines": "Votre commande",
+    "linesTtc": "Prix TTC par ligne.",
+    "linesHt": "Prix HT par ligne, comme sur le devis.",
+    "proof": {
+      "title": "Votre BAT (bon à tirer)",
+      "waiting": "L'atelier vérifie vos fichiers et prépare le BAT : vous le recevez ici et par e-mail.",
+      "version": "Version {version}",
+      "open": "Ouvrir le BAT",
+      "note": "Mot de l'atelier :",
+      "approveText": "Vérifiez les textes, les couleurs et les dimensions : l'impression suivra ce BAT.",
+      "approve": "Valider le BAT",
+      "reject": "Demander une correction",
+      "commentLabel": "Ce qu'il faut corriger",
+      "commentHint": "Par exemple : « le numéro de téléphone est faux, c'est le 22 500 931 ».",
+      "sendReject": "Envoyer la demande de correction",
+      "cancel": "Annuler",
+      "approved": "BAT validé le {date} : la production peut commencer.",
+      "rejected": "Correction demandée : l'atelier prépare un nouveau BAT."
+    },
+    "files": {
+      "title": "Vos fichiers",
+      "none": "Pas encore de fichier d'impression.",
+      "add": "Ajouter un fichier",
+      "replace": "Remplacer",
+      "replaced": "remplacé",
+      "uploading": "Envoi… {percent} %",
+      "failed": "L'envoi a échoué. Réessayez.",
+      "closed": "Le BAT est validé : pour changer un fichier, contactez l'atelier.",
+      "reorderOf": "Pour cette commande, l'atelier reprend les fichiers de la commande <ref>{reference}</ref>."
+    },
+    "payment": {
+      "title": "Paiement",
+      "method": {
+        "cash": "Espèces",
+        "transfer": "Virement bancaire",
+        "d17": "D17"
+      },
+      "status": {
+        "pending": "à régler",
+        "proof_received": "preuve reçue",
+        "deposit_paid": "acompte reçu",
+        "paid": "payée"
+      },
+      "toConfirm": "[Coordonnées à confirmer par l'atelier.]",
+      "sendProof": "Envoyer la preuve de paiement"
+    },
+    "fulfilment": {
+      "title": "Retrait ou livraison",
+      "pickup": "Retrait à l'atelier",
+      "delivery": "Livraison"
+    },
+    "reorder": {
+      "title": "Commander à nouveau",
+      "button": "Commander à nouveau",
+      "hint": "Les mêmes produits et options, au prix d'aujourd'hui. L'atelier reprend vos fichiers.",
+      "none": "Ces produits ne peuvent plus être commandés en ligne : demandez un devis.",
+      "partial": "{added, plural, one {# ligne ajoutée} other {# lignes ajoutées}} au panier ; {skipped, plural, one {# ne peut} other {# ne peuvent}} plus être commandée(s) en ligne.",
+      "viewCart": "Voir le panier",
+      "failed": "L'ajout au panier a échoué. Réessayez.",
+      "fromQuote": "Cette commande vient d'un devis : pour la refaire, écrivez-nous ou demandez un nouveau devis."
+    },
+    "whatsapp": "Une question ? Écrivez-nous sur WhatsApp",
+    "notFound": {
+      "title": "Commande introuvable",
+      "text": "Ce lien n'est plus valide, ou la commande a été passée avec une autre adresse e-mail. Connectez-vous avec celle-ci, ou contactez l'atelier."
+    },
+    "errors": {
+      "access": "Vous n'avez plus accès à cette commande : rechargez la page ou connectez-vous.",
+      "closed": "Ce n'est plus possible pour cette commande : rechargez la page.",
+      "comment": "Expliquez en quelques mots ce qu'il faut corriger.",
+      "server": "L'envoi a échoué. Réessayez, ou écrivez-nous sur WhatsApp."
     }
   }
 }

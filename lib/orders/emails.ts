@@ -66,7 +66,7 @@ function totalsRows(data: OrderEmailData, labels: TotalsLabels) {
 
 export function customerOrderEmail(
   data: OrderEmailData & { to: string; locale: Locale; paymentText: string },
-  shop: { phones: string[]; whatsappUrl: string },
+  shop: { phones: string[]; whatsappUrl: string; orderUrl: string },
 ): Email {
   const t = createTranslator({
     locale: data.locale,
@@ -113,6 +113,7 @@ export function customerOrderEmail(
     "",
     t("next"),
     "",
+    `${t("follow")}${colon}${shop.orderUrl}`,
     `${t("whatsapp")}${colon}${shop.whatsappUrl}`,
     t("contact", { phones }),
     "",
@@ -142,7 +143,8 @@ export function customerOrderEmail(
         ...(data.message ? [heading(t("message")), paragraph(data.message)] : []),
         ...(data.files.length ? [heading(t("files")), paragraph(data.files.join("\n"))] : []),
         paragraph(t("next")),
-        button(shop.whatsappUrl, t("whatsapp")),
+        button(shop.orderUrl, t("follow")),
+        paragraph(`${t("whatsapp")}${colon}${shop.whatsappUrl}`, "font-size:14px;color:#5c5560"),
         paragraph(t("contact", { phones }), "font-size:14px;color:#5c5560"),
         paragraph(t("signature")),
       ].join("\n"),

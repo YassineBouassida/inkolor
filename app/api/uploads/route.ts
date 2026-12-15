@@ -3,6 +3,7 @@ import { db } from "@/db";
 import { uploads } from "@/db/schema";
 import { auth } from "@/lib/auth";
 import { clientIp, createRateLimiter } from "@/lib/rate-limit";
+import { canUseBackOffice } from "@/lib/roles";
 import {
   cleanFileName,
   contentTypeFor,
@@ -17,8 +18,9 @@ import {
 const createUpload = z.object({
   name: z.string().min(1).max(500),
   size: z.number().int().positive(),
-  // Files the server makes itself (dieline, quote PDF, BAT) never come through here.
-  purpose: z.enum(["artwork", "photo", "snapshot", "payment_proof"]),
+  // Files the server makes itself (dieline, quote PDF) never come through here; a BAT does, from
+  // the back office only.
+  purpose: z.enum(["artwork", "photo", "snapshot", "payment_proof", "bat"]),
   face: z.string().max(30).optional(),
 });
 
@@ -40,6 +42,9 @@ export async function POST(request: Request) {
   if (!mimeType) return error("unsupported_type", 415);
 
   const session = await auth.api.getSession({ headers: request.headers });
+  if (purpose === "bat" && !(session && canUseBackOffice(session.user))) {
+    return error("forbidden", 403);
+  }
   const id = crypto.randomUUID();
   await db.insert(uploads).values({
     id,

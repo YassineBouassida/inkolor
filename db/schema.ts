@@ -335,6 +335,8 @@ export const cartItems = mysqlTable(
     values: json<Record<string, unknown>>("values").notNull(),
     // Print files (`uploads` ids), attached to the order when it's placed.
     artwork: json<string[]>("artwork").notNull(),
+    // "Commander à nouveau" (P3.4): the order whose files the shop reuses for this line.
+    reorderOf: varchar("reorder_of", { length: 20 }),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },
@@ -433,6 +435,34 @@ export const orderItems = mysqlTable(
   (t) => [index("order_items_order_idx").on(t.orderId)],
 );
 
+// The proofs (BAT) of an order (P3.4): each version the shop sends, and the customer's answer.
+export const proofStatuses = ["pending", "approved", "rejected"] as const;
+export type ProofStatus = (typeof proofStatuses)[number];
+
+export const orderProofs = mysqlTable(
+  "order_proofs",
+  {
+    id: id(),
+    orderId: intRef("order_id")
+      .notNull()
+      .references(() => orders.id, { onDelete: "cascade" }),
+    uploadId: varchar("upload_id", { length: 36 })
+      .notNull()
+      .references(() => uploads.id),
+    // 1, 2, 3… for the order.
+    version: smallint("version", { unsigned: true }).notNull(),
+    // The shop's word to the customer ("couleurs ajustées…").
+    note: text("note"),
+    status: mysqlEnum("status", proofStatuses).notNull().default("pending"),
+    // The customer's comment: required to ask for a correction.
+    comment: text("comment"),
+    decidedAt: datetime("decided_at", { mode: "date", fsp: 3 }),
+    createdBy: userRef("created_by").references(() => users.id, { onDelete: "set null" }),
+    createdAt: createdAt(),
+  },
+  (t) => [index("order_proofs_order_idx").on(t.orderId)],
+);
+
 export const uploadPurposes = [
   "artwork",
   "photo",
@@ -464,6 +494,8 @@ export const uploads = mysqlTable(
     }),
     // Print files and payment proofs of an order.
     orderId: intRef("order_id").references(() => orders.id, { onDelete: "set null" }),
+    // A customer's print file replaced by a newer one (P3.4): kept, never deleted.
+    replacedAt: datetime("replaced_at", { mode: "date", fsp: 3 }),
     // Box or display face the artwork is placed on (3D configurators).
     face: varchar("face", { length: 30 }),
     // Results of the automatic file checks, shown as badges.

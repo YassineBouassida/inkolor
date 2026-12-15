@@ -35,6 +35,11 @@ As built so far (P3.3), for staff too: the list of orders, and each order read o
 options as ordered, print files and the payment proof to download, totals and deposit, timeline.
 The board, statuses, BAT and payment follow-up are P3.5. Paramètres → "Commandes et paiement":
 deposit percentage, bank details for a transfer, D17 details.
+P3.4: "Envoyer un BAT" on the order (file + note): each send is a new version (`order_proofs`),
+sets the order to "BAT envoyé" and emails the customer their order's link. The customer
+approves it (→ "BAT validé") or asks for a correction with a comment (→ "Fichier à vérifier"),
+shown on the BAT card and in the timeline. Files the customer replaced stay, marked "remplacé";
+lines ordered again say whose files to reuse.
 
 ### Catalogue
 - **Produits** `/admin/produits`: list from `products`; enable/disable; edit names, summary, options through a form generated from the schema (advanced: JSON editor with validation and live form preview). Saving creates a new schema version.
