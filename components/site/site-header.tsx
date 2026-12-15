@@ -2,6 +2,7 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
+import { CartLink } from "./cart-link";
 import { CmykStrip } from "./cmyk-strip";
 import { DesktopNav } from "./desktop-nav";
 import { MobileMenu } from "./mobile-menu";
@@ -29,6 +30,7 @@ export async function SiteHeader({ menu }: { menu: NavCategory[] }) {
         </Link>
         <DesktopNav menu={menu} />
         <div className="flex items-center gap-2">
+          <CartLink />
           <Button
             asChild
             className="hidden h-12 px-5 text-[15px] font-semibold sm:inline-flex lg:h-[50px]"

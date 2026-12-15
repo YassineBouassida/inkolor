@@ -8,6 +8,7 @@
     "label": "Back office",
     "dashboard": "Tableau de bord",
     "quotes": "Demandes de devis",
+    "orders": "Commandes",
     "portfolio": "Réalisations",
     "products": "Produits",
     "prices": "Prix",
@@ -154,7 +155,8 @@
       "unarchived": "Sortie des archives",
       "quote_pdf": "Devis PDF généré",
       "quote_emailed": "Devis envoyé par e-mail à {to}",
-      "quote_accepted": "Devis accepté par le client"
+      "quote_accepted": "Devis accepté par le client",
+      "order_created": "Commande {reference} passée d'après ce devis"
     },
     "whatsappText": "Bonjour {name}, ici l'atelier INK'OLORS, au sujet de votre demande {reference}.",
     "purpose": {
@@ -252,7 +254,18 @@
       "url": "Adresse de page invalide : {value}",
       "vat": "Taux invalide (entre 0 et 100, deux décimales au plus).",
       "validity": "Validité invalide (entre 1 et 365 jours).",
-      "required": "Champ obligatoire : {field}"
+      "required": "Champ obligatoire : {field}",
+      "deposit": "L'acompte est un pourcentage de 0 à 100 (par exemple 50)."
+    },
+    "orders": {
+      "title": "Commandes et paiement",
+      "hint": "Ce que le client voit en passant commande et dans son e-mail de confirmation. Un champ vide affiche « [à confirmer] ».",
+      "deposit": "Acompte avant production (%)",
+      "depositHint": "Par exemple 50. Vide ou 0 : pas d'acompte demandé.",
+      "transfer": "Coordonnées pour un virement",
+      "transferHint": "Banque, titulaire du compte et RIB.",
+      "d17": "Paiement D17",
+      "d17Hint": "Le numéro ou le nom à qui envoyer le paiement."
     }
   },
   "users": {
@@ -352,6 +365,7 @@
     "all": "Tout",
     "types": {
       "quote": "Demandes",
+      "order": "Commandes",
       "setting": "Paramètres",
       "user": "Utilisateurs",
       "product": "Produits",
@@ -393,7 +407,8 @@
       "configurator_size_archived": "Configurateur : taille {size} retirée de la vente ({model})",
       "configurator_size_restored": "Configurateur : taille {size} remise en vente ({model})",
       "configurator_print_changed": "Configurateur : prix d'impression modifiés",
-      "configurator_texts_changed": "Configurateur : textes d'information modifiés"
+      "configurator_texts_changed": "Configurateur : textes d'information modifiés",
+      "order_created": "Commande {reference} passée sur le site"
     },
     "entity": {
       "quote": "Demande {reference}",
@@ -401,7 +416,8 @@
       "user": "Utilisateur {name}",
       "product": "Produit {name}",
       "portfolio": "Réalisation {name}",
-      "customers": "Clients"
+      "customers": "Clients",
+      "order": "Commande {reference}"
     },
     "previous": "Plus récents",
     "next": "Plus anciens"
@@ -640,5 +656,64 @@
       "failed": "L'enregistrement a échoué. Réessayez.",
       "invalid": "Des prix ne correspondent pas à ce produit. Rechargez la page."
     }
+  },
+  "orders": {
+    "title": "Commandes",
+    "hint": "Les commandes passées sur le site, la plus récente en premier. Le suivi de production (statuts, BAT, paiement) arrive avec le tableau de production.",
+    "empty": "Aucune commande pour le moment.",
+    "back": "Commandes",
+    "fromQuote": "d'après le devis {reference}",
+    "items": "Commande",
+    "quantity": "{count, plural, one {# exemplaire} other {# exemplaires}}",
+    "linesTtc": "Prix TTC par ligne, calculés sur le site au moment de la commande.",
+    "linesHt": "Prix HT par ligne, comme sur le devis accepté.",
+    "totalHt": "Total HT",
+    "vat": "TVA ({rate} %)",
+    "totalTtc": "Total TTC",
+    "deposit": "Acompte demandé ({rate} %)",
+    "files": "Fichiers d'impression",
+    "noFiles": "Aucun fichier joint à la commande.",
+    "download": "Télécharger",
+    "message": "Message du client",
+    "customer": "Client",
+    "name": "Nom",
+    "company": "Société",
+    "taxId": "Matricule fiscal",
+    "phone": "Téléphone",
+    "email": "E-mail",
+    "call": "Appeler",
+    "whatsapp": "WhatsApp",
+    "whatsappText": "Bonjour {name}, au sujet de votre commande {reference} chez INK'OLORS :",
+    "fulfilmentTitle": "Retrait ou livraison",
+    "fulfilment": {
+      "pickup": "Retrait à l'atelier",
+      "delivery": "Livraison"
+    },
+    "deliveryFee": "Frais de livraison à confirmer au client : ils ne sont pas dans le total.",
+    "paymentTitle": "Paiement",
+    "payment": {
+      "cash": "Espèces",
+      "transfer": "Virement",
+      "d17": "D17"
+    },
+    "paymentStatus": {
+      "pending": "en attente",
+      "proof_received": "preuve reçue",
+      "deposit_paid": "acompte payé",
+      "paid": "payé"
+    },
+    "proof": "Preuve de paiement : {name}",
+    "status": {
+      "new": "Nouvelle",
+      "file_check": "Fichier à vérifier",
+      "proof_sent": "BAT envoyé",
+      "proof_approved": "BAT validé",
+      "production": "En production",
+      "ready": "Prête",
+      "shipped": "Expédiée",
+      "delivered": "Livrée",
+      "cancelled": "Annulée"
+    },
+    "timeline": "Historique"
   }
 }

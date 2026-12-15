@@ -16,6 +16,7 @@ say *why* each one is missing; this list says *where* it shows.
 | Quote PDF: validity, delays, payment, conditions, legal footer (matricule fiscal, RIB) | Every quote PDF | "[À confirmer par l'atelier]" (validity: 30 days) |
 | Sur mesure (back office → Configurateur): standard box sizes, their prices brun/blanc, sérigraphie and plate prices, pack sizes, accepted custom sizes, the floor display's ranges | Box and display configurators | placeholder sizes, every price "Sur devis" |
 | Sur mesure info texts: délais, livraison, paiement (Configurateur) | Under the configurators' summary | "[À confirmer par l'atelier]" |
+| Checkout payment (Paramètres → Commandes et paiement): bank details (RIB) for a transfer, D17 details, deposit percentage | Checkout, "Commande envoyée", the order email | "[Coordonnées à confirmer par l'atelier…]", no deposit |
 
 ## 2. Texts to change in the code (messages/fr.json and messages/ar.json)
 
@@ -40,6 +41,10 @@ Give the developer the answer; the Arabic needs the same change.
 ## 3. Data and decisions (seed files or the owner)
 
 - Products, papers, formats and finishes really offered: `seed/products.json` (open question 4).
+- Online orders (P3.3): delivery zones, fees and delays (open question 7). Until then a delivery
+  fee is never in a total: the checkout and the order email say the shop confirms it. Whether
+  the shop wants a deposit, and for which payment methods (open question 8): one percentage for
+  every order today, asked before production.
 - Client approval for each portfolio photo: back office → Réalisations (open question 3). The
   home page share image (Open Graph) uses the packaging photo once its client agrees; until then
   it is a plain brand card.

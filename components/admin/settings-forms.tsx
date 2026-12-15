@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { bt } from "@/lib/admin/i18n";
 import {
+  saveOrderSettings,
   saveQuoteTexts,
   saveRecipients,
   saveShopContact,
@@ -299,6 +300,79 @@ export function QuoteTextsForm({ values }: { values: QuoteTextValues }) {
       {area("payment", 2)}
       {area("conditions", 4)}
       {area("footer", 2, bt("settings.quote.footerHint"))}
+      <Button type="submit" disabled={pending} className="h-10 px-5">
+        {bt("save")}
+      </Button>
+      {feedback}
+    </form>
+  );
+}
+
+export type OrderSettingValues = { deposit: string; transfer: string; d17: string };
+
+/** What the checkout asks for and shows (P3.3): deposit, bank details, D17. */
+export function OrderSettingsForm({ values }: { values: OrderSettingValues }) {
+  const { run, pending, feedback } = useSave();
+  return (
+    <form
+      className="space-y-4"
+      onSubmit={(event) => {
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+        run(() =>
+          saveOrderSettings({
+            deposit: text(data, "deposit"),
+            transfer: text(data, "transfer"),
+            d17: text(data, "d17"),
+          }),
+        );
+      }}
+    >
+      <Field
+        id="settings-orders-deposit"
+        label={bt("settings.orders.deposit")}
+        hint={bt("settings.orders.depositHint")}
+      >
+        <Input
+          id="settings-orders-deposit"
+          name="deposit"
+          defaultValue={values.deposit}
+          inputMode="decimal"
+          dir="ltr"
+          aria-describedby="settings-orders-deposit-hint"
+          className="h-10 w-32"
+        />
+      </Field>
+      <Field
+        id="settings-orders-transfer"
+        label={bt("settings.orders.transfer")}
+        hint={bt("settings.orders.transferHint")}
+      >
+        <textarea
+          id="settings-orders-transfer"
+          name="transfer"
+          rows={3}
+          defaultValue={values.transfer}
+          placeholder={bt("settings.quote.placeholder")}
+          aria-describedby="settings-orders-transfer-hint"
+          className={areaClass}
+        />
+      </Field>
+      <Field
+        id="settings-orders-d17"
+        label={bt("settings.orders.d17")}
+        hint={bt("settings.orders.d17Hint")}
+      >
+        <textarea
+          id="settings-orders-d17"
+          name="d17"
+          rows={2}
+          defaultValue={values.d17}
+          placeholder={bt("settings.quote.placeholder")}
+          aria-describedby="settings-orders-d17-hint"
+          className={areaClass}
+        />
+      </Field>
       <Button type="submit" disabled={pending} className="h-10 px-5">
         {bt("save")}
       </Button>

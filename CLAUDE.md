@@ -81,7 +81,15 @@ box / floor display in a 3D sur-mesure configurator, upload their artwork, and r
   with a honeypot (`website`) and a limit per IP (off when E2E=1). Emails are sent with `after()`:
   a failed email never loses a request. The shop's email goes to the `notifications.recipients`
   setting, or else to every active admin. `pnpm uploads:clean` (daily cron) deletes files never
-  attached to a request.
+  attached to a request or an order (files in a cart are kept as long as the cart, 30 days).
+- Cart and orders (`lib/orders/`): the cart is rows in `cart_items` found by an httpOnly cookie;
+  it holds choices, never prices: `loadCart()` re-checks every line against the product and
+  prices it each time. Only a priced configuration goes in; "Sur devis" stays a quote request.
+  `placeOrder()` (from the cart, or from an accepted quote through its signed link) rebuilds the
+  lines on the server, refuses if the total the browser showed moved, and stores the order
+  (`CMD-2026-0001`) with a copy of each product as ordered. Delivery fees are never in a total
+  (confirmed by the shop). A server action that sets a cookie re-renders the page: the checkout
+  clears the cart's count cookie in the browser instead.
 - Artwork (`lib/artwork/`): after an artwork PUT the server stores the file's _facts_ in
   `uploads.checks` (type from its first bytes, PDF boxes and pages with pdf-lib, image pixels and
   colours with sharp). The badges come from the pure `fileChecks` / `pagesCheck` against the

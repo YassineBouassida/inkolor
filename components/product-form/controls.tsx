@@ -31,7 +31,8 @@ export type ControlProps<T> = {
   text: Text;
 };
 
-const choiceClass =
+/** A radio or checkbox card (also used by the checkout). */
+export const choiceClass =
   "flex cursor-pointer flex-col gap-0.5 rounded-lg border border-line-strong bg-white p-3 transition-colors hover:border-brand-purple has-checked:border-brand-purple has-checked:bg-purple-tint has-focus-visible:ring-3 has-focus-visible:ring-ring/50";
 const inputClass = "h-11 border-line-strong bg-white px-3 text-base";
 

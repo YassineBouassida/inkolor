@@ -26,7 +26,7 @@ export type QuoteEmailData = {
   files: string[];
 };
 
-function page(locale: Locale, body: string) {
+export function page(locale: Locale, body: string) {
   return `<!doctype html>
 <html lang="${locale}" dir="${localeDirection[locale]}">
 <body style="margin:0;padding:24px;background:#faf7f4;font-family:Arial,sans-serif;color:#1e1a21;line-height:1.6">
@@ -38,7 +38,7 @@ ${body}
 </html>`;
 }
 
-function table(lines: Line[]) {
+export function table(lines: Line[]) {
   const rows = lines
     .map(
       (line) =>
@@ -48,11 +48,11 @@ function table(lines: Line[]) {
   return `    <table style="border-collapse:collapse;font-size:15px;margin:8px 0 20px">${rows}</table>`;
 }
 
-const paragraph = (text: string, style = "") =>
+export const paragraph = (text: string, style = "") =>
   `    <p style="${style}">${escapeHtml(text).replaceAll("\n", "<br>")}</p>`;
-const heading = (text: string) =>
+export const heading = (text: string) =>
   `    <p style="margin:24px 0 4px;font-weight:bold;font-size:16px">${escapeHtml(text)}</p>`;
-const button = (href: string, text: string) =>
+export const button = (href: string, text: string) =>
   `    <p style="margin:28px 0"><a href="${escapeHtml(href)}" style="display:inline-block;background:#6c1878;color:#ffffff;text-decoration:none;font-weight:bold;padding:14px 24px;border-radius:10px">${escapeHtml(text)}</a></p>`;
 
 export function customerQuoteEmail(

@@ -30,6 +30,11 @@ Latest 10 requests. Quick links. Nothing else.
 
 ### Commandes `/admin/commandes` (Phase 3)
 Kanban + list: Nouvelle → Fichier à vérifier → BAT envoyé → BAT validé → En production → Prête / Expédiée → Livrée. Upload the BAT, download print files, print the order sheet (fiche de fabrication), payment status (payée, acompte, à encaisser). Status change emails the customer.
+As built so far (P3.3), for staff too: the list of orders, and each order read only: customer
+(company, matricule fiscal), pickup or delivery, payment method and status, the lines with their
+options as ordered, print files and the payment proof to download, totals and deposit, timeline.
+The board, statuses, BAT and payment follow-up are P3.5. Paramètres → "Commandes et paiement":
+deposit percentage, bank details for a transfer, D17 details.
 
 ### Catalogue
 - **Produits** `/admin/produits`: list from `products`; enable/disable; edit names, summary, options through a form generated from the schema (advanced: JSON editor with validation and live form preview). Saving creates a new schema version.

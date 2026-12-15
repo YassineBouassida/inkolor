@@ -32,6 +32,8 @@ export function actionText(
       case "quote_pdf":
       case "quote_accepted":
         return bt(`quote.timeline.${action}`);
+      case "order_created":
+        return bt("quote.timeline.order_created", { reference: value("reference") });
     }
   }
   if (entityType === "setting" && action === "updated") {
@@ -95,6 +97,9 @@ export function actionText(
           version: value("version"),
         });
     }
+  }
+  if (entityType === "order" && action === "created") {
+    return bt("journal.actions.order_created", { reference: value("reference") });
   }
   if (entityType === "customers" && action === "exported") {
     return bt("journal.actions.customers_exported", { count: value("count") });

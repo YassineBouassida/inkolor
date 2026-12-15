@@ -8,7 +8,8 @@ import { e164, normalizePhone, type ShopContact } from "@/lib/shop";
 import { logAction } from "./audit";
 import { backOfficeAction } from "./guard";
 import { bt } from "./i18n";
-import { getSetting, type QuoteTexts } from "./settings";
+import { parsePercent } from "@/lib/money";
+import { getSetting, type OrderSettings, type QuoteTexts } from "./settings";
 
 // Paramètres (docs/BACK-OFFICE.md), admin only. Each section saves one setting; the errors come
 // back as sentences for the form.
@@ -154,5 +155,31 @@ export async function saveQuoteTexts(raw: z.input<typeof quoteInput>): Promise<S
     footer: parsed.data.footer.trim(),
   };
   await save("quote.texts", texts, user.id);
+  return { ok: true };
+}
+
+const ordersInput = z.object({
+  deposit: z.string().max(20),
+  transfer: z.string().max(1000),
+  d17: z.string().max(500),
+});
+
+/** Checkout payment settings (P3.3): deposit percentage, bank details, D17. */
+export async function saveOrderSettings(raw: z.input<typeof ordersInput>): Promise<SettingsResult> {
+  const user = await backOfficeAction({ adminOnly: true });
+  const parsed = ordersInput.safeParse(raw);
+  if (!parsed.success) return { ok: false, errors: [bt("saveFailed")] };
+  const deposit = parsed.data.deposit.trim();
+  // Empty or 0: no deposit asked for.
+  const basisPoints = deposit ? parsePercent(deposit) : 0;
+  if (basisPoints === null || basisPoints > 10_000) {
+    return { ok: false, errors: [bt("settings.errors.deposit")] };
+  }
+  const value: OrderSettings = {
+    depositBasisPoints: basisPoints || null,
+    transfer: parsed.data.transfer.trim() || null,
+    d17: parsed.data.d17.trim() || null,
+  };
+  await save("orders.payment", value, user.id);
   return { ok: true };
 }

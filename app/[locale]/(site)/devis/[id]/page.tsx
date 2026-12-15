@@ -9,7 +9,7 @@ import { containerClass } from "@/components/home/section";
 import { AcceptQuote } from "@/components/quote/accept-quote";
 import { Button } from "@/components/ui/button";
 import { db } from "@/db";
-import { quoteLines, quoteRequests } from "@/db/schema";
+import { orders, quoteLines, quoteRequests } from "@/db/schema";
 import type { Locale } from "@/i18n/routing";
 import { latestQuotePdf } from "@/lib/admin/quote-pdf";
 import { vatBasisPoints } from "@/lib/admin/settings";
@@ -20,7 +20,7 @@ import { getSiteData } from "@/lib/site-data";
 import { signedFileUrl } from "@/lib/storage";
 
 // The customer's quote (link in the "Votre devis" email): lines, totals, the PDF and
-// "Accepter le devis". Only through the signed link; never indexed.
+// "Accepter le devis", then "Passer commande". Only through the signed link; never indexed.
 
 // No quote is known at build time, but the site header (usePathname) needs a prerendered shell:
 // one placeholder id gives Next that shell. "0" is never a valid link.
@@ -73,7 +73,7 @@ async function QuoteLink({ params, searchParams }: PageProps<"/[locale]/devis/[i
     );
   }
 
-  const [lines, vat, pdf, { contact }] = await Promise.all([
+  const [lines, vat, pdf, { contact }, [order]] = await Promise.all([
     db
       .select()
       .from(quoteLines)
@@ -82,6 +82,10 @@ async function QuoteLink({ params, searchParams }: PageProps<"/[locale]/devis/[i
     vatBasisPoints(),
     latestQuotePdf(quote.id),
     getSiteData(),
+    db
+      .select({ reference: orders.reference })
+      .from(orders)
+      .where(eq(orders.quoteRequestId, quote.id)),
   ]);
   const totals = quoteTotals(lines, vat);
   const money = (millimes: number) => <bdi dir="ltr">{formatDinars(millimes)}</bdi>;
@@ -158,6 +162,8 @@ async function QuoteLink({ params, searchParams }: PageProps<"/[locale]/devis/[i
           expires={expires}
           signature={signature}
           accepted={quote.status === "accepted"}
+          orderHref={`/commande?${new URLSearchParams({ devis: String(quote.id), expires, signature })}`}
+          orderReference={order?.reference ?? null}
         />
       )}
     </article>

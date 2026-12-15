@@ -7,7 +7,15 @@ import { portfolioItems } from "../db/schema.ts";
 
 test("robots.txt keeps crawlers out of the private pages", async ({ request }) => {
   const robots = await (await request.get("/robots.txt")).text();
-  for (const path of ["/admin", "/ar/admin", "/api/", "/connexion", "/devis/"]) {
+  for (const path of [
+    "/admin",
+    "/ar/admin",
+    "/api/",
+    "/connexion",
+    "/devis/",
+    "/panier",
+    "/commande",
+  ]) {
     expect(robots).toContain(`Disallow: ${path}`);
   }
   expect(robots).toMatch(/Sitemap: https?:\/\/.+\/sitemap\.xml/);

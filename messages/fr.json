@@ -244,7 +244,8 @@
       "call": "Appeler",
       "whatsapp": "WhatsApp",
       "quote": "Devis"
-    }
+    },
+    "cart": "{count, plural, one {Panier : # article} other {Panier : # articles}}"
   },
   "NotFound": {
     "title": "Page introuvable",
@@ -570,6 +571,48 @@
       "subject": "Devis accepté : {reference}",
       "body": "{name} a accepté le devis {reference} ({total} TTC).",
       "open": "Ouvrir la demande"
+    },
+    "order": {
+      "subject": "Votre commande {reference}",
+      "greeting": "Bonjour {name},",
+      "intro": "Merci ! Nous avons bien reçu votre commande. L'atelier vérifie vos fichiers et vous envoie un bon à tirer (BAT) à valider avant l'impression.",
+      "reference": "Référence",
+      "items": "Votre commande",
+      "linesTtc": "Prix TTC par ligne",
+      "linesHt": "Prix HT par ligne, comme sur le devis",
+      "quantity": "{count, plural, one {# exemplaire} other {# exemplaires}}",
+      "totalHt": "Total HT",
+      "vat": "TVA ({rate} %)",
+      "totalTtc": "Total TTC",
+      "deposit": "Acompte à régler avant la production",
+      "fulfilmentTitle": "Retrait ou livraison",
+      "pickup": "Retrait à l'atelier, à Sfax : nous vous prévenons quand c'est prêt.",
+      "delivery": "Livraison : {address}, {city}. Les frais et le délai de livraison vous sont confirmés par l'atelier.",
+      "paymentTitle": "Paiement",
+      "payment": {
+        "cash": "Espèces",
+        "transfer": "Virement bancaire",
+        "d17": "D17"
+      },
+      "proofReceived": "Preuve de paiement reçue, merci.",
+      "message": "Votre message",
+      "files": "Fichiers reçus",
+      "next": "La production commence une fois le BAT validé.",
+      "whatsapp": "Continuer sur WhatsApp",
+      "contact": "Une question ? Appelez-nous au {phones}.",
+      "signature": "L'équipe INK'OLORS",
+      "shop": {
+        "subject": "Nouvelle commande {reference} : {total}",
+        "intro": "Une nouvelle commande est arrivée sur le site.",
+        "customer": "Client",
+        "fulfilment": "Retrait / livraison",
+        "payment": "Paiement",
+        "pickup": "Retrait à l'atelier",
+        "delivery": "Livraison : {address}, {city} (frais à confirmer au client)",
+        "proof": "preuve reçue",
+        "noProof": "preuve pas encore reçue",
+        "open": "Ouvrir la commande"
+      }
     }
   },
   "Styleguide": {
@@ -693,7 +736,9 @@
       "contact": "Formulaire de contact",
       "box": "Configurateur de boîtes",
       "display": "Configurateur de présentoirs"
-    }
+    },
+    "emailOrderHint": "Pour la confirmation de commande, puis le BAT à valider.",
+    "emailRequired": "E-mail"
   },
   "SurMesure": {
     "metaTitle": "Solutions sur mesure : packaging, présentoirs et projets spéciaux | INK'OLORS",
@@ -792,7 +837,10 @@
     "noLines": "Le devis est en cours de préparation.",
     "invalidTitle": "Lien invalide",
     "invalidText": "Ce lien a expiré ou n'est pas valide. Contactez l'atelier pour en recevoir un nouveau.",
-    "whatsapp": "Une question ? Écrivez-nous sur WhatsApp"
+    "whatsapp": "Une question ? Écrivez-nous sur WhatsApp",
+    "order": "Passer commande",
+    "orderText": "Pour lancer la production, choisissez le retrait ou la livraison et le mode de paiement.",
+    "ordered": "Devis accepté : commande <ref>{reference}</ref> passée. Merci !"
   },
   "ServerError": {
     "title": "Une erreur est survenue",
@@ -1284,6 +1332,127 @@
       "loadValue": "{kg} kg · {advice}",
       "color": "Couleur",
       "quantity": "Quantité"
+    }
+  },
+  "Cart": {
+    "metaTitle": "Panier | INK'OLORS",
+    "title": "Votre panier",
+    "empty": "Votre panier est vide.",
+    "emptyText": "Configurez un produit, puis « Ajouter au panier ». Les produits sur devis passent par une demande de devis.",
+    "browse": "Voir les produits",
+    "quantity": "{count, plural, one {# exemplaire} other {# exemplaires}}",
+    "unitPrice": "<price>{amount}</price> l'unité",
+    "files": "Fichiers d'impression",
+    "remove": "Retirer",
+    "removeLabel": "Retirer {name} du panier",
+    "problems": {
+      "quote": "Ce produit est maintenant sur devis : retirez-le du panier.",
+      "changed": "Les options de ce produit ont changé : retirez-le et configurez-le à nouveau.",
+      "unavailable": "Ce produit n'est plus proposé en ligne : retirez-le du panier."
+    },
+    "requestQuote": "Demander un devis",
+    "configure": "Le configurer à nouveau",
+    "summaryTitle": "Récapitulatif",
+    "totalHt": "Total HT",
+    "vat": "TVA ({rate} %)",
+    "totalTtc": "Total TTC",
+    "deposit": "Acompte ({rate} %)",
+    "deliveryNote": "Livraison non comprise : ses frais sont confirmés par l'atelier.",
+    "checkout": "Passer commande",
+    "continue": "Continuer mes achats",
+    "fixFirst": "Retirez les lignes signalées pour passer commande.",
+    "added": {
+      "title": "Ajouté au panier",
+      "text": "{name} est dans votre panier, au prix affiché.",
+      "view": "Voir le panier",
+      "another": "Configurer un autre produit"
+    },
+    "errors": {
+      "quote": "Ce produit n'a plus de prix en ligne : envoyez plutôt une demande de devis, l'atelier vous répond avec un prix.",
+      "full": "Votre panier est plein (20 lignes) : passez commande ou retirez une ligne.",
+      "configuration": "Ce produit a changé depuis l'ouverture de la page : rechargez-la et vérifiez vos choix.",
+      "server": "L'ajout au panier a échoué. Réessayez."
+    }
+  },
+  "Checkout": {
+    "metaTitle": "Commande | INK'OLORS",
+    "title": "Passer commande",
+    "fromQuote": "D'après le devis accepté <ref>{reference}</ref>.",
+    "contactTitle": "Vos coordonnées",
+    "taxId": "Matricule fiscal (facultatif)",
+    "taxIdHint": "Pour une facture au nom de votre société.",
+    "fulfilmentTitle": "Retrait ou livraison",
+    "pickup": "Retrait à l'atelier",
+    "pickupHint": "À Sfax : nous vous prévenons quand c'est prêt.",
+    "delivery": "Livraison",
+    "deliveryHint": "Les frais et le délai sont confirmés par l'atelier : ils ne sont pas dans le total.",
+    "city": "Ville",
+    "address": "Adresse de livraison",
+    "paymentTitle": "Paiement",
+    "payment": {
+      "cash": "Espèces",
+      "transfer": "Virement bancaire",
+      "d17": "D17"
+    },
+    "paymentHint": {
+      "cash": "En espèces, au retrait ou à la livraison.",
+      "transfer": "Virement sur le compte de l'atelier :",
+      "d17": "Paiement par l'application D17 :"
+    },
+    "paymentCash": "En espèces, au retrait ou à la livraison.",
+    "toConfirm": "[Coordonnées à confirmer par l'atelier : il vous les envoie avec la confirmation.]",
+    "deposit": "Acompte de {rate} % à régler avant la production : <price>{amount}</price>.",
+    "proof": "Preuve de paiement (facultatif)",
+    "proofHint": "Une capture ou un PDF du paiement. Vous pouvez aussi l'envoyer plus tard sur WhatsApp.",
+    "proofButton": "Ajouter la preuve",
+    "proofUploading": "{name} : envoi… {percent} %",
+    "proofDone": "{name} · reçu",
+    "proofRemove": "Retirer",
+    "proofFailed": "L'envoi de la preuve a échoué. Réessayez.",
+    "message": "Message pour l'atelier (facultatif)",
+    "summaryTitle": "Votre commande",
+    "quantity": "{count, plural, one {# exemplaire} other {# exemplaires}}",
+    "linesTtc": "Prix TTC par ligne.",
+    "linesHt": "Prix HT par ligne, comme sur le devis.",
+    "submit": "Confirmer la commande (<price>{total}</price>)",
+    "sending": "Envoi…",
+    "browse": "Voir les produits",
+    "backToCart": "Retour au panier",
+    "whatsappText": "Bonjour, je viens de passer la commande {reference} ({total}).",
+    "blocked": {
+      "empty": {
+        "title": "Votre panier est vide",
+        "text": "Ajoutez un produit à votre panier pour passer commande."
+      },
+      "unavailable": {
+        "title": "Votre panier doit être vérifié",
+        "text": "Un produit de votre panier ne peut plus être commandé tel quel. Retournez au panier pour le voir."
+      },
+      "quoteUnavailable": {
+        "title": "Ce devis ne peut pas être commandé ici",
+        "text": "Le lien a expiré, le devis n'est pas encore accepté, ou une commande a déjà été passée. Contactez l'atelier."
+      }
+    },
+    "errors": {
+      "taxId": "Ce matricule fiscal n'est pas lisible (exemple : 1234567A/M/000).",
+      "city": "Indiquez la ville.",
+      "address": "Indiquez l'adresse de livraison.",
+      "message": "Message trop long : 2000 caractères au plus.",
+      "changed": "Les prix ou le panier ont changé depuis l'ouverture de la page. Vérifiez le nouveau total, puis confirmez.",
+      "empty": "Votre panier est vide.",
+      "unavailable": "Cette commande n'est plus possible telle quelle. Retournez au panier ou au devis.",
+      "rateLimited": "Trop de demandes en peu de temps. Réessayez dans quelques minutes.",
+      "server": "La commande n'a pas pu être envoyée. Réessayez, ou écrivez-nous sur WhatsApp."
+    },
+    "placed": {
+      "title": "Commande envoyée",
+      "reference": "Référence <ref>{reference}</ref>",
+      "email": "Merci ! Un e-mail de confirmation part à {email}.",
+      "total": "Total TTC",
+      "deposit": "Acompte à régler",
+      "next": "L'atelier vérifie vos fichiers et vous envoie un BAT à valider avant l'impression. La production commence une fois le BAT validé.",
+      "whatsapp": "Continuer sur WhatsApp",
+      "home": "Retour à l'accueil"
     }
   }
 }

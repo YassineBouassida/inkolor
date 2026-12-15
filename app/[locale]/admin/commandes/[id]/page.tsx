@@ -1,0 +1,244 @@
+import { ArrowLeft, Download, MessageCircle, Phone } from "lucide-react";
+import { notFound } from "next/navigation";
+import { Card } from "@/components/admin/ui";
+import { Button } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
+import { entityHistory } from "@/lib/admin/audit";
+import { requireBackOffice } from "@/lib/admin/guard";
+import { bt, formatDateTime } from "@/lib/admin/i18n";
+import { getOrder } from "@/lib/admin/orders";
+import { actionText } from "@/lib/admin/timeline";
+import { formatDinars } from "@/lib/money";
+import { orderTotals } from "@/lib/orders/checkout";
+import { formatPhone, telHref, whatsappHref } from "@/lib/shop";
+import { signedFileUrl } from "@/lib/storage";
+
+// One order (docs/PLAN.md P3.3): customer, pickup or delivery, payment, the lines with their
+// options as ordered, the print files and the payment proof, totals, timeline. Read only for
+// now: statuses, BAT and payment follow-up come with the production board (P3.5).
+
+function megabytes(bytes: number) {
+  return `${(bytes / 1024 / 1024).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} Mo`;
+}
+
+export default async function OrderPage({ params }: PageProps<"/[locale]/admin/commandes/[id]">) {
+  const { id: raw } = await params;
+  await requireBackOffice(`/admin/commandes/${raw}`);
+  const id = Number(raw);
+  if (!Number.isInteger(id) || id < 1) notFound();
+  const [order, history] = await Promise.all([getOrder(id), entityHistory("order", id)]);
+  if (!order) notFound();
+
+  // Cart lines carry their VAT; a quote's lines are HT, as on the quote.
+  const fromQuote = order.items.some((item) => typeof item.config?.quote === "string");
+  const lineTotal = (totalHt: number) =>
+    fromQuote ? totalHt : orderTotals([{ totalHt }], order.vatBasisPoints, "lines").ttc;
+  const files = order.files.filter((file) => file.purpose !== "payment_proof");
+  const proofs = order.files.filter((file) => file.purpose === "payment_proof");
+
+  return (
+    <>
+      <p className="mb-3">
+        <Link
+          href="/admin/commandes"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-purple"
+        >
+          <ArrowLeft className="size-4" aria-hidden />
+          {bt("orders.back")}
+        </Link>
+      </p>
+      <header className="mb-6">
+        <h1 className="text-2xl font-bold sm:text-3xl">{order.reference}</h1>
+        <p className="mt-1 text-sm text-ink-muted">
+          {formatDateTime(order.createdAt)} · {bt(`orders.status.${order.status}`)}
+          {order.quoteReference && order.quoteRequestId && (
+            <>
+              {" · "}
+              <Link
+                href={`/admin/devis/${order.quoteRequestId}`}
+                className="text-brand-purple hover:underline"
+              >
+                {bt("orders.fromQuote", { reference: order.quoteReference })}
+              </Link>
+            </>
+          )}
+        </p>
+      </header>
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="space-y-4">
+          <Card title={bt("orders.items")}>
+            <ul className="divide-y">
+              {order.items.map((item) => (
+                <li key={item.id} className="py-3 first:pt-0">
+                  <div className="flex flex-wrap justify-between gap-3">
+                    <span className="font-semibold">{item.designation}</span>
+                    <span className="font-semibold whitespace-nowrap">
+                      {formatDinars(lineTotal(item.totalHtMillimes))}
+                    </span>
+                  </div>
+                  <p className="text-sm text-ink-muted">
+                    {bt("orders.quantity", { count: item.quantity })}
+                  </p>
+                  {item.summary.fr.length > 0 && (
+                    <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-sm">
+                      {item.summary.fr.map((row) => (
+                        <div key={row.label} className="contents">
+                          <dt className="text-ink-muted">{row.label}</dt>
+                          <dd className="font-medium">{row.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 text-xs text-ink-muted">
+              {fromQuote ? bt("orders.linesHt") : bt("orders.linesTtc")}
+            </p>
+            <dl className="ms-auto mt-3 grid max-w-xs grid-cols-[1fr_auto] gap-x-6 gap-y-1 text-[15px]">
+              <dt className="text-ink-muted">{bt("orders.totalHt")}</dt>
+              <dd className="text-end">{formatDinars(order.totalHtMillimes)}</dd>
+              <dt className="text-ink-muted">
+                {bt("orders.vat", { rate: order.vatBasisPoints / 100 })}
+              </dt>
+              <dd className="text-end">{formatDinars(order.vatMillimes)}</dd>
+              <dt className="font-semibold">{bt("orders.totalTtc")}</dt>
+              <dd className="text-end font-bold text-brand-purple">
+                {formatDinars(order.totalTtcMillimes)}
+              </dd>
+              {order.depositMillimes !== null && order.depositBasisPoints !== null && (
+                <>
+                  <dt className="text-ink-muted">
+                    {bt("orders.deposit", { rate: order.depositBasisPoints / 100 })}
+                  </dt>
+                  <dd className="text-end font-semibold">{formatDinars(order.depositMillimes)}</dd>
+                </>
+              )}
+            </dl>
+          </Card>
+          <Card title={bt("orders.files")}>
+            {files.length === 0 ? (
+              <p className="text-sm text-ink-muted">{bt("orders.noFiles")}</p>
+            ) : (
+              <ul className="space-y-2">
+                {files.map((file) => (
+                  <li key={file.id} className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="min-w-0 text-sm break-all">
+                      {file.name}{" "}
+                      <span className="text-ink-muted">· {megabytes(file.sizeBytes)}</span>
+                    </span>
+                    <Button asChild variant="outline" className="h-9 px-3">
+                      <a href={signedFileUrl(file.id)}>
+                        <Download className="size-4" aria-hidden />
+                        {bt("orders.download")}
+                      </a>
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
+          {order.message && (
+            <Card title={bt("orders.message")}>
+              <p className="text-sm whitespace-pre-line">{order.message}</p>
+            </Card>
+          )}
+        </div>
+
+        <div className="space-y-4">
+          <Card title={bt("orders.customer")}>
+            <dl className="grid grid-cols-[110px_1fr] gap-x-4 gap-y-2 text-[15px]">
+              <dt className="text-ink-muted">{bt("orders.name")}</dt>
+              <dd className="font-semibold">{order.name}</dd>
+              {order.company && (
+                <>
+                  <dt className="text-ink-muted">{bt("orders.company")}</dt>
+                  <dd>{order.company}</dd>
+                </>
+              )}
+              {order.taxId && (
+                <>
+                  <dt className="text-ink-muted">{bt("orders.taxId")}</dt>
+                  <dd dir="ltr" className="text-start">
+                    {order.taxId}
+                  </dd>
+                </>
+              )}
+              <dt className="text-ink-muted">{bt("orders.phone")}</dt>
+              <dd dir="ltr" className="text-start">
+                {formatPhone(order.phone)}
+              </dd>
+              <dt className="text-ink-muted">{bt("orders.email")}</dt>
+              <dd className="break-all">
+                <a href={`mailto:${order.email}`} className="text-brand-purple underline">
+                  {order.email}
+                </a>
+              </dd>
+            </dl>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Button asChild className="h-10 px-4">
+                <a href={telHref(order.phone)}>
+                  <Phone className="size-4" aria-hidden />
+                  {bt("orders.call")}
+                </a>
+              </Button>
+              <Button asChild variant="outline" className="h-10 px-4">
+                <a
+                  href={whatsappHref(
+                    order.phone,
+                    bt("orders.whatsappText", { name: order.name, reference: order.reference }),
+                  )}
+                >
+                  <MessageCircle className="size-4" aria-hidden />
+                  {bt("orders.whatsapp")}
+                </a>
+              </Button>
+            </div>
+          </Card>
+          <Card title={bt("orders.fulfilmentTitle")}>
+            <p className="font-medium">{bt(`orders.fulfilment.${order.fulfilment}`)}</p>
+            {order.fulfilment === "delivery" && (
+              <p className="mt-1 text-sm whitespace-pre-line">
+                {order.address}
+                {"\n"}
+                {order.city}
+              </p>
+            )}
+            {order.fulfilment === "delivery" && (
+              <p className="mt-2 text-xs text-ink-muted">{bt("orders.deliveryFee")}</p>
+            )}
+          </Card>
+          <Card title={bt("orders.paymentTitle")}>
+            <p className="font-medium">
+              {bt(`orders.payment.${order.paymentMethod}`)} ·{" "}
+              {bt(`orders.paymentStatus.${order.paymentStatus}`)}
+            </p>
+            {proofs.map((file) => (
+              <p key={file.id} className="mt-2">
+                <a
+                  href={signedFileUrl(file.id, { inline: true })}
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-purple underline"
+                >
+                  <Download className="size-4" aria-hidden />
+                  {bt("orders.proof", { name: file.name })}
+                </a>
+              </p>
+            ))}
+          </Card>
+          <Card title={bt("orders.timeline")}>
+            <ol className="space-y-2 text-sm">
+              {history.map((entry) => (
+                <li key={entry.id}>
+                  <span className="text-ink-muted">{formatDateTime(entry.createdAt)}</span>
+                  {" · "}
+                  {actionText("order", entry.action, entry.data)}
+                  {entry.userName && <span className="text-ink-muted"> · {entry.userName}</span>}
+                </li>
+              ))}
+            </ol>
+          </Card>
+        </div>
+      </div>
+    </>
+  );
+}

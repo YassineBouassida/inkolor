@@ -7,6 +7,7 @@ describe("references", () => {
     expect(referencePrefix(new Date("2026-06-01T12:00:00Z"))).toBe("IO-2026-");
     // 23:30 UTC on 31 December is already the new year in Tunis (UTC+1).
     expect(referencePrefix(new Date("2026-12-31T23:30:00Z"))).toBe("IO-2027-");
+    expect(referencePrefix(new Date("2026-06-01T12:00:00Z"), "CMD")).toBe("CMD-2026-");
   });
 
   it("follows the year's last reference", () => {
