@@ -636,6 +636,28 @@
       "proofApproved": "{name} a validé le BAT (version {version}) de la commande {reference} : la production peut commencer.",
       "proofRejected": "{name} demande une correction du BAT (version {version}) de la commande {reference} :",
       "open": "Ouvrir la commande"
+    },
+    "orderStatus": {
+      "subject": {
+        "production": "Votre commande {reference} est en production",
+        "ready": "Votre commande {reference} est prête",
+        "shipped": "Votre commande {reference} est expédiée",
+        "delivered": "Votre commande {reference} est livrée",
+        "cancelled": "Votre commande {reference} est annulée"
+      },
+      "greeting": "Bonjour {name},",
+      "body": {
+        "production": "Votre commande {reference} est en production à l'atelier. Nous vous prévenons dès qu'elle est prête.",
+        "ready": {
+          "pickup": "Votre commande {reference} est prête : vous pouvez la retirer à l'atelier, à Sfax.",
+          "delivery": "Votre commande {reference} est prête : l'atelier vous contacte pour la livraison."
+        },
+        "shipped": "Votre commande {reference} est expédiée : elle arrive bientôt chez vous.",
+        "delivered": "Votre commande {reference} est livrée. Merci de votre confiance !",
+        "cancelled": "Votre commande {reference} est annulée. Pour toute question, répondez à ce message ou appelez l'atelier."
+      },
+      "button": "Suivre ma commande",
+      "signature": "L'équipe INK'OLORS"
     }
   },
   "Styleguide": {

@@ -44,7 +44,15 @@
     },
     "latest": "Dernières demandes",
     "empty": "Aucune demande pour le moment.",
-    "all": "Toutes les demandes"
+    "all": "Toutes les demandes",
+    "ordersTitle": "Commandes",
+    "quotesTitle": "Demandes de devis",
+    "orderCounters": {
+      "toHandle": "À traiter",
+      "proofSent": "BAT chez le client",
+      "inWorkshop": "À l'atelier",
+      "ready": "Prêtes à remettre"
+    }
   },
   "status": {
     "new": "Nouveau",
@@ -415,7 +423,12 @@
       "order_proof_rejected": "Correction demandée par le client (version {version}) : « {comment} »",
       "order_files_added": "Fichier ajouté par le client : {files}",
       "order_file_replaced": "Fichier remplacé par le client : {files}",
-      "order_payment_proof_added": "Preuve de paiement envoyée : {file}"
+      "order_payment_proof_added": "Preuve de paiement envoyée : {file}",
+      "order_payment_changed": "Paiement : {from} → {to}",
+      "order_status_emailed": "Client prévenu par e-mail ({to})",
+      "order_notes_changed": "Notes internes modifiées",
+      "order_archived": "Archivée",
+      "order_unarchived": "Sortie des archives"
     },
     "entity": {
       "quote": "Demande {reference}",
@@ -666,7 +679,6 @@
   },
   "orders": {
     "title": "Commandes",
-    "hint": "Les commandes passées sur le site, la plus récente en premier. Le suivi de production (statuts, BAT, paiement) arrive avec le tableau de production.",
     "empty": "Aucune commande pour le moment.",
     "back": "Commandes",
     "fromQuote": "d'après le devis {reference}",
@@ -742,6 +754,63 @@
         "file": "Choisissez le fichier du BAT.",
         "closed": "Cette commande est livrée ou annulée.",
         "failed": "L'envoi a échoué. Réessayez."
+      }
+    },
+    "views": {
+      "board": "Tableau",
+      "list": "Liste"
+    },
+    "search": "Rechercher",
+    "searchPlaceholder": "Référence, nom, société, téléphone, e-mail",
+    "filterStatus": "Statut",
+    "allStatuses": "Tous les statuts",
+    "showArchived": "Archivées",
+    "filter": "Filtrer",
+    "count": "{count, plural, =0 {Aucune commande} one {# commande} other {# commandes}}",
+    "columns": {
+      "new": "Nouvelles",
+      "file_check": "Fichier à vérifier",
+      "proof_sent": "BAT envoyé",
+      "proof_approved": "BAT validé",
+      "production": "En production",
+      "ready": "Prête / Expédiée",
+      "delivered": "Livrées"
+    },
+    "columnEmpty": "Rien ici.",
+    "allDelivered": "Toutes les livrées ({count})",
+    "archived": "archivée",
+    "follow": {
+      "title": "Suivi",
+      "status": "Statut",
+      "notify": "Prévenir le client par e-mail",
+      "notifyHint": "Pour « En production », « Prête », « Expédiée », « Livrée » et « Annulée ». « BAT envoyé » vient de l'envoi d'un BAT.",
+      "payment": "Paiement",
+      "notes": "Notes internes",
+      "notesHint": "Jamais montrées au client. Elles sont sur la fiche de fabrication.",
+      "archive": "Archiver",
+      "unarchive": "Sortir des archives",
+      "errors": {
+        "proofSent": "Pour passer en « BAT envoyé », envoyez un BAT (carte BAT).",
+        "failed": "L'enregistrement a échoué. Réessayez."
+      }
+    },
+    "sheet": {
+      "open": "Fiche de fabrication",
+      "back": "Commande {reference}",
+      "print": "Imprimer",
+      "title": "Fiche de fabrication",
+      "placed": "Commandée le {date}",
+      "make": "À fabriquer",
+      "proofApproved": "BAT validé par le client : version {version}, le {date}.",
+      "proofNotApproved": "BAT pas encore validé par le client : ne pas imprimer.",
+      "checklist": "Contrôle (initiales et date)",
+      "steps": {
+        "files": "Fichiers vérifiés",
+        "proof": "BAT validé",
+        "print": "Imprimé",
+        "finish": "Façonné / découpé",
+        "pack": "Emballé",
+        "handover": "Remis / expédié"
       }
     }
   }

@@ -215,7 +215,12 @@ test("a priced product goes through the cart to an order, its prices checked on 
   await staffPage.getByRole("link", { name: new RegExp(reference) }).click();
   await expect(staffPage.getByRole("heading", { level: 1, name: reference })).toBeVisible();
   await expect(staffPage.getByText("Route de Tunis, km 4")).toBeVisible();
-  await expect(staffPage.getByText("Virement · preuve reçue", { exact: true })).toBeVisible();
+  // (The board, kept in the DOM, shows it too: the order's own payment card.)
+  await expect(
+    staffPage
+      .getByRole("region", { name: "Paiement", exact: true })
+      .getByText("Virement · preuve reçue", { exact: true }),
+  ).toBeVisible();
   await expect(staffPage.getByRole("link", { name: /e2e-preuve-virement\.pdf/ })).toBeVisible();
   await expect(staffPage.getByText("e2e-commande-rollup.pdf")).toBeVisible();
 

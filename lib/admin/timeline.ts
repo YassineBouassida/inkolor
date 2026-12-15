@@ -121,6 +121,17 @@ export function actionText(
         return bt(`journal.actions.order_${action}`, { files: value("files") });
       case "payment_proof_added":
         return bt("journal.actions.order_payment_proof_added", { file: value("file") });
+      case "payment_changed":
+        return bt("journal.actions.order_payment_changed", {
+          from: bt(`orders.paymentStatus.${value("from") as "pending"}`),
+          to: bt(`orders.paymentStatus.${value("to") as "pending"}`),
+        });
+      case "status_emailed":
+        return bt("journal.actions.order_status_emailed", { to: value("to") });
+      case "notes_changed":
+      case "archived":
+      case "unarchived":
+        return bt(`journal.actions.order_${action}`);
     }
   }
   if (entityType === "customers" && action === "exported") {

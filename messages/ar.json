@@ -636,6 +636,28 @@
       "proofApproved": "{name} a validé le BAT (version {version}) de la commande {reference} : la production peut commencer.",
       "proofRejected": "{name} demande une correction du BAT (version {version}) de la commande {reference} :",
       "open": "Ouvrir la commande"
+    },
+    "orderStatus": {
+      "subject": {
+        "production": "طلبيتك {reference} قيد الإنتاج",
+        "ready": "طلبيتك {reference} جاهزة",
+        "shipped": "طلبيتك {reference} أُرسلت",
+        "delivered": "طلبيتك {reference} سُلّمت",
+        "cancelled": "طلبيتك {reference} أُلغيت"
+      },
+      "greeting": "مرحبًا {name}،",
+      "body": {
+        "production": "طلبيتك {reference} قيد الإنتاج في الورشة. نعلمك حالما تكون جاهزة.",
+        "ready": {
+          "pickup": "طلبيتك {reference} جاهزة: يمكنك استلامها من الورشة في صفاقس.",
+          "delivery": "طلبيتك {reference} جاهزة: تتصل بك الورشة بخصوص التوصيل."
+        },
+        "shipped": "طلبيتك {reference} أُرسلت: تصلك قريبًا.",
+        "delivered": "طلبيتك {reference} سُلّمت. شكرًا على ثقتك!",
+        "cancelled": "طلبيتك {reference} أُلغيت. لأي سؤال، رد على هذه الرسالة أو اتصل بالورشة."
+      },
+      "button": "تابع طلبيتي",
+      "signature": "فريق INK'OLORS"
     }
   },
   "Styleguide": {
