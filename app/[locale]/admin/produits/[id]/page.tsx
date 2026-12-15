@@ -1,4 +1,4 @@
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft, ExternalLink, Tags } from "lucide-react";
 import { notFound } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { ProductTextsForm, ProductToggle } from "@/components/admin/product-editors";
@@ -36,6 +36,15 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/admin
         </Link>
       </p>
       <PageHeader title={bt("products.editTitle", { name })}>
+        {(product.schema.pricing as { mode?: string } | undefined)?.mode !== "quote" && (
+          <Link
+            href={`/admin/prix/${product.id}`}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-purple"
+          >
+            <Tags className="size-4" aria-hidden />
+            {bt("products.prices")}
+          </Link>
+        )}
         <a
           href={`/produits/${product.slug}`}
           target="_blank"

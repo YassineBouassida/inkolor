@@ -56,6 +56,12 @@ export function actionText(
         return bt(`journal.actions.product_${action}`);
       case "texts_changed":
         return bt("journal.actions.product_texts_changed", { version: value("version") });
+      case "prices_changed":
+        return bt("journal.actions.product_prices_changed", {
+          added: value("added"),
+          changed: value("changed"),
+          removed: value("removed"),
+        });
     }
   }
   if (entityType === "portfolio") {

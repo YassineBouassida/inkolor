@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { dinarsInput, formatDinars, parseDinars, quoteTotals } from "./money";
+import {
+  dinarsInput,
+  formatDinars,
+  parseDinars,
+  parsePercent,
+  percentInput,
+  quoteTotals,
+} from "./money";
 
 describe("formatDinars", () => {
   it("shows millimes as dinars with three decimals, the Tunisian way", () => {
@@ -40,5 +47,19 @@ describe("quoteTotals", () => {
     ];
     expect(quoteTotals(lines, 1900)).toEqual({ ht: 75499, vat: 14345, ttc: 89844 });
     expect(quoteTotals([], 1900)).toEqual({ ht: 0, vat: 0, ttc: 0 });
+  });
+});
+
+describe("parsePercent", () => {
+  it("reads a percentage in hundredths, and writes it back", () => {
+    expect(parsePercent("15")).toBe(1500);
+    expect(parsePercent("12,5")).toBe(1250);
+    expect(parsePercent("0.25 %")).toBe(25);
+    expect(parsePercent("-5")).toBeNull();
+    expect(parsePercent("1,234")).toBeNull();
+    expect(parsePercent("abc")).toBeNull();
+    expect(percentInput(1500)).toBe("15");
+    expect(percentInput(1250)).toBe("12,5");
+    expect(percentInput(25)).toBe("0,25");
   });
 });

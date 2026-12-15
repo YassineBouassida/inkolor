@@ -11,6 +11,7 @@ import {
   Package,
   ScrollText,
   Settings,
+  Tags,
   UserCog,
   Users,
 } from "lucide-react";
@@ -37,6 +38,7 @@ const items = [
   { key: "customers", href: "/admin/clients", Icon: Users, adminOnly: false },
   { key: "portfolio", href: "/admin/realisations", Icon: Images, adminOnly: false },
   { key: "products", href: "/admin/produits", Icon: Package, adminOnly: true },
+  { key: "prices", href: "/admin/prix", Icon: Tags, adminOnly: true },
   { key: "configurator", href: "/admin/configurateur", Icon: Box, adminOnly: true },
   { key: "journal", href: "/admin/journal", Icon: ScrollText, adminOnly: true },
   { key: "settings", href: "/admin/parametres", Icon: Settings, adminOnly: true },

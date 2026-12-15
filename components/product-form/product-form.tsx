@@ -400,7 +400,11 @@ export function ProductForm({
           {/* Phones: a compact bar that stays above the Appeler / WhatsApp / Devis bar. */}
           <div className="sticky bottom-14 z-30 -mx-4 flex items-center justify-between gap-3 border-t bg-white px-4 py-3 shadow-[0_-2px_8px_rgb(0_0_0/.06)] lg:hidden">
             <p className="text-sm font-semibold text-brand-purple">
-              {quote ? t("box.onQuote") : livePrice && formatDinars(livePrice.totalMillimes)}
+              {quote ? (
+                t("box.onQuote")
+              ) : (
+                <bdi dir="ltr">{livePrice && formatDinars(livePrice.totalMillimes)}</bdi>
+              )}
             </p>
             <Button type="submit" disabled={busy} className="h-11 px-5 font-semibold">
               {submitLabel}

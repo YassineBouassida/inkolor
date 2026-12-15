@@ -10,7 +10,7 @@ import { getSetting } from "@/lib/admin/settings";
 import { localized } from "@/lib/localized";
 
 // Produits (docs/BACK-OFFICE.md), admin only: every product, shown or hidden on the site, with
-// a link to edit its texts. Prices come with Phase 3 (/admin/prix).
+// a link to edit its texts. Prices are set in /admin/prix.
 
 export default async function ProductsPage() {
   await requireBackOffice("/admin/produits", { adminOnly: true });

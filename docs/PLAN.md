@@ -95,7 +95,7 @@ Full spec: `docs/SUR-MESURE.md`. Stack additions: `three`, `@react-three/fiber`,
 ## Phase 3: Online ordering
 
 - [x] **P3.1 Pricing engine.** `price()` for grid and area modes + add-ons + express surcharge, in millimes, server-side. Empty cell → quote. Unit tests with fixture tables.
-- [ ] **P3.2 Price admin.** Per-product table editor + CSV import/export.
+- [x] **P3.2 Price admin.** Per-product table editor + CSV import/export.
 - [ ] **P3.3 Cart & checkout.** Options summary and files per item; contact + company (matricule fiscal optional); pickup or delivery; payment: cash, bank transfer or D17 (upload proof), optional deposit percentage. Accepted quotes can be turned into an order.
 - [ ] **P3.4 Customer account.** Orders and quotes, upload/replace files, **approve or reject the BAT** with comment, reorder.
 - [ ] **P3.5 Back office: orders.** Kanban (Nouvelle → Fichier à vérifier → BAT envoyé → BAT validé → En production → Prête / Expédiée → Livrée), BAT upload, print files, order sheet, payment status, status emails.

@@ -10,6 +10,7 @@
     "quotes": "Demandes de devis",
     "portfolio": "Réalisations",
     "products": "Produits",
+    "prices": "Prix",
     "customers": "Clients",
     "journal": "Journal",
     "settings": "Paramètres",
@@ -318,7 +319,8 @@
       "nameFr": "Le nom en français est obligatoire.",
       "invalid": "Ces textes rendent le produit invalide.",
       "failed": "L'enregistrement a échoué. Réessayez."
-    }
+    },
+    "prices": "Prix"
   },
   "customers": {
     "title": "Clients",
@@ -372,6 +374,7 @@
       "product_enabled": "Produit affiché sur le site",
       "product_disabled": "Produit masqué du site",
       "product_texts_changed": "Textes modifiés (version {version})",
+      "product_prices_changed": "Prix modifiés (ajouts : {added}, changements : {changed}, retraits : {removed})",
       "customers_exported": "Export CSV des clients ({count})",
       "portfolio_created": "Photo ajoutée",
       "portfolio_texts_changed": "Textes modifiés",
@@ -541,6 +544,101 @@
       "smallRunThreshold": "Petite série : un nombre entier de pièces.",
       "plateFreeFromQty": "Clichés offerts : un nombre entier de pièces.",
       "range": "{range} : le minimum, la valeur par défaut puis le maximum, en nombres entiers."
+    }
+  },
+  "prices": {
+    "title": "Prix",
+    "hint": "Les prix des produits imprimés, HT. Une case vide affiche « Sur devis » sur le site : aucun prix n'est jamais deviné. Les produits toujours sur devis (packaging, signalétique…) n'ont pas de grille.",
+    "mode": {
+      "grid": "Grille par quantité",
+      "area": "Au m²"
+    },
+    "count": "{count, plural, one {# prix} other {# prix}}",
+    "addonsCount": "{count, plural, one {# option} other {# options}}",
+    "onQuote": "Tout sur devis",
+    "hidden": "masqué du site",
+    "hiddenNote": "Ce produit est masqué du site : ses prix s'appliqueront quand il sera de nouveau affiché.",
+    "back": "Prix",
+    "editTitle": "Prix : {name}",
+    "view": "Voir la page",
+    "yes": "Oui",
+    "no": "Non",
+    "derived": {
+      "sizeBand": "Taille (plus grand côté)"
+    },
+    "grid": {
+      "title": "Grille (total HT par quantité)",
+      "hint": "Chaque case est le prix total HT de la quantité, pas un prix unitaire. Laissez vide ce que vous faites sur devis.",
+      "tier": "{tier} ex.",
+      "cell": "Prix HT, {tier} ex. : {row}",
+      "filter": "Filtrer : {label}",
+      "all": "tous",
+      "empty": "—",
+      "noRows": "Aucune ligne pour l'instant : ajoutez les combinaisons que vous vendez.",
+      "noMatch": "Aucune ligne pour ces filtres.",
+      "shown": "{shown} lignes sur {total}",
+      "showMore": "Afficher {count} lignes de plus"
+    },
+    "add": {
+      "title": "Ajouter des lignes",
+      "hint": "Cochez les valeurs à combiner : une ligne par combinaison possible. « — » : le choix n'est pas proposé pour cette combinaison.",
+      "numbers": "{label} : valeurs séparées par des virgules, de {min} à {max}",
+      "submit": "Ajouter les lignes",
+      "added": "{count, plural, one {# ligne ajoutée} other {# lignes ajoutées}} : remplissez-les puis enregistrez.",
+      "noneValid": "Aucune combinaison possible avec ces valeurs.",
+      "tooMany": "Trop de combinaisons ({count}) : 500 au plus à la fois."
+    },
+    "area": {
+      "title": "Matières (HT par m²)",
+      "hint": "Prix HT du m² pour chaque matière. Une pièce est facturée au moins à la surface minimum du produit.",
+      "cell": "Prix HT par m² : {material}",
+      "perM2": "DT / m²"
+    },
+    "addons": {
+      "title": "Options en supplément",
+      "hint": "Le prix d'une option choisie s'ajoute au prix de base. Une option sans prix met la demande sur devis : entrez 0 pour une option sans supplément.",
+      "none": "Ce produit n'a pas d'option en supplément.",
+      "unitLabel": "Calcul : {option}",
+      "amountLabel": "Montant : {option}"
+    },
+    "units": {
+      "tier": "par quantité",
+      "piece": "DT par pièce",
+      "order": "DT par commande",
+      "m2": "DT par m²",
+      "linear_m": "DT par mètre de bord",
+      "percent": "% du prix de base"
+    },
+    "express": {
+      "title": "Délai express",
+      "label": "Supplément express (% du total HT)",
+      "hint": "Ajouté au prix et aux options quand le client choisit le délai express. Vide : l'express passe sur devis."
+    },
+    "csv": {
+      "export": "Exporter (CSV)",
+      "import": "Importer un CSV",
+      "hint": "Pour remplir la grille dans Excel : exportez, complétez, importez. Les lignes absentes du fichier ne changent pas ; une case vide retire le prix. Rien n'est enregistré avant « Enregistrer les prix ».",
+      "read": "{count, plural, one {# case lue} other {# cases lues}} : vérifiez les cases en jaune, puis enregistrez.",
+      "failed": "Fichier refusé, aucun prix n'a changé.",
+      "tooBig": "Fichier trop gros : 2 Mo au plus.",
+      "more": "… et {count} autres.",
+      "errors": {
+        "header": "Ligne {line} : les colonnes ne sont pas celles de ce produit. Exportez le fichier pour les voir.",
+        "row": "Ligne {line} : combinaison inconnue pour ce produit.",
+        "amount": "Ligne {line} : un prix n'est pas lisible (exemple : 12,500).",
+        "duplicate": "Ligne {line} : cette combinaison est déjà plus haut.",
+        "empty": "Le fichier est vide."
+      }
+    },
+    "orphans": "{count, plural, one {# prix ne correspond plus à une option du produit : il sera supprimé} other {# prix ne correspondent plus à une option du produit : ils seront supprimés}} à l'enregistrement.",
+    "changes": "{count, plural, =0 {Aucune modification} one {# modification} other {# modifications}}",
+    "save": "Enregistrer les prix",
+    "discard": "Annuler les modifications",
+    "savedSummary": "Prix enregistrés (ajouts : {added}, changements : {changed}, retraits : {removed}).",
+    "invalidCells": "Des cases ne sont pas lisibles (en rouge) : corrigez-les avant d'enregistrer.",
+    "errors": {
+      "failed": "L'enregistrement a échoué. Réessayez.",
+      "invalid": "Des prix ne correspondent pas à ce produit. Rechargez la page."
     }
   }
 }

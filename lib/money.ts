@@ -30,6 +30,21 @@ export function dinarsInput(millimes: number) {
   return `${sign}${Math.floor(value / 1000)},${String(value % 1000).padStart(3, "0")}`;
 }
 
+/** A percentage typed by the shop ("12,5", "15 %") → hundredths of a percent (1250), or null. */
+export function parsePercent(text: string) {
+  const match = /^(\d{1,4})(?:[.,](\d{1,2}))?$/.exec(text.replace(/\s|%/g, ""));
+  if (!match) return null;
+  return Number(match[1]) * 100 + Number((match[2] ?? "").padEnd(2, "0"));
+}
+
+/** Hundredths of a percent → "12,5" for an input. */
+export function percentInput(basisPoints: number) {
+  const decimals = String(basisPoints % 100)
+    .padStart(2, "0")
+    .replace(/0+$/, "");
+  return `${Math.floor(basisPoints / 100)}${decimals ? `,${decimals}` : ""}`;
+}
+
 /** Totals of a quote's lines (unit prices HT): VAT in basis points (1900 = 19 %). */
 export function quoteTotals(
   lines: { quantity: number; unitPriceMillimes: number }[],
