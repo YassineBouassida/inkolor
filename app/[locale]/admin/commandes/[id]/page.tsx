@@ -1,5 +1,6 @@
-import { ArrowLeft, Download, MessageCircle, Phone } from "lucide-react";
+import { ArrowLeft, Download, MessageCircle, Phone, Printer } from "lucide-react";
 import { notFound } from "next/navigation";
+import { OrderFollowUp } from "@/components/admin/order-follow-up";
 import { OrderProofForm } from "@/components/admin/order-proof-form";
 import { Card } from "@/components/admin/ui";
 import { Button } from "@/components/ui/button";
@@ -50,22 +51,31 @@ export default async function OrderPage({ params }: PageProps<"/[locale]/admin/c
           {bt("orders.back")}
         </Link>
       </p>
-      <header className="mb-6">
-        <h1 className="text-2xl font-bold sm:text-3xl">{order.reference}</h1>
-        <p className="mt-1 text-sm text-ink-muted">
-          {formatDateTime(order.createdAt)} · {bt(`orders.status.${order.status}`)}
-          {order.quoteReference && order.quoteRequestId && (
-            <>
-              {" · "}
-              <Link
-                href={`/admin/devis/${order.quoteRequestId}`}
-                className="text-brand-purple hover:underline"
-              >
-                {bt("orders.fromQuote", { reference: order.quoteReference })}
-              </Link>
-            </>
-          )}
-        </p>
+      <header className="mb-6 flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold sm:text-3xl">{order.reference}</h1>
+          <p className="mt-1 text-sm text-ink-muted">
+            {formatDateTime(order.createdAt)} · {bt(`orders.status.${order.status}`)}
+            {order.quoteReference && order.quoteRequestId && (
+              <>
+                {" · "}
+                <Link
+                  href={`/admin/devis/${order.quoteRequestId}`}
+                  className="text-brand-purple hover:underline"
+                >
+                  {bt("orders.fromQuote", { reference: order.quoteReference })}
+                </Link>
+              </>
+            )}
+            {order.archived && ` · ${bt("orders.archived")}`}
+          </p>
+        </div>
+        <Button asChild variant="outline" className="h-10 px-4">
+          <Link href={`/admin/commandes/${order.id}/fiche`}>
+            <Printer className="size-4" aria-hidden />
+            {bt("orders.sheet.open")}
+          </Link>
+        </Button>
       </header>
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="space-y-4">
@@ -198,6 +208,15 @@ export default async function OrderPage({ params }: PageProps<"/[locale]/admin/c
         </div>
 
         <div className="space-y-4">
+          <Card title={bt("orders.follow.title")}>
+            <OrderFollowUp
+              id={order.id}
+              status={order.status}
+              paymentStatus={order.paymentStatus}
+              internalNotes={order.internalNotes}
+              archived={order.archived}
+            />
+          </Card>
           <Card title={bt("orders.customer")}>
             <dl className="grid grid-cols-[110px_1fr] gap-x-4 gap-y-2 text-[15px]">
               <dt className="text-ink-muted">{bt("orders.name")}</dt>

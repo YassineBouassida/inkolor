@@ -40,6 +40,15 @@ sets the order to "BAT envoyé" and emails the customer their order's link. The 
 approves it (→ "BAT validé") or asks for a correction with a comment (→ "Fichier à vérifier"),
 shown on the BAT card and in the timeline. Files the customer replaced stay, marked "remplacé";
 lines ordered again say whose files to reuse.
+P3.5: the board (one column per stage, "Prête / Expédiée" together, the latest 15 delivered;
+cancelled and archived orders in the list only) and the list with search and filters. Orders
+move from their page, card "Suivi" (no drag and drop: it works on the workshop's phone): status,
+payment status (en attente, preuve reçue, acompte payé, payé), internal notes, archive. "BAT
+envoyé" comes only from sending a BAT. "Prévenir le client" emails the customer, in their
+language and with their order's link, for En production, Prête (pick up, or the shop calls about
+the delivery), Expédiée, Livrée and Annulée. "Fiche de fabrication" prints what to make (options,
+current files, approved BAT, notes, a checklist), without prices. The dashboard counts orders to
+handle, BATs with the customer, in the workshop and ready.
 
 ### Catalogue
 - **Produits** `/admin/produits`: list from `products`; enable/disable; edit names, summary, options through a form generated from the schema (advanced: JSON editor with validation and live form preview). Saving creates a new schema version.

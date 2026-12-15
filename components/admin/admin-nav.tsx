@@ -113,7 +113,7 @@ export function AdminNav({ user }: { user: User }) {
   return (
     <>
       {/* Phones and tablets: a bar with the menu. */}
-      <header className="sticky top-0 z-40 flex h-14 items-center justify-between border-b bg-white px-4 lg:hidden">
+      <header className="sticky top-0 z-40 flex h-14 items-center justify-between border-b bg-white px-4 lg:hidden print:hidden">
         {brand}
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
@@ -138,7 +138,7 @@ export function AdminNav({ user }: { user: User }) {
       </header>
 
       {/* Desktop: a fixed sidebar. */}
-      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-e bg-white py-5 lg:flex">
+      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-e bg-white py-5 lg:flex print:hidden">
         <div className="px-5 pb-6">{brand}</div>
         <nav aria-label={bt("nav.label")} className={cn("flex-1 overflow-y-auto px-2")}>
           <Links admin={admin} />

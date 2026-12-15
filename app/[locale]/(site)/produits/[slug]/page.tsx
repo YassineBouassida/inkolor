@@ -94,7 +94,7 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
           <p className="mt-4 text-[15px] text-ink-soft">
             {t("configurator")}{" "}
             <Link
-              href="/sur-mesure"
+              href={product.configurator}
               className="font-semibold text-brand-purple underline underline-offset-4"
             >
               {t("configuratorLink")}

@@ -98,7 +98,7 @@ Full spec: `docs/SUR-MESURE.md`. Stack additions: `three`, `@react-three/fiber`,
 - [x] **P3.2 Price admin.** Per-product table editor + CSV import/export.
 - [x] **P3.3 Cart & checkout.** Options summary and files per item; contact + company (matricule fiscal optional); pickup or delivery; payment: cash, bank transfer or D17 (upload proof), optional deposit percentage. Accepted quotes can be turned into an order.
 - [x] **P3.4 Customer account.** Orders and quotes, upload/replace files, **approve or reject the BAT** with comment, reorder.
-- [ ] **P3.5 Back office: orders.** Kanban (Nouvelle → Fichier à vérifier → BAT envoyé → BAT validé → En production → Prête / Expédiée → Livrée), print files, order sheet, payment status, status emails. (Sending a BAT, and the order page with its files, came with P3.3 and P3.4.)
+- [x] **P3.5 Back office: orders.** Kanban (Nouvelle → Fichier à vérifier → BAT envoyé → BAT validé → En production → Prête / Expédiée → Livrée), print files, order sheet, payment status, status emails. (Sending a BAT, and the order page with its files, came with P3.3 and P3.4.)
 - [ ] **P3.6 Online payment.** Konnect or Flouci (to confirm with the shop), webhook-confirmed, test mode first.
 - [ ] **P3.7 Deeper file checks + templates.** Fonts embedded, cut line for custom-shape stickers (Ghostscript worker); downloadable PDF templates per product/format.
 

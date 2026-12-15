@@ -45,12 +45,16 @@ test("submitting asks for contact details, with the request in plain words", asy
   await expect(page.getByRole("checkbox", { name: "Coins arrondis" })).toBeChecked();
 });
 
-test("a product with a 3D configurator to come says so", async ({ page }) => {
+test("a product with a 3D configurator links to it", async ({ page }) => {
   await page.goto("/produits/packaging-sur-mesure");
-  await expect(page.getByRole("link", { name: "Voir Sur mesure" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "Ouvrir le configurateur 3D" })).toHaveAttribute(
     "href",
-    "/sur-mesure",
+    "/sur-mesure/boites",
   );
+  await page.goto("/ar/produits/plv-presentoirs");
+  await expect(
+    page.getByRole("link", { name: "افتح أداة التصميم ثلاثية الأبعاد" }),
+  ).toHaveAttribute("href", "/ar/sur-mesure/presentoir");
 });
 
 test("the Arabic product page is translated", async ({ page }) => {

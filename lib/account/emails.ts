@@ -1,9 +1,11 @@
 import { createTranslator } from "next-intl";
+import type { Fulfilment } from "@/db/schema";
 import type { Locale } from "@/i18n/routing";
 import ar from "@/messages/ar.json";
 import fr from "@/messages/fr.json";
 import type { Email } from "../email";
 import { button, page, paragraph } from "../quotes/emails";
+import type { NotifiedStatus } from "./rules";
 
 // The emails around an order after it's placed (docs/PLAN.md P3.4): the BAT to the customer,
 // in their language, with their order's link; the customer's answers and files to the shop.
@@ -89,6 +91,48 @@ export function shopNoticeEmail(
           ? [paragraph(comment, "padding:12px 16px;background:#faf7f4;border-radius:10px")]
           : []),
         button(data.adminUrl, t("open")),
+      ].join("\n"),
+    ),
+  };
+}
+
+/** An order's new status (P3.5), in the customer's language, with the order's link. */
+export function orderStatusEmail(data: {
+  to: string;
+  locale: Locale;
+  name: string;
+  reference: string;
+  status: NotifiedStatus;
+  fulfilment: Fulfilment;
+  url: string;
+}): Email {
+  const t = createTranslator({
+    locale: data.locale,
+    messages: messages[data.locale],
+    namespace: "Email.orderStatus",
+  });
+  // "Prête": to pick up at the workshop, or the shop calls about the delivery.
+  const key = data.status === "ready" ? `ready.${data.fulfilment}` : data.status;
+  const body = t(`body.${key as "production"}`, { reference: data.reference });
+  return {
+    to: data.to,
+    subject: t(`subject.${data.status}`, { reference: data.reference }),
+    text: [
+      t("greeting", { name: data.name }),
+      "",
+      body,
+      "",
+      `${t("button")} : ${data.url}`,
+      "",
+      t("signature"),
+    ].join("\n"),
+    html: page(
+      data.locale,
+      [
+        paragraph(t("greeting", { name: data.name })),
+        paragraph(body),
+        button(data.url, t("button")),
+        paragraph(t("signature")),
       ].join("\n"),
     ),
   };

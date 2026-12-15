@@ -69,13 +69,13 @@
         "title": "Présentoir de sol",
         "text": "Hauteur, étages, visuels"
       },
-      "soon": "Bientôt",
       "other": "Un autre projet ? Décrivez-le",
       "previewTitle": "Aperçu du configurateur",
       "previewLabel": "Illustration : boîte kraft avec votre logo, couvercle entrouvert",
       "logo": "VOTRE LOGO",
       "previewCaption": "Boîte d'expédition · 200 × 150 × 60 mm · Brun kraft",
-      "previewChip": "Prix indicatif ou sur devis"
+      "previewChip": "Prix indicatif ou sur devis",
+      "open": "Ouvrir le configurateur"
     },
     "products": {
       "title": "Produits populaires",
@@ -493,8 +493,8 @@
   "Product": {
     "products": "Produits",
     "metaDescription": "{product} à Sfax : configurez votre produit, envoyez votre fichier et demandez votre devis.",
-    "configurator": "Un configurateur 3D pour ce produit arrive bientôt.",
-    "configuratorLink": "Voir Sur mesure",
+    "configurator": "Ce produit se configure aussi en 3D : dimensions, faces imprimées, aperçu et plan.",
+    "configuratorLink": "Ouvrir le configurateur 3D",
     "bandTitle": "Une question sur ce produit ?",
     "words": {
       "yes": "Oui",
@@ -636,6 +636,28 @@
       "proofApproved": "{name} a validé le BAT (version {version}) de la commande {reference} : la production peut commencer.",
       "proofRejected": "{name} demande une correction du BAT (version {version}) de la commande {reference} :",
       "open": "Ouvrir la commande"
+    },
+    "orderStatus": {
+      "subject": {
+        "production": "Votre commande {reference} est en production",
+        "ready": "Votre commande {reference} est prête",
+        "shipped": "Votre commande {reference} est expédiée",
+        "delivered": "Votre commande {reference} est livrée",
+        "cancelled": "Votre commande {reference} est annulée"
+      },
+      "greeting": "Bonjour {name},",
+      "body": {
+        "production": "Votre commande {reference} est en production à l'atelier. Nous vous prévenons dès qu'elle est prête.",
+        "ready": {
+          "pickup": "Votre commande {reference} est prête : vous pouvez la retirer à l'atelier, à Sfax.",
+          "delivery": "Votre commande {reference} est prête : l'atelier vous contacte pour la livraison."
+        },
+        "shipped": "Votre commande {reference} est expédiée : elle arrive bientôt chez vous.",
+        "delivered": "Votre commande {reference} est livrée. Merci de votre confiance !",
+        "cancelled": "Votre commande {reference} est annulée. Pour toute question, répondez à ce message ou appelez l'atelier."
+      },
+      "button": "Suivre ma commande",
+      "signature": "L'équipe INK'OLORS"
     }
   },
   "Styleguide": {
@@ -796,18 +818,18 @@
     "chooser": {
       "eyebrow": "Nos configurateurs",
       "title": "Que souhaitez-vous créer ?",
-      "text": "Les configurateurs 3D arrivent bientôt. En attendant, décrivez votre projet : l'atelier vous répond avec un devis.",
-      "soon": "Bientôt",
-      "waiting": "En attendant, décrivez-le",
+      "text": "Réglez votre boîte ou votre présentoir en 3D, ou décrivez un autre projet : l'atelier vous répond avec un devis.",
       "boxes": {
         "tag": "Emballage",
         "title": "Boîtes & caisses",
-        "text": "Boîte d'expédition, caisse américaine, étui. Taille standard ou sur mesure, aperçu 3D et plan de découpe."
+        "text": "Boîte d'expédition, caisse américaine, étui. Taille standard ou sur mesure, aperçu 3D et plan de découpe.",
+        "cta": "Configurer ma boîte"
       },
       "display": {
         "tag": "PLV",
         "title": "Présentoir de sol",
-        "text": "Hauteur, largeur, étages, fronton et visuels : réglez tout et voyez le résultat en 3D."
+        "text": "Hauteur, largeur, étages, fronton et visuels : réglez tout et voyez le résultat en 3D.",
+        "cta": "Configurer mon présentoir"
       },
       "other": {
         "tag": "Sur devis",
@@ -815,7 +837,7 @@
         "text": "PLV de comptoir, coffret, stand, habillage… Décrivez votre idée, nous la concevons avec vous.",
         "cta": "Décrire mon projet"
       },
-      "featuresLabel": "Bientôt avec les configurateurs",
+      "featuresLabel": "Avec les configurateurs",
       "features": {
         "preview": "<strong>Aperçu 3D en direct</strong>, vue par vue, boîte ouverte ou fermée",
         "dieline": "<strong>Plan de découpe</strong> téléchargeable (SVG)",

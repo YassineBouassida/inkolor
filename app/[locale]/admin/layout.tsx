@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function AdminLayout({ children }: LayoutProps<"/[locale]/admin">) {
   return (
-    <div className="flex min-h-dvh flex-1 flex-col bg-paper lg:flex-row">
+    <div className="flex min-h-dvh flex-1 flex-col bg-paper lg:flex-row print:bg-white">
       <Suspense fallback={<p className="p-8 text-ink-muted">{bt("loading")}</p>}>
         <Shell>{children}</Shell>
       </Suspense>
@@ -46,7 +46,9 @@ async function Shell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <AdminNav user={{ name: user.name, role: user.role ?? "staff" }} />
-      <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-8">{children}</main>
+      <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-8 print:p-0">
+        {children}
+      </main>
     </>
   );
 }

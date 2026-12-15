@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { orderStatuses } from "@/db/schema";
-import { proofSentEmail, shopNoticeEmail } from "./emails";
-import { filesOpen } from "./rules";
+import { orderStatusEmail, proofSentEmail, shopNoticeEmail } from "./emails";
+import { filesOpen, isNotified } from "./rules";
 
 describe("proofSentEmail", () => {
   it("tells the customer, in their language, where to approve the BAT", () => {
@@ -62,5 +62,42 @@ describe("shopNoticeEmail", () => {
 describe("filesOpen", () => {
   it("lets the customer send files until the BAT is approved", () => {
     expect(orderStatuses.filter(filesOpen)).toEqual(["new", "file_check", "proof_sent"]);
+  });
+});
+
+describe("orderStatusEmail", () => {
+  const base = {
+    to: "sami@example.com",
+    locale: "fr" as const,
+    name: "Sami",
+    reference: "CMD-2026-0007",
+    url: "https://inkolors.tn/compte/commandes/7?expires=1&signature=x",
+  };
+
+  it("says a ready order is picked up at the workshop, or delivered", () => {
+    const pickup = orderStatusEmail({ ...base, status: "ready", fulfilment: "pickup" });
+    expect(pickup.subject).toBe("Votre commande CMD-2026-0007 est prête");
+    expect(pickup.text).toContain("retirer à l'atelier");
+    const delivery = orderStatusEmail({ ...base, status: "ready", fulfilment: "delivery" });
+    expect(delivery.text).toContain("vous contacte pour la livraison");
+    expect(delivery.text).toContain(base.url);
+    const arabic = orderStatusEmail({
+      ...base,
+      locale: "ar",
+      status: "production",
+      fulfilment: "pickup",
+    });
+    expect(arabic.html).toContain('dir="rtl"');
+    expect(arabic.subject).toContain("CMD-2026-0007");
+  });
+
+  it("is sent for the statuses the shop sets, not the customer's own steps", () => {
+    expect(orderStatuses.filter(isNotified)).toEqual([
+      "production",
+      "ready",
+      "shipped",
+      "delivered",
+      "cancelled",
+    ]);
   });
 });
