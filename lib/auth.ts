@@ -6,20 +6,14 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { accounts, roles, sessions, users, verifications } from "@/db/schema";
 import { routing } from "@/i18n/routing";
+import { accountForLogin } from "./account/customers";
 import { magicLinkMinutes } from "./auth-constants";
 import { magicLinkEmail } from "./auth-emails";
 import { sendEmail } from "./email";
 
-// Email + magic link, no passwords. Accounts are created by an admin (`pnpm user:create` for now,
-// the Utilisateurs screen in P1.12), so the magic link never signs anyone up.
-
-async function findUser(email: string) {
-  const [user] = await db
-    .select({ name: users.name, active: users.active })
-    .from(users)
-    .where(eq(users.email, email.toLowerCase()));
-  return user;
-}
+// Email + magic link, no passwords. The team is invited by an admin (Utilisateurs, or
+// `pnpm user:create`); a customer's account is made when they ask for a link with the email of
+// one of their orders or quote requests (lib/account/customers.ts). Nobody else signs up.
 
 export const auth = betterAuth({
   appName: "INK'OLORS",
@@ -57,7 +51,7 @@ export const auth = betterAuth({
       sendMagicLink: async ({ email, url, metadata }) => {
         // Unknown or deactivated: send nothing, and answer exactly as for a real account so the
         // form doesn't reveal which emails exist.
-        const user = await findUser(email);
+        const user = await accountForLogin(email);
         if (!user?.active) return;
         const locale = routing.locales.find((l) => l === metadata?.locale) ?? routing.defaultLocale;
         await sendEmail(magicLinkEmail({ to: email, name: user.name, url, locale }));

@@ -35,7 +35,13 @@ export async function cartLines(): Promise<Lines | "empty" | "unavailable"> {
       productId: line.productId,
       productVersion: line.version,
       // The product as it was ordered: editing it later never changes this order.
-      config: { product: line.slug, name: line.name, values: line.values, schema: line.product },
+      config: {
+        product: line.slug,
+        name: line.name,
+        values: line.values,
+        schema: line.product,
+        ...(line.reorderOf ? { reorderOf: line.reorderOf } : {}),
+      },
       designation: localized(line.name, "fr"),
       summary: {
         fr: line.summary.fr.map(({ label, value }) => ({ label, value })),

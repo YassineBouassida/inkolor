@@ -90,6 +90,12 @@ box / floor display in a 3D sur-mesure configurator, upload their artwork, and r
   (`CMD-2026-0001`) with a copy of each product as ordered. Delivery fees are never in a total
   (confirmed by the shop). A server action that sets a cookie re-renders the page: the checkout
   clears the cart's count cookie in the browser instead.
+- Customer account (`lib/account/`, `/compte`): nobody signs up; a customer's account is made by
+  their first login link to the email of one of their orders or quote requests
+  (`accountForLogin()`). Orders and requests are theirs by email (or `customer_id`). An order's
+  page is open to its owner signed in, or to its signed link from the emails (`orderLink()`):
+  every account action takes that access and checks it (`accessibleOrder()`). Files can be added
+  or replaced until the BAT is approved (`filesOpen()`); nothing is deleted.
 - Artwork (`lib/artwork/`): after an artwork PUT the server stores the file's _facts_ in
   `uploads.checks` (type from its first bytes, PDF boxes and pages with pdf-lib, image pixels and
   colours with sharp). The badges come from the pure `fileChecks` / `pagesCheck` against the

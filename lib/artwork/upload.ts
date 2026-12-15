@@ -35,7 +35,7 @@ export function uploadArtwork(file: File, onProgress: (percent: number) => void,
 /** Any file a visitor sends: artwork, the configurators' 3D snapshot, a payment proof. */
 export async function uploadFile(
   file: File,
-  { purpose, face }: { purpose: "artwork" | "snapshot" | "payment_proof"; face?: string },
+  { purpose, face }: { purpose: "artwork" | "snapshot" | "payment_proof" | "bat"; face?: string },
   onProgress: (percent: number) => void = () => {},
 ): Promise<{ id: string; facts?: ArtworkFacts }> {
   const created = await fetch("/api/uploads", {

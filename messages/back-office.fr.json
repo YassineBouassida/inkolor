@@ -408,7 +408,14 @@
       "configurator_size_restored": "Configurateur : taille {size} remise en vente ({model})",
       "configurator_print_changed": "Configurateur : prix d'impression modifiés",
       "configurator_texts_changed": "Configurateur : textes d'information modifiés",
-      "order_created": "Commande {reference} passée sur le site"
+      "order_created": "Commande {reference} passée sur le site",
+      "order_status_changed": "Statut : {from} → {to}",
+      "order_proof_sent": "BAT envoyé (version {version})",
+      "order_proof_approved": "BAT validé par le client (version {version})",
+      "order_proof_rejected": "Correction demandée par le client (version {version}) : « {comment} »",
+      "order_files_added": "Fichier ajouté par le client : {files}",
+      "order_file_replaced": "Fichier remplacé par le client : {files}",
+      "order_payment_proof_added": "Preuve de paiement envoyée : {file}"
     },
     "entity": {
       "quote": "Demande {reference}",
@@ -714,6 +721,28 @@
       "delivered": "Livrée",
       "cancelled": "Annulée"
     },
-    "timeline": "Historique"
+    "timeline": "Historique",
+    "replaced": "remplacé",
+    "reorderOf": "Commandé à nouveau : reprendre les fichiers de la commande {reference}.",
+    "proofs": {
+      "title": "BAT",
+      "version": "Version {version}",
+      "status": {
+        "pending": "En attente du client",
+        "approved": "Validé",
+        "rejected": "Correction demandée"
+      },
+      "comment": "Le client : « {comment} »",
+      "file": "Fichier du BAT (PDF ou image)",
+      "note": "Mot pour le client (facultatif)",
+      "send": "Envoyer le BAT au client",
+      "uploading": "Envoi… {percent} %",
+      "sent": "BAT envoyé : le client le reçoit par e-mail, avec le lien pour le valider.",
+      "errors": {
+        "file": "Choisissez le fichier du BAT.",
+        "closed": "Cette commande est livrée ou annulée.",
+        "failed": "L'envoi a échoué. Réessayez."
+      }
+    }
   }
 }

@@ -185,8 +185,13 @@ export function CheckoutForm({
         </div>
         <p className="mt-5 text-ink-soft">{t("placed.next")}</p>
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          {placed.whatsappUrl && (
+          {placed.orderUrl && (
             <Button asChild className="h-12 px-6 text-base font-semibold">
+              <a href={placed.orderUrl}>{t("placed.follow")}</a>
+            </Button>
+          )}
+          {placed.whatsappUrl && (
+            <Button asChild variant="outline" className="h-12 px-5 text-base font-semibold">
               <a href={placed.whatsappUrl}>{t("placed.whatsapp")}</a>
             </Button>
           )}

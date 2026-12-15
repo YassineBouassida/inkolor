@@ -123,6 +123,14 @@ async function CartContent({ params }: PageProps<"/[locale]/panier">) {
                     ))}
                   </ul>
                 )}
+                {line.reorderOf && (
+                  <p className="mt-3 text-sm text-ink-soft">
+                    {t.rich("reorderOf", {
+                      reference: line.reorderOf,
+                      ref: (chunks) => <bdi dir="ltr">{chunks}</bdi>,
+                    })}
+                  </p>
+                )}
                 {line.problem && (
                   <p className="mt-3 text-sm font-medium text-amber-900" role="note">
                     {t(`problems.${line.problem}`)}{" "}

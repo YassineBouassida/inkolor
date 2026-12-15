@@ -245,7 +245,8 @@
       "whatsapp": "واتساب",
       "quote": "عرض سعر"
     },
-    "cart": "{count, plural, one {السلة: منتج واحد} two {السلة: منتجان} few {السلة: # منتجات} many {السلة: # منتجًا} other {السلة: # منتج}}"
+    "cart": "{count, plural, one {السلة: منتج واحد} two {السلة: منتجان} few {السلة: # منتجات} many {السلة: # منتجًا} other {السلة: # منتج}}",
+    "account": "حسابي"
   },
   "NotFound": {
     "title": "الصفحة غير موجودة",
@@ -612,7 +613,29 @@
         "proof": "preuve reçue",
         "noProof": "preuve pas encore reçue",
         "open": "Ouvrir la commande"
-      }
+      },
+      "follow": "تابع طلبيتي"
+    },
+    "proof": {
+      "subject": "نموذج الطبع لطلبيتك {reference}",
+      "greeting": "مرحبًا {name}،",
+      "body": "نموذج الطبع (النسخة {version}) لطلبيتك {reference} جاهز. تحقق منه، ثم وافق عليه أو اطلب تصحيحًا: تبدأ الطباعة بعد موافقتك.",
+      "note": "ملاحظة الورشة:",
+      "button": "عرض نموذج الطبع والموافقة عليه",
+      "signature": "فريق INK'OLORS"
+    },
+    "orderNotice": {
+      "subject": {
+        "files": "Nouveau fichier : commande {reference}",
+        "paymentProof": "Preuve de paiement : commande {reference}",
+        "proofApproved": "BAT validé : commande {reference}",
+        "proofRejected": "Correction demandée : commande {reference}"
+      },
+      "files": "{name} a envoyé un fichier pour la commande {reference} : {files}.",
+      "paymentProof": "{name} a envoyé la preuve de paiement de la commande {reference}.",
+      "proofApproved": "{name} a validé le BAT (version {version}) de la commande {reference} : la production peut commencer.",
+      "proofRejected": "{name} demande une correction du BAT (version {version}) de la commande {reference} :",
+      "open": "Ouvrir la commande"
     }
   },
   "Styleguide": {
@@ -1372,7 +1395,8 @@
       "full": "سلتك ممتلئة (20 سطرًا): أكّد الطلبية أو أزل سطرًا.",
       "configuration": "تغيّر هذا المنتج منذ فتح الصفحة: أعد تحميلها وتحقق من اختياراتك.",
       "server": "فشلت الإضافة إلى السلة. أعد المحاولة."
-    }
+    },
+    "reorderOf": "الملفات: ملفات الطلبية <ref>{reference}</ref>، تعيد الورشة استعمالها."
   },
   "Checkout": {
     "metaTitle": "الطلبية | INK'OLORS",
@@ -1452,7 +1476,126 @@
       "deposit": "التسبقة المطلوبة",
       "next": "تتحقق الورشة من ملفاتك وترسل لك نموذج الطبع (BAT) للموافقة عليه قبل الطباعة. يبدأ الإنتاج بعد موافقتك.",
       "whatsapp": "تابع على واتساب",
-      "home": "العودة إلى الرئيسية"
+      "home": "العودة إلى الرئيسية",
+      "follow": "تابع طلبيتي"
+    }
+  },
+  "Account": {
+    "metaTitle": "حسابي | INK'OLORS",
+    "orderMetaTitle": "طلبيتي | INK'OLORS",
+    "title": "حسابي",
+    "signedInAs": "متصل بـ <b>{email}</b>.",
+    "backOffice": "فتح لوحة الإدارة",
+    "signOut": "تسجيل الخروج",
+    "orders": "طلبياتي",
+    "noOrders": "لا توجد طلبية بهذا البريد الإلكتروني بعد.",
+    "quotes": "طلبات عروض الأسعار",
+    "noQuotes": "لا يوجد طلب عرض سعر بهذا البريد الإلكتروني بعد.",
+    "viewQuote": "عرض عرض السعر",
+    "quoteSource": {
+      "product": "منتج",
+      "box": "علبة حسب الطلب",
+      "display": "عارضة حسب الطلب",
+      "custom": "مشروع حسب الطلب",
+      "contact": "رسالة"
+    },
+    "orderStatus": {
+      "new": "مستلمة",
+      "file_check": "الملفات قيد التحقق",
+      "proof_sent": "نموذج الطبع في انتظار موافقتك",
+      "proof_approved": "تمت الموافقة على نموذج الطبع",
+      "production": "قيد الإنتاج",
+      "ready": "جاهزة",
+      "shipped": "أُرسلت",
+      "delivered": "سُلّمت",
+      "cancelled": "ملغاة"
+    },
+    "quoteStatus": {
+      "new": "مستلم",
+      "studying": "قيد الدراسة",
+      "quote_sent": "أُرسل عرض السعر",
+      "accepted": "مقبول",
+      "proof": "نموذج الطبع قيد الإعداد",
+      "production": "قيد الإنتاج",
+      "delivered": "سُلّم",
+      "refused": "مرفوض",
+      "dropped": "دون متابعة"
+    },
+    "back": "حسابي",
+    "orderTitle": "الطلبية <ref>{reference}</ref>",
+    "placedOn": "بتاريخ {date}",
+    "quantity": "{count, plural, one {نسخة واحدة} two {نسختان} few {# نسخ} many {# نسخة} other {# نسخة}}",
+    "lines": "طلبيتك",
+    "linesTtc": "السعر شامل الأداءات لكل سطر.",
+    "linesHt": "السعر دون أداءات لكل سطر، كما في عرض السعر.",
+    "proof": {
+      "title": "نموذج الطبع (BAT)",
+      "waiting": "تتحقق الورشة من ملفاتك وتُعدّ نموذج الطبع: يصلك هنا وعبر البريد الإلكتروني.",
+      "version": "النسخة {version}",
+      "open": "فتح نموذج الطبع",
+      "note": "ملاحظة الورشة:",
+      "approveText": "تحقق من النصوص والألوان والمقاسات: تتم الطباعة حسب هذا النموذج.",
+      "approve": "الموافقة على نموذج الطبع",
+      "reject": "طلب تصحيح",
+      "commentLabel": "ما يجب تصحيحه",
+      "commentHint": "مثال: «رقم الهاتف خاطئ، الصحيح 22 500 931».",
+      "sendReject": "إرسال طلب التصحيح",
+      "cancel": "إلغاء",
+      "approved": "تمت الموافقة على نموذج الطبع بتاريخ {date}: يمكن بدء الإنتاج.",
+      "rejected": "طُلب تصحيح: تُعدّ الورشة نموذج طبع جديدًا."
+    },
+    "files": {
+      "title": "ملفاتك",
+      "none": "لا يوجد ملف طباعة بعد.",
+      "add": "أضف ملفًا",
+      "replace": "استبدال",
+      "replaced": "مُستبدل",
+      "uploading": "جارٍ الإرسال… {percent} %",
+      "failed": "فشل الإرسال. أعد المحاولة.",
+      "closed": "تمت الموافقة على نموذج الطبع: لتغيير ملف، اتصل بالورشة.",
+      "reorderOf": "لهذه الطلبية، تعيد الورشة استعمال ملفات الطلبية <ref>{reference}</ref>."
+    },
+    "payment": {
+      "title": "الدفع",
+      "method": {
+        "cash": "نقدًا",
+        "transfer": "تحويل بنكي",
+        "d17": "D17"
+      },
+      "status": {
+        "pending": "في انتظار الدفع",
+        "proof_received": "وصل الإثبات",
+        "deposit_paid": "وصلت التسبقة",
+        "paid": "مدفوعة"
+      },
+      "toConfirm": "[المعطيات في انتظار تأكيد الورشة.]",
+      "sendProof": "أرسل إثبات الدفع"
+    },
+    "fulfilment": {
+      "title": "الاستلام أو التوصيل",
+      "pickup": "الاستلام من الورشة",
+      "delivery": "التوصيل"
+    },
+    "reorder": {
+      "title": "اطلب من جديد",
+      "button": "اطلب من جديد",
+      "hint": "نفس المنتجات والخيارات، بسعر اليوم. تعيد الورشة استعمال ملفاتك.",
+      "none": "لم يعد بالإمكان طلب هذه المنتجات عبر الإنترنت: اطلب عرض سعر.",
+      "partial": "{added, plural, one {أُضيف سطر واحد} two {أُضيف سطران} few {أُضيفت # أسطر} many {أُضيف # سطرًا} other {أُضيف # سطر}} إلى السلة؛ {skipped, plural, one {سطر واحد لم يعد} other {# أسطر لم تعد}} متاحة للطلب عبر الإنترنت.",
+      "viewCart": "عرض السلة",
+      "failed": "فشلت الإضافة إلى السلة. أعد المحاولة.",
+      "fromQuote": "هذه الطلبية من عرض سعر: لإعادتها، راسلنا أو اطلب عرض سعر جديدًا."
+    },
+    "whatsapp": "سؤال؟ راسلنا على واتساب",
+    "notFound": {
+      "title": "الطلبية غير موجودة",
+      "text": "هذا الرابط لم يعد صالحًا، أو أن الطلبية سُجّلت ببريد إلكتروني آخر. سجّل الدخول به، أو اتصل بالورشة."
+    },
+    "errors": {
+      "access": "لم يعد بإمكانك الوصول إلى هذه الطلبية: أعد تحميل الصفحة أو سجّل الدخول.",
+      "closed": "لم يعد ذلك ممكنًا لهذه الطلبية: أعد تحميل الصفحة.",
+      "comment": "اشرح في بضع كلمات ما يجب تصحيحه.",
+      "server": "فشل الإرسال. أعد المحاولة أو راسلنا على واتساب."
     }
   }
 }

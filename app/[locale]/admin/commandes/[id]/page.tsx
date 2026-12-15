@@ -1,5 +1,6 @@
 import { ArrowLeft, Download, MessageCircle, Phone } from "lucide-react";
 import { notFound } from "next/navigation";
+import { OrderProofForm } from "@/components/admin/order-proof-form";
 import { Card } from "@/components/admin/ui";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
@@ -14,8 +15,9 @@ import { formatPhone, telHref, whatsappHref } from "@/lib/shop";
 import { signedFileUrl } from "@/lib/storage";
 
 // One order (docs/PLAN.md P3.3): customer, pickup or delivery, payment, the lines with their
-// options as ordered, the print files and the payment proof, totals, timeline. Read only for
-// now: statuses, BAT and payment follow-up come with the production board (P3.5).
+// options as ordered, the print files (replaced ones kept) and the payment proof, totals, the BATs
+// sent and the customer's answers (P3.4), timeline. Statuses and payment follow-up come with the
+// production board (P3.5).
 
 function megabytes(bytes: number) {
   return `${(bytes / 1024 / 1024).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} Mo`;
@@ -33,7 +35,8 @@ export default async function OrderPage({ params }: PageProps<"/[locale]/admin/c
   const fromQuote = order.items.some((item) => typeof item.config?.quote === "string");
   const lineTotal = (totalHt: number) =>
     fromQuote ? totalHt : orderTotals([{ totalHt }], order.vatBasisPoints, "lines").ttc;
-  const files = order.files.filter((file) => file.purpose !== "payment_proof");
+  const files = order.files.filter((file) => file.purpose === "artwork");
+  const proofFile = (uploadId: string) => order.files.find((file) => file.id === uploadId);
   const proofs = order.files.filter((file) => file.purpose === "payment_proof");
 
   return (
@@ -79,6 +82,11 @@ export default async function OrderPage({ params }: PageProps<"/[locale]/admin/c
                   <p className="text-sm text-ink-muted">
                     {bt("orders.quantity", { count: item.quantity })}
                   </p>
+                  {typeof item.config?.reorderOf === "string" && (
+                    <p className="mt-1 text-sm font-medium text-amber-800">
+                      {bt("orders.reorderOf", { reference: item.config.reorderOf })}
+                    </p>
+                  )}
                   {item.summary.fr.length > 0 && (
                     <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1 text-sm">
                       {item.summary.fr.map((row) => (
@@ -125,7 +133,14 @@ export default async function OrderPage({ params }: PageProps<"/[locale]/admin/c
                   <li key={file.id} className="flex flex-wrap items-center justify-between gap-2">
                     <span className="min-w-0 text-sm break-all">
                       {file.name}{" "}
-                      <span className="text-ink-muted">· {megabytes(file.sizeBytes)}</span>
+                      <span className="text-ink-muted">
+                        · {megabytes(file.sizeBytes)} · {formatDateTime(file.createdAt)}
+                      </span>
+                      {file.replacedAt && (
+                        <span className="ms-2 rounded-full bg-paper px-2 py-0.5 text-xs font-semibold text-ink-muted">
+                          {bt("orders.replaced")}
+                        </span>
+                      )}
                     </span>
                     <Button asChild variant="outline" className="h-9 px-3">
                       <a href={signedFileUrl(file.id)}>
@@ -137,6 +152,43 @@ export default async function OrderPage({ params }: PageProps<"/[locale]/admin/c
                 ))}
               </ul>
             )}
+          </Card>
+          <Card title={bt("orders.proofs.title")}>
+            {order.proofs.length > 0 && (
+              <ol className="mb-4 space-y-3">
+                {order.proofs.map((proof) => {
+                  const file = proofFile(proof.uploadId);
+                  return (
+                    <li key={proof.id} className="rounded-lg border p-3 text-sm">
+                      <p className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-semibold">
+                          {bt("orders.proofs.version", { version: proof.version })} ·{" "}
+                          {formatDateTime(proof.createdAt)}
+                        </span>
+                        <span className="rounded-full bg-purple-tint px-2.5 py-0.5 text-xs font-semibold text-brand-purple">
+                          {bt(`orders.proofs.status.${proof.status}`)}
+                        </span>
+                      </p>
+                      {file && (
+                        <a
+                          href={signedFileUrl(file.id, { inline: true })}
+                          className="mt-1 inline-block text-brand-purple underline"
+                        >
+                          {file.name}
+                        </a>
+                      )}
+                      {proof.note && <p className="mt-1 text-ink-soft">{proof.note}</p>}
+                      {proof.comment && (
+                        <p className="mt-2 rounded-md bg-amber-50 px-3 py-2 text-amber-900">
+                          {bt("orders.proofs.comment", { comment: proof.comment })}
+                        </p>
+                      )}
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
+            <OrderProofForm orderId={order.id} />
           </Card>
           {order.message && (
             <Card title={bt("orders.message")}>
