@@ -353,7 +353,7 @@ export function OrderSettingsForm({ values }: { values: OrderSettingValues }) {
           name="transfer"
           rows={3}
           defaultValue={values.transfer}
-          placeholder={bt("settings.quote.placeholder")}
+          placeholder={bt("settings.orders.placeholder")}
           aria-describedby="settings-orders-transfer-hint"
           className={areaClass}
         />
@@ -368,7 +368,7 @@ export function OrderSettingsForm({ values }: { values: OrderSettingValues }) {
           name="d17"
           rows={2}
           defaultValue={values.d17}
-          placeholder={bt("settings.quote.placeholder")}
+          placeholder={bt("settings.orders.placeholder")}
           aria-describedby="settings-orders-d17-hint"
           className={areaClass}
         />

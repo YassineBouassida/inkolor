@@ -273,7 +273,8 @@
       "transfer": "Coordonnées pour un virement",
       "transferHint": "Banque, titulaire du compte et RIB.",
       "d17": "Paiement D17",
-      "d17Hint": "Le numéro ou le nom à qui envoyer le paiement."
+      "d17Hint": "Le numéro ou le nom à qui envoyer le paiement.",
+      "placeholder": "Vide : le client voit « [à confirmer] » en passant commande."
     }
   },
   "users": {
@@ -813,5 +814,195 @@
         "handover": "Remis / expédié"
       }
     }
+  },
+  "guide": {
+    "title": "Guide du back office",
+    "lead": "Tout ce qu'il faut pour suivre une demande de devis jusqu'à la remise de la commande : répondre avec un prix, envoyer le BAT, lancer la production, prévenir le client. Trois vidéos courtes, puis chaque écran pas à pas.",
+    "facts": {
+      "videos": "3 vidéos · 6 min",
+      "address": "Adresse : votre site + /admin",
+      "login": "Connexion sans mot de passe"
+    },
+    "toc": "Sommaire",
+    "videos": {
+      "eyebrow": "À regarder d'abord",
+      "title": "Les vidéos",
+      "intro": "Les explications s'affichent en bas de l'écran ; le curseur rose montre où cliquer. Les clients et commandes des vidéos sont des exemples.",
+      "items": {
+        "quotes": {
+          "title": "1. Connexion et demandes de devis",
+          "text": "Se connecter, lire le tableau de bord, répondre à une demande avec les lignes du devis, générer le PDF et l'envoyer.",
+          "duration": "2 min 35"
+        },
+        "orders": {
+          "title": "2. Prix et commandes",
+          "text": "Saisir un prix dans la grille, ouvrir le tableau des commandes, télécharger le fichier du client, envoyer le BAT.",
+          "duration": "1 min 49"
+        },
+        "follow": {
+          "title": "3. BAT validé, suivi et fabrication",
+          "text": "Ce que voit le client, la validation du BAT, le statut et le paiement, la fiche de fabrication, les paramètres.",
+          "duration": "1 min 53"
+        }
+      }
+    },
+    "chapters": {
+      "login": {
+        "eyebrow": "Chapitre 1",
+        "title": "Se connecter",
+        "steps": {
+          "1": "Ouvrez l'adresse du site suivie de [[/admin]].",
+          "2": "Entrez votre adresse e-mail, puis [[Recevoir le lien]]. Il n'y a pas de mot de passe.",
+          "3": "Ouvrez l'e-mail reçu et cliquez sur le lien : il est valable **5 minutes** et ne sert qu'une fois."
+        },
+        "caption": "Le lien part à l'adresse saisie, si elle a un compte.",
+        "note": "Un administrateur invite les nouveaux membres depuis [[Utilisateurs]]. L'**équipe** voit les demandes, les commandes, les clients et les réalisations ; seul un **administrateur** voit aussi les produits, les prix, le configurateur, le journal, les paramètres et les utilisateurs.",
+        "dashboardTitle": "Le tableau de bord",
+        "dashboardText": "En haut, les commandes : à traiter, BAT chez le client, à l'atelier, prêtes à remettre. Dessous, les demandes de devis et les dernières arrivées. Chaque compteur ouvre la liste correspondante."
+      },
+      "quotes": {
+        "eyebrow": "Chapitre 2",
+        "title": "Répondre à une demande de devis",
+        "intro": "Toutes les demandes du site arrivent dans [[Demandes de devis]] : formulaires produit, configurateurs, projet sur mesure, formulaire de contact.",
+        "steps": {
+          "1": "Ouvrez la demande : le client, ses choix en clair, ses fichiers et son message.",
+          "2": "Dans [[Lignes du devis]], ajoutez une ligne par élément : désignation, quantité, prix unitaire HT. Les totaux HT, TVA et TTC se calculent seuls.",
+          "3": "Cliquez [[Enregistrer]], puis [[Générer le devis PDF]].",
+          "4": "[[Envoyer par email]] : le client reçoit le PDF et un lien pour accepter le devis en ligne, valable 90 jours. Sans e-mail, envoyez-le par WhatsApp."
+        },
+        "caption": "Deux lignes, totaux calculés : 52,000 DT HT, 61,880 DT TTC.",
+        "requestCaption": "Appeler ou écrire sur WhatsApp en un clic.",
+        "sentCaption": "Chaque PDF généré reste dans la demande.",
+        "note": "La carte [[Suivi]] garde le statut, la personne qui s'en occupe et des **notes internes**, jamais montrées au client. Une demande terminée s'archive : rien n'est supprimé."
+      },
+      "prices": {
+        "eyebrow": "Chapitre 3 · administrateur",
+        "title": "Saisir les prix",
+        "intro": "Un produit sans prix affiche « Sur devis » sur le site et passe par une demande de devis. Dès qu'un prix existe pour les choix du client, le site l'affiche et propose « Ajouter au panier ».",
+        "steps": {
+          "1": "Dans [[Prix]], ouvrez un produit.",
+          "2": "Chaque case est le **prix total HT** pour la quantité de sa colonne, pas un prix unitaire. Une case modifiée passe en jaune.",
+          "3": "Sous la grille : les options en supplément (entrez 0 pour une option sans supplément) et le supplément express en %.",
+          "4": "[[Enregistrer les prix]] met le site à jour tout de suite. [[Annuler les modifications]] revient aux prix enregistrés."
+        },
+        "caption": "Beaucoup de prix à saisir ? [[Exporter (CSV)]], compléter dans Excel, [[Importer un CSV]], vérifier les cases jaunes, enregistrer."
+      },
+      "orders": {
+        "eyebrow": "Chapitre 4",
+        "title": "Commandes et BAT",
+        "intro": "Les commandes passées sur le site et les devis acceptés puis commandés arrivent dans [[Commandes]], sur un tableau à une colonne par étape.",
+        "boardCaption": "Chaque carte : référence, client, total, retrait ou livraison, paiement. La vue [[Liste]] ajoute la recherche et les archives.",
+        "steps": {
+          "1": "Ouvrez la commande : options choisies, fichiers d'impression à télécharger, client, retrait ou livraison, paiement.",
+          "2": "Préparez le BAT. Dans la carte [[BAT]], choisissez le fichier (PDF ou image), ajoutez un mot pour le client.",
+          "3": "[[Envoyer le BAT au client]] : la commande passe en « BAT envoyé » et le client reçoit un e-mail avec le lien pour le valider.",
+          "4": "S'il demande une correction, son commentaire apparaît dans la carte BAT : envoyez une nouvelle version."
+        },
+        "caption": "Chaque envoi est une nouvelle version, avec la réponse du client.",
+        "customerTitle": "Côté client",
+        "customerText": "Le client ouvre le BAT, puis le valide ou demande une correction avec un commentaire. Il peut aussi ajouter ou remplacer un fichier tant que le BAT n'est pas validé, et envoyer sa preuve de paiement. L'atelier est prévenu par e-mail à chaque fois.",
+        "customerCaption": "Ce que voit le client en ouvrant le lien de l'e-mail : pas besoin de se connecter."
+      },
+      "production": {
+        "eyebrow": "Chapitre 5",
+        "title": "Production et remise",
+        "steps": {
+          "1": "Dans la carte [[Suivi]] de la commande, changez le statut au fil du travail : En production, Prête, Expédiée, Livrée.",
+          "2": "Laissez [[Prévenir le client par e-mail]] coché : il reçoit un message à chaque étape. « Prête » dit « à retirer à l'atelier » ou « l'atelier vous contacte pour la livraison ».",
+          "3": "Suivez le paiement : en attente, preuve reçue, acompte payé, payé.",
+          "4": "Imprimez la [[Fiche de fabrication]] pour l'atelier et cochez chaque étape à la main."
+        },
+        "caption": "« BAT envoyé » ne se choisit pas ici : il vient de l'envoi d'un BAT.",
+        "sheetCaption": "La fiche ne montre pas les prix. Si le BAT n'est pas validé, elle l'écrit : « ne pas imprimer »."
+      }
+    },
+    "emails": {
+      "eyebrow": "Bon à savoir",
+      "title": "Quels e-mails partent, et quand",
+      "intro": "Les e-mails de l'atelier vont aux adresses choisies dans Paramètres, ou sinon à tous les administrateurs. Ceux du client partent dans sa langue, français ou arabe.",
+      "columns": {
+        "when": "Quand",
+        "who": "Qui le reçoit",
+        "what": "Ce qu'il contient"
+      },
+      "rows": {
+        "quote": [
+          "Une demande de devis arrive",
+          "Atelier, et client s'il a donné son e-mail",
+          "Le récapitulatif de la demande et sa référence"
+        ],
+        "quoteSent": ["Vous envoyez le devis", "Client", "Le PDF et le lien pour accepter"],
+        "quoteAccepted": ["Le client accepte le devis", "Atelier", "Le montant accepté"],
+        "order": [
+          "Une commande est passée",
+          "Client et atelier",
+          "Les lignes, le total, le paiement, le lien de suivi"
+        ],
+        "proof": ["Vous envoyez un BAT", "Client", "Le lien pour valider ou corriger"],
+        "proofAnswer": [
+          "Le client valide le BAT ou demande une correction",
+          "Atelier",
+          "Sa réponse, avec son commentaire"
+        ],
+        "files": [
+          "Le client ajoute un fichier ou une preuve de paiement",
+          "Atelier",
+          "Le nom du fichier"
+        ],
+        "status": [
+          "En production, Prête, Expédiée, Livrée, Annulée",
+          "Client",
+          "La nouvelle étape, si « Prévenir le client » est coché"
+        ]
+      },
+      "note": "Toute action est enregistrée dans le [[Journal]] (qui, quoi, quand) et dans l'historique de la demande ou de la commande. Rien n'est supprimé : on archive."
+    },
+    "launch": {
+      "eyebrow": "Une seule fois",
+      "title": "À remplir avant le lancement",
+      "intro": "Tant que ces champs sont vides, le site affiche « [à confirmer] » à leur place.",
+      "items": {
+        "contact": [
+          "Paramètres · Coordonnées",
+          "Adresse, horaires, e-mail, numéros, réseaux sociaux."
+        ],
+        "quote": [
+          "Paramètres · Devis PDF",
+          "Validité, délais, paiement, conditions, matricule fiscal et RIB en pied de page."
+        ],
+        "payment": [
+          "Paramètres · Commandes et paiement",
+          "RIB pour les virements, coordonnées D17, acompte éventuel."
+        ],
+        "notifications": [
+          "Paramètres · Notifications",
+          "Les adresses qui reçoivent les e-mails de l'atelier."
+        ],
+        "prices": ["Prix", "Les produits vendus en ligne. Les autres restent « Sur devis »."],
+        "portfolio": [
+          "Réalisations",
+          "Une photo n'apparaît sur le site qu'avec l'accord du client."
+        ]
+      },
+      "settingsCaption": "Paramètres : réservé aux administrateurs.",
+      "portfolioCaption": "Réalisations : l'accord du client, photo par photo."
+    },
+    "alt": {
+      "login": "La page de connexion après la demande du lien : « Vérifiez votre boîte mail ».",
+      "dashboard": "Le tableau de bord : compteurs des commandes et des demandes de devis.",
+      "lines": "Les lignes d'un devis : cartes de visite et livraison, avec les totaux.",
+      "request": "Le détail d'une demande : client, produit choisi et options.",
+      "sent": "La carte Devis après l'envoi par e-mail.",
+      "prices": "La grille de prix du roll-up, une case remplie en jaune.",
+      "board": "Le tableau des commandes : Nouvelles, Fichier à vérifier, BAT envoyé, BAT validé…",
+      "proofSent": "La carte BAT après l'envoi de la version 1.",
+      "customer": "La page de commande du client avec les boutons Valider le BAT et Demander une correction.",
+      "follow": "La carte Suivi d'une commande : statut, paiement, notes internes.",
+      "sheet": "La fiche de fabrication : client, ce qu'il faut fabriquer, fichiers, BAT, contrôle.",
+      "settings": "La page Paramètres : coordonnées de l'atelier.",
+      "portfolio": "La page Réalisations avec l'accord du client par photo."
+    },
+    "videoLabel": "Vidéo : {title}",
+    "footer": "Les écrans peuvent évoluer : les vidéos et les captures se réenregistrent à partir du site (e2e/guide.spec.ts)."
   }
 }
